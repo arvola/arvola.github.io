@@ -13,10 +13,10 @@ export default defineConfig({
     build: {
         rollupOptions: {
             input: {
-                main: resolve(__dirname, 'index.html'),
-                flowers: resolve(__dirname, 'flowers.html'),
-                test: resolve(__dirname, 'test.html'),
-                primitiveShape: resolve(__dirname, 'primitive-shape.html'),
+                main: resolve(import.meta.dirname, 'index.html'),
+                flowers: resolve(import.meta.dirname, 'flowers.html'),
+                test: resolve(import.meta.dirname, 'test.html'),
+                primitiveShape: resolve(import.meta.dirname, 'primitive-shape.html'),
             },
         },
     },
