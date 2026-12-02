@@ -33,6 +33,7 @@
     --underground-active-text: #dddddd;
 
     --title: #160f05;
+    --title-shadow: none;
     --boxes: #fff;
     --boxes-border: #fff;
     --boxes-icon: #38a700ff;
@@ -90,7 +91,7 @@ a {
 }
 
 .evening {
-    --background: #253252;
+    --background: #29232e;
     --ground-dark: #06122cff;
     --ground-darkish: #06122cff;
     --ground-mid: #0c1e2cff;
@@ -112,12 +113,15 @@ a {
     --underground-active: #98435b55;
     --underground-active-text: #db728f;
 
-    --title: #fd8b59;
-    --boxes: #d5d5de;
-    --boxes-border: #aea8e7;
-    --boxes-icon: #98435bff;
+    --title: #ffd185;
+    --title-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.6),
+    0 0 16px rgba(242, 158, 109, 0.35);
+    --boxes: #f5ece5;
+    --boxes-border: #dcd0c7;
+    --boxes-icon: #d96b4e;
     --text: #160f05;
-    --heading: #333051ff;
+    --heading: #211c24;
     --link: #325fa2;
     --card-border: #b5b2cc;
 }
@@ -318,7 +322,7 @@ a {
     letter-spacing: -1px;
     margin-top: 20px;
     text-transform: uppercase;
-
+    text-shadow: var(--title-shadow);
     font-family: Didot, "Bodoni MT", "URW Palladio L", P052, Sylfaen, serif;
 
     .a {

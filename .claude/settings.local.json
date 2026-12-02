@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git ls-tree *)",
+      "Bash(npx tsc *)",
+      "mcp__Claude_Preview__preview_start",
+      "Skill(playwright-cli)",
+      "Skill(playwright-cli:*)",
+      "Bash(echo \"tsc exit: $?\")"
+    ]
+  }
+}

@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+.junie/memory/
+.playwright-cli/
+.claude/worktrees/
