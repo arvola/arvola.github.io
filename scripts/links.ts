@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import sharp, { type Sharp } from "sharp";
 import { createHash } from "node:crypto";
 import type { Category, Link } from "../src/data.ts";
+import { isIconColor } from "../src/icons.ts";
 import { kebabCase } from "change-case";
 import { glob } from "glob";
 
@@ -86,6 +87,23 @@ const circle = Buffer.from('<svg><circle r="64" cx="64" cy="64"/></svg>');
             }
         }
         it.logo = logo;
+        const previousLink = findPreviousLink(previousData, it);
+        const icon = it.icon?.trim() || previousLink?.icon;
+        if (icon) {
+            it.icon = icon;
+        } else {
+            delete it.icon;
+        }
+
+        const rawColor = it.iconColor?.trim();
+        if (isIconColor(rawColor)) {
+            it.iconColor = rawColor;
+        } else if (isIconColor(previousLink?.iconColor)) {
+            it.iconColor = previousLink.iconColor;
+        } else {
+            delete it.iconColor;
+        }
+
         let cat = data.find((c) => c.title === it.category);
         if (!cat) {
             cat = {
@@ -99,7 +117,7 @@ const circle = Buffer.from('<svg><circle r="64" cx="64" cy="64"/></svg>');
         cat.links.push(it);
     }
 
-    await fs.writeFile(dataPath, JSON.stringify(data));
+    await fs.writeFile(dataPath, JSON.stringify(data, null, 2) + "\n");
 })().catch((error) => {
     console.error(`Failed to update links: ${errorMessage(error)}`);
     process.exitCode = 1;
@@ -120,10 +138,14 @@ async function readExistingData(): Promise<Category[]> {
     }
 }
 
-async function findExistingLogo(data: Category[], link: ProcessLink) {
-    const previousLink = data
+function findPreviousLink(data: Category[], link: ProcessLink) {
+    return data
         .find((category) => category.title === link.category)
         ?.links.find((item) => item.name === link.name);
+}
+
+async function findExistingLogo(data: Category[], link: ProcessLink) {
+    const previousLink = findPreviousLink(data, link);
     if (previousLink?.logo) {
         try {
             await fs.access(path.join(dir, previousLink.logo));
