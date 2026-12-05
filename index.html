@@ -14,15 +14,18 @@
 <header>
     <div id="header-wrap">
         <div class="landscape-frame">
-            <div id="header">
-                <canvas id="header-canvas" role="img" aria-label="Pretty weather graphic to soothe visitors"></canvas>
-                <canvas id="ground-canvas"></canvas>
-                <canvas id="sprites"></canvas>
-                <canvas id="overlay-canvas"></canvas>
-            </div>
+            <figure class="landscape-figure">
+                <div id="header">
+                    <canvas id="header-canvas" role="img" aria-label="Whimsical landscape in storybook style"></canvas>
+                    <canvas id="ground-canvas" aria-hidden="true"></canvas>
+                    <canvas id="sprites" aria-hidden="true"></canvas>
+                    <canvas id="overlay-canvas" aria-hidden="true"></canvas>
+                </div>
+                <figcaption id="scene-caption"></figcaption>
+            </figure>
             <div id="header-controls">
                 <span id="controls-legend" class="sr-only">Time of day</span>
-                <div id="time-select" role="radiogroup" aria-labelledby="controls-legend">
+                <div id="time-select" class="control-box" role="radiogroup" aria-labelledby="controls-legend">
                     <div class="time-item-wrap">
                         <input type="radio" id="day" name="time-of-day" value="day">
                         <label for="day">
@@ -72,8 +75,7 @@
                         </label>
                     </div>
                 </div>
-                <span class="control-separator" aria-hidden="true"></span>
-                <div class="weather-wrap">
+                <div class="weather-wrap control-box">
                     <label for="weather-select" id="weather-label">
                         <svg id="weather-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                              viewBox="0 0 24 24" aria-hidden="true">
@@ -115,6 +117,18 @@
         </div>
     </div>
 </header>
+<button
+    type="button"
+    id="kitty"
+    aria-pressed="false"
+    aria-describedby="kitty-instructions"
+>
+    <img src="./src/img/kitty.svg" alt="Hand-drawn cat floating in the weather scene" draggable="false"/>
+</button>
+<span id="kitty-instructions" class="sr-only">
+    Use arrow keys to move, Home to reset, or activate to pick up and place.
+</span>
+<span id="kitty-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
 
 <main id="app">
     <h1 class="wordmark">
@@ -143,9 +157,6 @@
         >. The build process uses
         <a href="https://vitejs.dev/">Vite</a>.
     </p>
-    <div id="kitty">
-        <img src="./src/img/kitty.svg" alt="Floating Kitty Graphic"/>
-    </div>
 </footer>
 
 <script type="module" src="/src/main.ts"></script>

@@ -15,7 +15,6 @@ export interface Link {
     name: string;
     subtitle: string;
     url: string;
-    logo?: string;
     icon?: string;
     iconColor?: IconColor;
 }

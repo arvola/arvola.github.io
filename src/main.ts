@@ -124,6 +124,17 @@ const adjustments: {
 ];
 
 window.addEventListener("keydown", (ev) => {
+    const target = ev.target as HTMLElement | null;
+    if (
+        target &&
+        (target.tagName === "INPUT" ||
+            target.tagName === "SELECT" ||
+            target.tagName === "TEXTAREA" ||
+            target.isContentEditable)
+    ) {
+        return;
+    }
+
     let adj = adjustments.find((it) => it.key === ev.key);
 
     if (adj) {

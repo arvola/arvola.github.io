@@ -26,9 +26,13 @@
     --accent: #527C39;
     --wordmark: #293D34;
     --border: #D9E4D8;
+    --header-border: 1px solid var(--border);
     --hover-bg: #E7EEE2;
     --control-bg: #FCFBF7;
+    --control-border: var(--border);
+    --control-hover-border: var(--border);
     --selected-bg: #E2EBDD;
+    --selected-border: var(--focus-ring);
     --focus-ring: #527C39;
 
     /* Bookmark icon palette */
@@ -110,6 +114,10 @@ a {
     width: 100%;
 }
 
+.landscape-figure {
+    margin: 0;
+}
+
 #header {
     box-sizing: border-box;
     width: 100%;
@@ -117,7 +125,18 @@ a {
     overflow: hidden;
     position: relative;
     border-radius: 5px;
-    border: 1px solid var(--border);
+    border: var(--header-border);
+}
+
+#scene-caption {
+    margin-block-start: 0.5rem;
+    padding-inline: 0.75rem;
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-style: italic;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: left;
 }
 
 .evening {
@@ -131,9 +150,13 @@ a {
     --accent: #E5AE91;
     --wordmark: #F1B487;
     --border: #514559;
+    --header-border: none;
     --hover-bg: #4B4053;
     --control-bg: #292737;
+    --control-border: var(--control-bg);
+    --control-hover-border: var(--hover-bg);
     --selected-bg: #594456;
+    --selected-border: var(--selected-bg);
     --focus-ring: #F1B487;
 
     /* Bookmark icon palette */
@@ -175,9 +198,13 @@ a {
     --accent: #95B9AB;
     --wordmark: #D8E4E5;
     --border: #354954;
+    --header-border: none;
     --hover-bg: #30434D;
     --control-bg: #22333E;
+    --control-border: var(--control-bg);
+    --control-hover-border: var(--hover-bg);
     --selected-bg: #394C53;
+    --selected-border: var(--selected-bg);
     --focus-ring: #95B9AB;
 
     /* Bookmark icon palette */
@@ -233,16 +260,48 @@ a {
 
 #kitty {
     position: absolute;
-    top: 132px;
+    top: 96px;
     left: 78px;
+    z-index: 5;
     width: 80px;
-    cursor: move;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: grab;
     user-select: none;
+    touch-action: none;
     transform: rotate(5deg);
+    border-radius: 12px;
+
+    &:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+    }
+
+    &[data-dragging="true"] {
+        cursor: grabbing;
+    }
+
+    &[data-placing="true"] {
+        outline: 2px dashed var(--focus-ring);
+        outline-offset: 4px;
+        cursor: crosshair;
+    }
 
     img {
+        display: block;
+        width: 100%;
+        height: auto;
         max-width: 100%;
+        pointer-events: none;
     }
+}
+
+html[data-kitty-placing="true"],
+html[data-kitty-placing="true"] * {
+    cursor: crosshair !important;
 }
 
 .rain #kitty:before {
@@ -296,19 +355,22 @@ a {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.625rem;
-    padding: 0.375rem;
-    background: var(--control-bg);
-    border: 1px solid var(--border);
-    border-radius: 0.625rem;
+    justify-content: flex-end;
+    gap: 0.5rem;
     color: var(--text);
     font: 500 0.8125rem/1.125rem var(--font-ui);
 }
 
+.control-box {
+    box-sizing: border-box;
+    padding: 0.375rem;
+    background: var(--control-bg);
+    border: 1px solid var(--control-border);
+    border-radius: 0.625rem;
+}
+
 #time-select {
     margin: 0;
-    padding: 0;
-    border: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -363,7 +425,7 @@ a {
     input[type="radio"]:checked + label {
         background: var(--selected-bg);
         color: var(--text);
-        border: 1px solid var(--focus-ring);
+        border: 1px solid var(--selected-border);
 
         .time-icon-line {
             display: none;
@@ -384,13 +446,6 @@ a {
         outline: 2px solid var(--focus-ring);
         outline-offset: 2px;
     }
-}
-
-.control-separator {
-    width: 1px;
-    height: 1.5rem;
-    background: var(--border);
-    flex: 0 0 1px;
 }
 
 .weather-wrap {
@@ -420,7 +475,7 @@ a {
     min-width: 7rem;
     padding: 0.25rem 0.5rem;
     background-color: var(--control-bg);
-    border: 1px solid var(--border);
+    border: 1px solid var(--control-border);
     border-radius: 0.3125rem;
     color: var(--text);
     font: inherit;
@@ -428,6 +483,7 @@ a {
 
     &:hover {
         background-color: var(--hover-bg);
+        border-color: var(--control-hover-border);
     }
 
     &:focus-visible {
@@ -460,10 +516,6 @@ a {
         width: 100%;
         margin-block-start: 0.75rem;
         justify-content: space-between;
-    }
-
-    .control-separator {
-        display: none;
     }
 
     #time-select {

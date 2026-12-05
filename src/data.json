@@ -8,8 +8,6 @@
         "name": "GitHub",
         "subtitle": "Mikael's GitHub account.",
         "url": "https://github.com/arvola",
-        "process": "",
-        "logo": "git-hub-3d2ddbf33c43c4c20f1f824792a5ec27.png",
         "icon": "github-fill",
         "iconColor": "neutral"
       },
@@ -18,8 +16,6 @@
         "name": "LinkedIn",
         "subtitle": "Mikael's LinkedIn account.",
         "url": "https://www.linkedin.com/in/mikael-arvola-08471979/",
-        "process": "",
-        "logo": "linked-in-cbcbc5cf161869e80d0487075c3c67d8.png",
         "icon": "linkedin-fill",
         "iconColor": "blue"
       },
@@ -28,8 +24,6 @@
         "name": "Woodworking Blog",
         "subtitle": "Mikael's blog on woodworking projects.",
         "url": "https://arvola.com/woodwork",
-        "process": "",
-        "logo": "woodworking-blog-720a0c592f548f8da61fc740c9a5adfb.png",
         "icon": "pencil-ruler-fill",
         "iconColor": "neutral"
       },
@@ -38,8 +32,6 @@
         "name": "BoardGameGeek",
         "subtitle": "Our board game collection.",
         "url": "https://boardgamegeek.com/collection/user/orblog?gallery=large&rankobjecttype=subtype&rankobjectid=1&columns=title%7Cstatus%7Cversion%7Crating%7Cbggrating%7Cplays%7Ccomment%7Ccommands&geekranks=Board%20Game%20Rank&excludesubtype=boardgameexpansion&own=1&objecttype=thing&ff=1&subtype=boardgame",
-        "process": "",
-        "logo": "board-game-geek-2f45bd085a93ccac4f6057efc8dbb665.png",
         "icon": "dices-fill",
         "iconColor": "orange"
       },
@@ -48,8 +40,6 @@
         "name": "Workplace",
         "subtitle": "U of I Graduate College.",
         "url": "https://grad.illinois.edu/",
-        "process": "",
-        "logo": "workplace-0a66d6cf9532d51a7382af84cc5a4a53.png",
         "icon": "mortarboard-fill",
         "iconColor": "orange"
       },
@@ -58,8 +48,6 @@
         "name": "TIDAL",
         "subtitle": "Music profile.",
         "url": "https://tidal.com/browse/user/26657545",
-        "process": "",
-        "logo": "tidal-aa6853899cca4d13b275f97b2b598258.png",
         "icon": "music-2-fill",
         "iconColor": "neutral"
       },
@@ -68,8 +56,6 @@
         "name": "Piano Tech",
         "subtitle": "Max-In Tune's Daniel.",
         "url": "https://www.maxintune.com/",
-        "process": "",
-        "logo": "piano-tech-f02a4316bdceeef25a56adbbc4251134.png",
         "icon": "audio-waveform-fill",
         "iconColor": "neutral"
       }
@@ -84,8 +70,6 @@
         "name": "TIDAL",
         "subtitle": "Her music profile.",
         "url": "https://tidal.com/browse/user/188173640",
-        "process": "",
-        "logo": "tidal-aa6853899cca4d13b275f97b2b598258.png",
         "icon": "music-2-fill",
         "iconColor": "neutral"
       },
@@ -94,8 +78,6 @@
         "name": "LibraryThing",
         "subtitle": "Book catalog.",
         "url": "https://www.librarything.com/profile/coleoptera",
-        "process": "",
-        "logo": "library-thing-f86c488353a5adb7103a765685c24d0b.png",
         "icon": "library-fill",
         "iconColor": "gold"
       },
@@ -104,8 +86,6 @@
         "name": "TinyCat",
         "subtitle": "Book catalog as well.",
         "url": "https://www.librarycat.org/lib/coleoptera",
-        "process": "",
-        "logo": "tiny-cat-dadb0e27021ae432297a1c6d4c59bb35.png",
         "icon": "cat-fill",
         "iconColor": "neutral"
       }
@@ -120,8 +100,6 @@
         "name": "Curio Spice",
         "subtitle": "Great, ethical spices.",
         "url": "https://curiospice.com/",
-        "process": "crop",
-        "logo": "curio-spice-c989007d17686c83f7e1c4fe84172c3a.png",
         "icon": "bowl-fill",
         "iconColor": "neutral"
       },
@@ -130,8 +108,6 @@
         "name": "Burlap & Barrel",
         "subtitle": "Select spices.",
         "url": "https://www.burlapandbarrel.com/",
-        "process": "crop",
-        "logo": "burlap-barrel-92b628e86cab9809b352231dc95ccd4d.png",
         "icon": "bottle-fill",
         "iconColor": "red"
       },
@@ -140,8 +116,6 @@
         "name": "Hibiki-An",
         "subtitle": "The best green tea.",
         "url": "https://www.hibiki-an.com/",
-        "process": "crop",
-        "logo": "hibiki-an-a38588e9221a27a7aee9ce5025950621.png",
         "icon": "teacup-fill",
         "iconColor": "green"
       },
@@ -150,8 +124,6 @@
         "name": "Adagio Teas",
         "subtitle": "The best rooibos.",
         "url": "https://www.adagio.com/",
-        "process": "crop",
-        "logo": "adagio-teas-f176add9768efefa5899ea464e87d0ce.png",
         "icon": "leaf-3-fill",
         "iconColor": "gold"
       }
@@ -166,8 +138,6 @@
         "name": "CU Woodshop Supply",
         "subtitle": "Local source of good lumber.",
         "url": "https://www.cuwoodshop.com/",
-        "process": "",
-        "logo": "cu-woodshop-supply-24b64587be5091b0b7a421c151f8df00.png",
         "icon": "tree-2-fill",
         "iconColor": "gold"
       },
@@ -176,8 +146,6 @@
         "name": "Paul Sellers",
         "subtitle": "Great woodworking teacher.",
         "url": "https://paulsellers.com/",
-        "process": "",
-        "logo": "paul-sellers-5120150603d7894cf49063fb93ee3f85.png",
         "icon": "hammer-fill",
         "iconColor": "blue"
       },
@@ -186,8 +154,6 @@
         "name": "Hyperkitten",
         "subtitle": "Excellent source for tools.",
         "url": "https://hyperkitten.com/",
-        "process": "",
-        "logo": "hyperkitten-2c9b19310e80f8e64cf9f441c688efae.png",
         "icon": "tool-fill",
         "iconColor": "orange"
       },
@@ -196,8 +162,6 @@
         "name": "Lost Art Press",
         "subtitle": "Fancy books on woodworking.",
         "url": "https://lostartpress.com/",
-        "process": "",
-        "logo": "lost-art-press-2dbca9bece887190e8348e5b5e717d1d.png",
         "icon": "book-2-fill",
         "iconColor": "neutral"
       }
@@ -212,8 +176,6 @@
         "name": "Illinois Extension",
         "subtitle": "Local University extension.",
         "url": "https://extension.illinois.edu/global/horticulture",
-        "process": "",
-        "logo": "illinois-extension-0a66d6cf9532d51a7382af84cc5a4a53.png",
         "icon": "school-fill",
         "iconColor": "orange"
       },
@@ -222,8 +184,6 @@
         "name": "Country Arbors Nursery",
         "subtitle": "Great local nursery.",
         "url": "https://countryarbors.com/",
-        "process": "crop",
-        "logo": "country-arbors-nursery-5f33ffe19e7b9b943af02fe2bf53cea8.png",
         "icon": "tree-fill",
         "iconColor": "green"
       },
@@ -232,8 +192,6 @@
         "name": "Johnny's Seeds",
         "subtitle": "Seends and tools.",
         "url": "https://www.johnnyseeds.com/",
-        "process": "crop",
-        "logo": "johnnys-seeds-21c71fb644a00c99972ba679d92992fd.png",
         "icon": "flowerpot-fill",
         "iconColor": "red"
       },
@@ -242,8 +200,6 @@
         "name": "Prairie Moon Nursery",
         "subtitle": "Native plants.",
         "url": "https://www.prairiemoon.com/",
-        "process": "crop",
-        "logo": "prairie-moon-nursery-0659872a8829051e5f5232b56d111240.png",
         "icon": "flower-2-fill",
         "iconColor": "green"
       },
@@ -252,8 +208,6 @@
         "name": "Lee Valley",
         "subtitle": "Quality gardening tools and supplies.",
         "url": "https://www.leevalley.com/",
-        "process": "crop",
-        "logo": "lee-valley-60b737243978fff703e18438cbf57eb0.png",
         "icon": "shovel-fill",
         "iconColor": "blue"
       },
@@ -262,8 +216,6 @@
         "name": "Rain garden LibGuides",
         "subtitle": "Good info on rain gardens.",
         "url": "https://guides.library.illinois.edu/raingarden",
-        "process": "",
-        "logo": "rain-garden-lib-guides-0a66d6cf9532d51a7382af84cc5a4a53.png",
         "icon": "watering-can-fill",
         "iconColor": "orange"
       }
@@ -278,8 +230,6 @@
         "name": "JetPens",
         "subtitle": "Cool pens and stationery.",
         "url": "https://www.jetpens.com/",
-        "process": "",
-        "logo": "jet-pens-5092e725f780d9956c6e512919f83346.png",
         "icon": "quill-pen-fill",
         "iconColor": "teal"
       },
@@ -288,8 +238,6 @@
         "name": "ElohirLeather",
         "subtitle": "Awesome leather journals.",
         "url": "https://www.etsy.com/shop/ElrohirLeather",
-        "process": "crop",
-        "logo": "elohir-leather-61e0738c7ffb4d5f4a44640b89aa3cf0.png",
         "icon": "diary-fill",
         "iconColor": "rose"
       },
@@ -298,8 +246,6 @@
         "name": "Oberon Design",
         "subtitle": "More awesome leather things.",
         "url": "https://www.oberondesign.com/",
-        "process": "crop",
-        "logo": "oberon-design-83c9774ae65a97858aa6a764be2180f3.png",
         "icon": "notebook-2-fill",
         "iconColor": "rose"
       },
@@ -308,8 +254,6 @@
         "name": "Fabrikate",
         "subtitle": "Cool bags and purses.",
         "url": "https://www.fabrikate.net/",
-        "process": "",
-        "logo": "fabrikate-291701e4107232af770ef0695d2cf400.jpeg",
         "icon": "shopping-bag-2-fill",
         "iconColor": "violet"
       },
@@ -318,8 +262,6 @@
         "name": "McMaster-Carr",
         "subtitle": "ALL the hardware.",
         "url": "https://www.mcmaster.com/",
-        "process": "",
-        "logo": "mc-master-carr-ea057d9ae418cb050081272792f53c8c.png",
         "icon": "settings-3-fill",
         "iconColor": "gold"
       },
@@ -328,8 +270,6 @@
         "name": "SparkFun",
         "subtitle": "Arduino and other electronics.",
         "url": "https://www.sparkfun.com/",
-        "process": "crop",
-        "logo": "spark-fun-bae9d6e4f6199a4e8c081bfff3c30578.png",
         "icon": "flame-fill",
         "iconColor": "red"
       },
@@ -338,8 +278,6 @@
         "name": "MarieWrightPottery",
         "subtitle": "Wonderful crystal glaze pottery.",
         "url": "https://www.etsy.com/shop/MarieWrightPottery",
-        "process": "",
-        "logo": "",
         "icon": "vase-fill",
         "iconColor": "neutral"
       }
@@ -354,8 +292,6 @@
         "name": "Prusa Research",
         "subtitle": "Solid, reliable 3D printers.",
         "url": "https://www.prusa3d.com/",
-        "process": "",
-        "logo": "prusa-research-9d4f55d1b43d9136b51bc6b6414a0c5e.png",
         "icon": "hexagons-fill",
         "iconColor": "orange"
       },
@@ -364,8 +300,6 @@
         "name": "Printables",
         "subtitle": "Best site for 3D models.",
         "url": "https://www.printables.com/",
-        "process": "crop",
-        "logo": "printables-1b49c652240af84a4a82bfec807aa4c7.png",
         "icon": "layers-fill",
         "iconColor": "orange"
       },
@@ -374,8 +308,6 @@
         "name": "Thingiverse",
         "subtitle": "Secondary site for models.",
         "url": "https://www.thingiverse.com/",
-        "process": "",
-        "logo": "thingiverse-bf114e2bb1f90d435ddd33f7a2a1a0e3.png",
         "icon": "box-3-fill",
         "iconColor": "blue"
       },
@@ -384,8 +316,6 @@
         "name": "Printed Solid",
         "subtitle": "Great filaments and supplies.",
         "url": "https://www.printedsolid.com/",
-        "process": "",
-        "logo": "printed-solid-de209e07dd879793cd85024d2255d96a.png",
         "icon": "cube-3d-fill",
         "iconColor": "red"
       }

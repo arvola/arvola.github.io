@@ -20,6 +20,8 @@ import {
     overcastNight,
 } from "./night.ts";
 import { AnySpec } from "./drawing/elements";
+import { kittyDescriptions, sceneDescriptions } from "./descriptions.ts";
+import { setKittyDescription } from "./drawing/kitty.ts";
 
 export interface TimeOfDay {
     clear: AnySpec[];
@@ -141,6 +143,26 @@ export function redrawIfNeeded() {
     }
 }
 
+function updateSceneDescriptions(
+    time: keyof Season,
+    weather: keyof TimeOfDay,
+) {
+    const caption = document.getElementById("scene-caption");
+    if (caption) {
+        const sceneText = sceneDescriptions[time]?.[weather]?.trim() || "";
+        caption.textContent = sceneText;
+        caption.hidden = !sceneText;
+    }
+
+    const kittyText =
+        weather === "rain"
+            ? kittyDescriptions.rain.trim() || kittyDescriptions.default.trim()
+            : kittyDescriptions.default.trim();
+    if (kittyText) {
+        setKittyDescription(kittyText);
+    }
+}
+
 export function drawScene(season: keyof Scenes, time: keyof Season, weather: keyof TimeOfDay = "clear") {
     if (!drawing) {
         const base = document.getElementById(
@@ -172,6 +194,8 @@ export function drawScene(season: keyof Scenes, time: keyof Season, weather: key
     console.log(spec);
 
     drawSpec(drawing, c, spec);
+
+    updateSceneDescriptions(time, weather);
 
     (document.getElementById(time) as HTMLInputElement).checked =
         true;
