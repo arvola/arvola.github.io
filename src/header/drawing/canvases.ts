@@ -26,16 +26,14 @@ export interface DrawingProps {
     height: number;
 }
 
-export function initCanvases(canvas: Canvases): Drawing {
-    let ctx: Contexts = {
-        base: canvas.base.getContext("2d")!,
-        ground: canvas.ground.getContext("2d")!,
-        overlay: canvas.overlay.getContext("2d")!,
-    };
+export function getViewportWidth(): number {
+    return Math.max(window.innerWidth, document.documentElement.clientWidth);
+}
 
+export function resizeCanvases(drawing: Drawing): Drawing {
     // 50% extra to give a little room for resizing the window
-    let width = Math.min(2200, Math.floor(window.innerWidth * 1.5));
-    let height = 220;
+    const width = Math.ceil(getViewportWidth() * 1.5);
+    const { canvas, ctx, height } = drawing;
 
     // Enlarge the canvases by the device pixel ratio to improve graphics quality
     for (let it of Object.values(canvas)) {
@@ -44,17 +42,30 @@ export function initCanvases(canvas: Canvases): Drawing {
         it.style.width = `${width}px`;
     }
 
+    // Scale the canvases to the right size after enlarging
+    ctx.base.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    ctx.ground.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    ctx.overlay.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+
     ctx.base.clearRect(0, 0, width, height);
 
-    // Scale the canvases to the right size after enlarging
-    ctx.base.scale(devicePixelRatio, devicePixelRatio);
-    ctx.ground.scale(devicePixelRatio, devicePixelRatio);
-    ctx.overlay.scale(devicePixelRatio, devicePixelRatio);
+    drawing.width = width;
+    return drawing;
+}
 
-    return {
+export function initCanvases(canvas: Canvases): Drawing {
+    let ctx: Contexts = {
+        base: canvas.base.getContext("2d")!,
+        ground: canvas.ground.getContext("2d")!,
+        overlay: canvas.overlay.getContext("2d")!,
+    };
+
+    const drawing: Drawing = {
         canvas,
         ctx,
-        width,
-        height,
+        width: 0,
+        height: 220,
     };
+
+    return resizeCanvases(drawing);
 }

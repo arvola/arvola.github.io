@@ -1,7 +1,13 @@
 import "./style.css";
 import "./data";
 import { positionAdjust, redrawSprites } from "./header/drawing/kitty.ts";
-import { drawScene, Scenes, Season, TimeOfDay } from "./header/header.ts";
+import {
+    drawScene,
+    redrawIfNeeded,
+    Scenes,
+    Season,
+    TimeOfDay,
+} from "./header/header.ts";
 
 let styleIndex = 0;
 
@@ -61,6 +67,14 @@ window.addEventListener("load", () => {
     } else {
         drawScene(season, "night");
     }
+
+    let resizeTimer: number | undefined;
+    window.addEventListener("resize", () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+            redrawIfNeeded();
+        }, 100);
+    });
 });
 
 /**

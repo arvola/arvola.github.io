@@ -1,4 +1,9 @@
-import { Drawing, initCanvases } from "./drawing/canvases.ts";
+import {
+    Drawing,
+    getViewportWidth,
+    initCanvases,
+    resizeCanvases,
+} from "./drawing/canvases.ts";
 import { colorsFromCanvas } from "./drawing/color.ts";
 import { cloudyDay, daytimeSpec, overcastDay, rainyDay } from "./daytime.ts";
 import { drawSpec } from "./drawing/draw.ts";
@@ -123,6 +128,18 @@ export type SceneType = keyof typeof scenes;
 export const Styles = Object.keys(scenes) as SceneType[];
 
 let drawing: Drawing;
+let currentScene: [keyof Scenes, keyof Season, keyof TimeOfDay] | null = null;
+
+export function redrawIfNeeded() {
+    if (!drawing || !currentScene) {
+        return;
+    }
+
+    if (getViewportWidth() > drawing.width) {
+        resizeCanvases(drawing);
+        drawScene(...currentScene);
+    }
+}
 
 export function drawScene(season: keyof Scenes, time: keyof Season, weather: keyof TimeOfDay = "clear") {
     if (!drawing) {
@@ -137,7 +154,11 @@ export function drawScene(season: keyof Scenes, time: keyof Season, weather: key
         ) as HTMLCanvasElement;
 
         drawing = initCanvases({ base, ground, overlay });
+    } else if (getViewportWidth() > drawing.width) {
+        resizeCanvases(drawing);
     }
+
+    currentScene = [season, time, weather];
 
     document.body.classList.value = season + " " + time + " " + weather;
     const c = colorsFromCanvas(drawing.canvas.base);

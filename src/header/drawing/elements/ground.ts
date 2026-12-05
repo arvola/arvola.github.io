@@ -8,7 +8,7 @@ export interface GroundSpec {
     darken?: number;
 }
 
-export const drawGround: SpecDrawingFunc<GroundSpec> = (spec, { ctx, c }) => {
+export const drawGround: SpecDrawingFunc<GroundSpec> = (spec, { ctx, c, width, height }) => {
     let colors = spec.colors || [
         "groundLighter",
         "groundLight",
@@ -25,6 +25,8 @@ export const drawGround: SpecDrawingFunc<GroundSpec> = (spec, { ctx, c }) => {
             }
             return colorFromSpec(it, c);
         }),
+        width,
+        height,
     );
 };
 
@@ -86,9 +88,14 @@ let groundses: [number, number][][] = [
     ],
 ];
 
-export function grounds(ctx: CanvasRenderingContext2D, colors: string[]) {
+export function grounds(
+    ctx: CanvasRenderingContext2D,
+    colors: string[],
+    width = 2200,
+    height = 220,
+) {
     groundses.map((it, index) => {
-        ground(ctx, colors[index], it);
+        ground(ctx, colors[index], it, width, height);
     });
 }
 
@@ -96,6 +103,8 @@ function ground(
     ctx: CanvasRenderingContext2D,
     color: string,
     curve: [number, number][],
+    width: number,
+    height: number,
 ) {
     ctx.beginPath();
 
@@ -103,8 +112,8 @@ function ground(
 
     bzCurve(ctx, curve);
 
-    ctx.lineTo(2200, 220);
-    ctx.lineTo(0, 220);
+    ctx.lineTo(Math.max(2200, width), height);
+    ctx.lineTo(0, height);
     ctx.closePath();
 
     ctx.fill();
