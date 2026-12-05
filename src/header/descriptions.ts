@@ -12,7 +12,7 @@ export const sceneDescriptions: Record<
         clear: "Sweeping green hills with a clear blue sky, a bright sun, and a few lonely clouds.",
         cloudy: "Sweeping green hills with a blue sky and a crowd of fluffy clouds.",
         overcast: "Sweeping green hills beneath a blanket of grey clouds.",
-        rain: "Rain-soaked green hills beneath an oppressive dark cloud pouring rain.",
+        rain: "Rain-soaked green hills beneath an oppressive dark cloud.",
     },
     evening: {
         clear: "A setting sun peeking over dark green hills, the reddened sky turning into a deep purple.",
