@@ -1,4 +1,6 @@
-for (const [galleryIndex, gallery] of document.querySelectorAll(".post-body .gallery").entries()) {
+let nextGalleryId = 0;
+
+export function enhanceGallery(gallery: HTMLElement, label = "Photo gallery") {
     const figures = Array.from(gallery.querySelectorAll<HTMLElement>(":scope > figure"));
     const photos = figures.flatMap((figure) => {
         const image = figure.querySelector("img");
@@ -6,9 +8,10 @@ for (const [galleryIndex, gallery] of document.querySelectorAll(".post-body .gal
     });
 
     // Leave the original figures readable if the block has no usable set of photos.
-    if (photos.length < 2 || photos.length !== figures.length) continue;
+    if (photos.length < 2 || photos.length !== figures.length) return;
 
-    const galleryId = `post-gallery-${galleryIndex + 1}`;
+    const document = gallery.ownerDocument;
+    const galleryId = `post-gallery-${++nextGalleryId}`;
     const thumbnails = document.createElement("ul");
     thumbnails.className = "gallery-thumbnails";
     // Keep list semantics in Safari when CSS removes the markers.
@@ -16,7 +19,7 @@ for (const [galleryIndex, gallery] of document.querySelectorAll(".post-body .gal
     thumbnails.setAttribute("aria-label", "Choose a photo");
 
     const announcement = document.createElement("p");
-    announcement.className = "sr-only";
+    announcement.className = "gallery-status";
     announcement.setAttribute("role", "status");
 
     const buttons = photos.map(({ figure, image }, index) => {
@@ -55,7 +58,7 @@ for (const [galleryIndex, gallery] of document.querySelectorAll(".post-body .gal
         if (announce) {
             const caption = photos[index].caption?.textContent?.trim();
             announcement.textContent = [`Showing photo ${index + 1} of ${photos.length}.`, caption].filter(Boolean).join(" ");
-            if (document.activeElement === buttons[index]) {
+            if (gallery.ownerDocument.activeElement === buttons[index]) {
                 buttons[index].scrollIntoView({ block: "nearest", inline: "nearest" });
             }
         }
@@ -63,8 +66,9 @@ for (const [galleryIndex, gallery] of document.querySelectorAll(".post-body .gal
 
     gallery.setAttribute("role", "group");
     gallery.setAttribute("aria-roledescription", "carousel");
-    gallery.setAttribute("aria-label", `Photo gallery ${galleryIndex + 1}`);
+    gallery.setAttribute("aria-label", label);
     gallery.append(thumbnails, announcement);
     photos.forEach(({ figure }) => { figure.hidden = true; });
     selectPhoto(0);
+    return thumbnails;
 }

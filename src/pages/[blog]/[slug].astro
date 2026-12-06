@@ -5,6 +5,7 @@ import { type BlogDef, blogSegment, blogUrl } from "../../blogs.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import { type BlogPost, getAllPublishedPosts } from "../../lib/blog-content.ts";
 import { formatPostDate } from "../../lib/posts.ts";
+import "../../styles/gallery.css";
 
 export const getStaticPaths = (async () =>
     (await getAllPublishedPosts()).map(({ blog, entry }) => ({
@@ -41,5 +42,9 @@ const { Content } = await render(post);
 </BlogLayout>
 
 <script>
-    import "../../gallery.ts";
+    import { enhanceGallery } from "../../gallery.ts";
+
+    for (const [index, gallery] of document.querySelectorAll<HTMLElement>(".post-body .gallery").entries()) {
+        enhanceGallery(gallery, `Photo gallery ${index + 1}`);
+    }
 </script>

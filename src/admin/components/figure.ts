@@ -53,12 +53,20 @@ export function writeFigure({ src, alt = "", caption }: Partial<Photo>): string 
     return "<figure>\n\n![" + description + "](" + destination + ")\n\n" + captionHtml(caption) + "</figure>";
 }
 
-export function previewFigure({ src, alt = "", caption }: Partial<Photo>, getAsset: GetAsset): string {
+export function previewFigure({ src, alt = "", caption }: Partial<Photo>, getAsset: GetAsset): HTMLElement | "" {
     if (!src) return "";
 
-    const url = getAsset(src)?.url ?? src;
-    return '<figure><img src="' + escapeHtml(url) + '" alt="' + escapeHtml(singleLineAlt(alt)) + '">'
-        + captionHtml(caption) + "</figure>";
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+    image.src = getAsset(src)?.url ?? src;
+    image.alt = singleLineAlt(alt);
+    figure.append(image);
+    if (caption) {
+        const figcaption = document.createElement("figcaption");
+        figcaption.textContent = caption;
+        figure.append(figcaption);
+    }
+    return figure;
 }
 
 export const figureComponent = {

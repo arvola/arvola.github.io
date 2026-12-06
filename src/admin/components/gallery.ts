@@ -1,4 +1,5 @@
 import type { EditorComponentDefinition } from "@sveltia/cms";
+import { enhanceGallery } from "../../gallery.ts";
 import { figurePattern, type Photo, photoFields, previewFigure, readFigure, writeFigure } from "./figure.ts";
 
 function galleryBlock(figures: string[]): string {
@@ -31,6 +32,21 @@ export const galleryComponent = {
         items: Array.from(body.matchAll(new RegExp(figurePattern, "gm")), readFigure),
     }),
     toBlock: ({ items = [] }: { items?: Partial<Photo>[] }) => galleryBlock(items.map(writeFigure)),
-    toPreview: ({ items = [] }: { items?: Partial<Photo>[] }, getAsset) =>
-        galleryBlock(items.map((photo) => previewFigure(photo, getAsset))),
+    toPreview: ({ items = [] }: { items?: Partial<Photo>[] }, getAsset) => {
+        const gallery = document.createElement("div");
+        gallery.className = "gallery";
+        for (const photo of items) {
+            const figure = previewFigure(photo, getAsset);
+            if (figure) gallery.append(figure);
+        }
+        if (!gallery.childElementCount) return "";
+
+        const thumbnails = enhanceGallery(gallery);
+        // Sveltia sends focus back to the editing field on preview clicks and Enter.
+        thumbnails?.addEventListener("click", (event) => event.stopPropagation());
+        thumbnails?.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") event.stopPropagation();
+        });
+        return gallery;
+    },
 } satisfies EditorComponentDefinition;
