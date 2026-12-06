@@ -1,0 +1,12 @@
+/* The preview has its own iframe, so rem-based typography and spacing can scale together. */
+:root {
+    font-size: 80%;
+}
+
+body {
+    background-color: var(--card-bg);
+}
+
+.blog-main {
+    padding-block-start: 1.25rem;
+}

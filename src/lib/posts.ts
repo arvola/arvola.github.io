@@ -32,11 +32,6 @@ export function publishedPosts<T extends PostEntry>(entries: readonly T[]): T[] 
         .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
 }
 
-/** Formats a post date for display, e.g. "5 December 2026". Front-matter dates are UTC. */
-export function formatPostDate(date: Date): string {
-    return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-}
-
 /**
  * Normalises a site path to the `/a/b/` form used by the routes. Like in Hugo, an alias without a leading slash is
  * relative to the blog (`post/old/x` → `/woodwork/post/old/x/`).

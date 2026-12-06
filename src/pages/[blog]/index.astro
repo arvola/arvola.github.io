@@ -3,7 +3,7 @@ import type { GetStaticPaths } from "astro";
 import { BLOGS, type BlogDef, blogSegment, postUrl } from "../../blogs.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import { getPublishedPosts } from "../../lib/blog-content.ts";
-import { formatPostDate } from "../../lib/posts.ts";
+import { formatPostDate } from "../../lib/post-date.ts";
 
 export const getStaticPaths = (() =>
     BLOGS.map((blog) => ({ params: { blog: blogSegment(blog) }, props: { blog } }))) satisfies GetStaticPaths;

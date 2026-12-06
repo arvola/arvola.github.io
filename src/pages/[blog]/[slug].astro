@@ -4,7 +4,7 @@ import { render } from "astro:content";
 import { type BlogDef, blogSegment, blogUrl } from "../../blogs.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import { type BlogPost, getAllPublishedPosts } from "../../lib/blog-content.ts";
-import { formatPostDate } from "../../lib/posts.ts";
+import { formatPostDate } from "../../lib/post-date.ts";
 import "../../styles/gallery.css";
 
 export const getStaticPaths = (async () =>

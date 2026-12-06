@@ -1,10 +1,20 @@
 import CMS from "@sveltia/cms";
-import galleryStyles from "../styles/gallery.css?raw";
+import { BLOGS } from "../blogs.ts";
+import blogStyles from "../styles/blog.css?inline";
+import galleryStyles from "../styles/gallery.css?inline";
+import previewStyles from "./blog-preview.css?inline";
+import { blogPreview } from "./blog-preview.ts";
 import { figureComponent } from "./components/figure.ts";
 import { galleryComponent } from "./components/gallery.ts";
 import { buildCmsConfig } from "./config.ts";
 
 CMS.registerEditorComponent(figureComponent);
 CMS.registerEditorComponent(galleryComponent);
-CMS.registerPreviewStyle(galleryStyles, { raw: true });
+for (const blog of BLOGS) {
+    CMS.registerPreviewStyle(blogStyles + "\n" + galleryStyles + "\n" + previewStyles, {
+        raw: true,
+        collection: blog.id,
+    });
+    CMS.registerPreviewTemplate(blog.id, blogPreview);
+}
 await CMS.init({ config: buildCmsConfig() });
