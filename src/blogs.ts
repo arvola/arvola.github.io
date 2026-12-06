@@ -1,5 +1,5 @@
 /**
- * The blog registry. Content collections, routes, the RSS feeds and (later) the CMS collections are all
+ * The blog registry. Content collections, routes, the RSS feeds and the CMS collections are all
  * derived from this list, so adding a blog means adding one entry here and creating its content folder.
  */
 export interface BlogDef {

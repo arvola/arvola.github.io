@@ -1,6 +1,30 @@
-import type { CmsConfig } from "@sveltia/cms";
+import type { CmsConfig, EntryCollection } from "@sveltia/cms";
+import { BLOGS, type BlogDef, blogContentDir } from "../blogs.ts";
 import { ICON_COLORS } from "../icons.ts";
 import { iconField } from "./fields/icon.ts";
+
+export function blogCollection(blog: BlogDef): EntryCollection {
+    return {
+        name: blog.id,
+        label: blog.label,
+        label_singular: "Blog post",
+        folder: blogContentDir(blog),
+        extension: "md",
+        create: true,
+        path: "{{slug}}/index",
+        media_folder: "",
+        public_folder: "",
+        fields: [
+            { name: "title", label: "Title", widget: "string" },
+            { name: "date", label: "Date", widget: "datetime", type: "date", format: "YYYY-MM-DD", default: "{{now}}" },
+            { name: "summary", label: "Summary", widget: "text", required: false },
+            { name: "tags", label: "Tags", widget: "list", required: false },
+            { name: "draft", label: "Draft", widget: "boolean", default: false },
+            { name: "aliases", label: "Aliases", widget: "list", required: false },
+            { name: "body", label: "Body", widget: "richtext", editor_components: ["figure", "gallery"] },
+        ],
+    };
+}
 
 export function buildCmsConfig(): CmsConfig {
     return {
@@ -65,6 +89,7 @@ export function buildCmsConfig(): CmsConfig {
                     },
                 ],
             },
+            ...BLOGS.map(blogCollection),
         ],
     };
 }

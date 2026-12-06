@@ -15,3 +15,11 @@
 </script>
 </body>
 </html>
+
+<style is:global>
+    /* Sveltia's hidden clone measures the text and grows the textarea. */
+    [data-component-name="x-figure"] [data-typed-key-path$=":alt"] .text-area > :is(textarea, .clone),
+    [data-component-name="x-gallery"] [data-typed-key-path$=":items.*.alt"] .text-area > :is(textarea, .clone) {
+        min-height: calc(2lh + 2 * var(--sui-textbox-multiline-padding, 16px));
+    }
+</style>

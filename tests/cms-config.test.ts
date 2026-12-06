@@ -1,6 +1,7 @@
-import type { Field, FileCollection, ListFieldWithSubFields } from "@sveltia/cms";
+import type { EntryCollection, Field, FileCollection, ListFieldWithSubFields } from "@sveltia/cms";
 import { describe, expect, it } from "vitest";
 import { buildCmsConfig } from "../src/admin/config.ts";
+import { BLOGS, blogContentDir } from "../src/blogs.ts";
 import { ICON_COLORS, ICONS } from "../src/icons.ts";
 import { LINKS_FILE, loadLinks } from "../src/lib/links.ts";
 
@@ -45,6 +46,38 @@ describe("buildCmsConfig", () => {
             widget: "string",
             pattern: ["^https?://", "Must start with http:// or https://"],
         });
+    });
+
+    it("lets editors create page bundles with relative images for each registered blog", () => {
+        const blogs = config.collections?.filter((collection): collection is EntryCollection =>
+            "folder" in collection,
+        );
+
+        expect(blogs?.map(({ name }) => name)).toEqual(BLOGS.map(({ id }) => id));
+        for (const blog of BLOGS) {
+            const collection = blogs?.find(({ name }) => name === blog.id);
+            expect(collection).toMatchObject({
+                label: blog.label,
+                folder: blogContentDir(blog),
+                extension: "md",
+                create: true,
+                path: "{{slug}}/index",
+                media_folder: "",
+                public_folder: "",
+            });
+            expect(collection?.fields?.map(({ name, widget }) => [name, widget])).toEqual([
+                ["title", "string"],
+                ["date", "datetime"],
+                ["summary", "text"],
+                ["tags", "list"],
+                ["draft", "boolean"],
+                ["aliases", "list"],
+                ["body", "richtext"],
+            ]);
+            expect(collection?.fields?.find(({ name }) => name === "body")).toMatchObject({
+                editor_components: ["figure", "gallery"],
+            });
+        }
     });
 
     it("offers the same icons and colours as the homepage", () => {
