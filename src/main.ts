@@ -1,5 +1,4 @@
 import "./style.css";
-import "./data";
 import { positionAdjust, redrawSprites } from "./header/drawing/kitty.ts";
 import {
     drawScene,

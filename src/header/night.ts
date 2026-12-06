@@ -1,4 +1,4 @@
-import milky from "../img/milkyway.png";
+import milky from "../img/milkyway.png?url";
 import {AnySpec} from "./drawing/elements";
 import {bigClouds, mediumClouds, smallClouds} from "./drawing/elements/clouds.ts";
 

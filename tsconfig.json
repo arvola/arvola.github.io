@@ -1,22 +1,11 @@
 {
+    "extends": "astro/tsconfigs/strict",
     "compilerOptions": {
-        "target": "ES2022",
         "useDefineForClassFields": true,
-        "module": "ESNext",
+        "verbatimModuleSyntax": false,
         "lib": ["DOM", "DOM.Iterable", "ESNext"],
-        "skipLibCheck": true,
-        "types": [],
-
-        /* Bundler mode */
-        "moduleResolution": "bundler",
-        "allowImportingTsExtensions": true,
-        "resolveJsonModule": true,
-        "isolatedModules": true,
-        "noEmit": true,
-
-        /* Linting */
-        "strict": true,
-        "rootDir": "src"
+        "types": []
     },
-    "include": ["src"]
+    "include": [".astro/types.d.ts", "astro.config.ts", "src", "tests"],
+    "exclude": ["dist"]
 }

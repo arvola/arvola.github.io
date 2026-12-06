@@ -1,0 +1,42 @@
+---
+import { DEFAULT_BOOKMARK_ICON, iconSvg, isIconColor, resolveCategoryIcon, type IconColor } from "../icons.ts";
+import { loadLinks } from "../lib/links.ts";
+
+const categories = loadLinks();
+
+function categoryIcon(icon?: string): string | null {
+    const name = resolveCategoryIcon(icon);
+    return name ? iconSvg(name) : null;
+}
+
+function bookmarkIcon(icon?: string): string | null {
+    return (icon ? iconSvg(icon) : null) ?? iconSvg(DEFAULT_BOOKMARK_ICON);
+}
+
+function bookmarkColor(color?: string): IconColor {
+    return isIconColor(color) ? color : "neutral";
+}
+---
+<div id="boxes">
+    {categories.map((cat, catIndex) => (
+        <section class="bookmark-card" aria-labelledby={`cat-${catIndex}`}>
+            <header class="category-heading">
+                <span class="category-icon" aria-hidden="true"><Fragment set:html={categoryIcon(cat.icon)} /></span>
+                <h2 id={`cat-${catIndex}`}>{cat.title}</h2>
+            </header>
+            <ul class="bookmark-list">
+                {cat.links.map((link) => (
+                    <li>
+                        <a class="bookmark-row" href={link.url}>
+                            <span class="bookmark-icon" data-icon-color={bookmarkColor(link.iconColor)} aria-hidden="true"><Fragment set:html={bookmarkIcon(link.icon)} /></span>
+                            <span class="bookmark-copy">
+                                <span class="bookmark-name">{link.name}</span>
+                                <span class="bookmark-description">{link.subtitle}</span>
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    ))}
+</div>

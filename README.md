@@ -15,10 +15,13 @@ It is largely written from scratch:
 
 ## Links
 
-The links are pulled from a Google Sheet by running [`scripts/links.ts`](./scripts/links.ts) with `npm run links`,
-and the data is saved into [`src/data.json`](./src/data.json).
+The site is built with [Astro](https://astro.build/). The links live in
+[`src/content/home/links.yml`](./src/content/home/links.yml) as categories with their links, and they are rendered
+into the page at build time. The build fails with a description of the problem if the file doesn't match the schema
+in [`src/lib/links.ts`](./src/lib/links.ts).
 
-I wanted it to be simple for my wife to edit the links as well, and a Google Sheet seemed like an easy solution.
+I wanted it to be simple for my wife to edit the links as well, so the file is set up to be edited with
+[Sveltia CMS](https://github.com/sveltia/sveltia-cms).
 
 ## Graphic
 

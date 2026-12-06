@@ -135,17 +135,32 @@ export function resolveCategoryIcon(icon?: string): IconName | null {
     if (!icon) {
         return null;
     }
-    if (icon in ICONS) {
-        return icon as IconName;
+    if (isIconName(icon)) {
+        return icon;
     }
-    return CATEGORY_ICONS[icon] ?? null;
+    return Object.hasOwn(CATEGORY_ICONS, icon) ? CATEGORY_ICONS[icon] : null;
+}
+
+export function isIconName(name: unknown): name is IconName {
+    return typeof name === "string" && Object.hasOwn(ICONS, name);
+}
+
+/**
+ * Returns the full `<svg>` markup for an icon, or null for an unknown name. Safe to use on the server.
+ */
+export function iconSvg(name: string): string | null {
+    if (!isIconName(name)) {
+        return null;
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 }
 
 export function createIconElement(name: string): SVGSVGElement | null {
-    if (!(name in ICONS)) {
+    const svg = iconSvg(name);
+    if (!svg) {
         return null;
     }
     const template = document.createElement("template");
-    template.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name as IconName]}</svg>`;
+    template.innerHTML = svg;
     return template.content.firstElementChild as SVGSVGElement | null;
 }

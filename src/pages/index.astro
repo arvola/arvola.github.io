@@ -1,3 +1,7 @@
+---
+import LinkBoxes from "../components/LinkBoxes.astro";
+import kitty from "../img/kitty.svg";
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -123,7 +127,7 @@
     aria-pressed="false"
     aria-describedby="kitty-instructions"
 >
-    <img src="./src/img/kitty.svg" alt="Hand-drawn cat floating in the weather scene" draggable="false"/>
+    <img src={kitty.src} alt="Hand-drawn cat floating in the weather scene" draggable="false"/>
 </button>
 <span id="kitty-instructions" class="sr-only">
     Use arrow keys to move, Home to reset, or activate to pick up and place.
@@ -138,7 +142,7 @@
         </span>
     </h1>
 
-    <div id="boxes"></div>
+    <LinkBoxes/>
 </main>
 <footer id="footer">
     <p>
@@ -154,11 +158,14 @@
         <a
                 href="https://www.npmjs.com/package/simplex-noise"
         >simplex-noise</a
-        >. The build process uses
-        <a href="https://vitejs.dev/">Vite</a>.
+        >. The site is built with
+        <a href="https://astro.build/">Astro</a>, and the content is edited with
+        <a href="https://github.com/sveltia/sveltia-cms">Sveltia CMS</a>.
     </p>
 </footer>
 
-<script type="module" src="/src/main.ts"></script>
+<script>
+    import "../main.ts";
+</script>
 </body>
 </html>

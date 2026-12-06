@@ -1,0 +1,197 @@
+categories:
+  - title: This Is My
+    icon: link-2-line
+    links:
+      - name: GitHub
+        subtitle: Mikael's GitHub account.
+        url: https://github.com/arvola
+        icon: github-fill
+        iconColor: neutral
+      - name: LinkedIn
+        subtitle: Mikael's LinkedIn account.
+        url: https://www.linkedin.com/in/mikael-arvola-08471979/
+        icon: linkedin-fill
+        iconColor: blue
+      - name: Woodworking Blog
+        subtitle: Mikael's blog on woodworking projects.
+        url: https://arvola.com/woodwork
+        icon: pencil-ruler-fill
+        iconColor: neutral
+      - name: BoardGameGeek
+        subtitle: Our board game collection.
+        url: https://boardgamegeek.com/collection/user/orblog?gallery=large&rankobjecttype=subtype&rankobjectid=1&columns=title%7Cstatus%7Cversion%7Crating%7Cbggrating%7Cplays%7Ccomment%7Ccommands&geekranks=Board%20Game%20Rank&excludesubtype=boardgameexpansion&own=1&objecttype=thing&ff=1&subtype=boardgame
+        icon: dices-fill
+        iconColor: orange
+      - name: Workplace
+        subtitle: U of I Graduate College.
+        url: https://grad.illinois.edu/
+        icon: mortarboard-fill
+        iconColor: orange
+      - name: TIDAL
+        subtitle: Music profile.
+        url: https://tidal.com/browse/user/26657545
+        icon: music-2-fill
+        iconColor: neutral
+      - name: Piano Tech
+        subtitle: Max-In Tune's Daniel.
+        url: https://www.maxintune.com/
+        icon: audio-waveform-fill
+        iconColor: neutral
+  - title: This Is Her
+    icon: bug-line
+    links:
+      - name: TIDAL
+        subtitle: Her music profile.
+        url: https://tidal.com/browse/user/188173640
+        icon: music-2-fill
+        iconColor: neutral
+      - name: LibraryThing
+        subtitle: Book catalog.
+        url: https://www.librarything.com/profile/coleoptera
+        icon: library-fill
+        iconColor: gold
+      - name: TinyCat
+        subtitle: Book catalog as well.
+        url: https://www.librarycat.org/lib/coleoptera
+        icon: cat-fill
+        iconColor: neutral
+  - title: Food
+    icon: fork-knife-line
+    links:
+      - name: Curio Spice
+        subtitle: Great, ethical spices.
+        url: https://curiospice.com/
+        icon: bowl-fill
+        iconColor: neutral
+      - name: Burlap & Barrel
+        subtitle: Select spices.
+        url: https://www.burlapandbarrel.com/
+        icon: bottle-fill
+        iconColor: red
+      - name: Hibiki-An
+        subtitle: The best green tea.
+        url: https://www.hibiki-an.com/
+        icon: teacup-fill
+        iconColor: green
+      - name: Adagio Teas
+        subtitle: The best rooibos.
+        url: https://www.adagio.com/
+        icon: leaf-3-fill
+        iconColor: gold
+  - title: Woodworking
+    icon: axe-line
+    links:
+      - name: CU Woodshop Supply
+        subtitle: Local source of good lumber.
+        url: https://www.cuwoodshop.com/
+        icon: tree-2-fill
+        iconColor: gold
+      - name: Paul Sellers
+        subtitle: Great woodworking teacher.
+        url: https://paulsellers.com/
+        icon: hammer-fill
+        iconColor: blue
+      - name: Hyperkitten
+        subtitle: Excellent source for tools.
+        url: https://hyperkitten.com/
+        icon: tool-fill
+        iconColor: orange
+      - name: Lost Art Press
+        subtitle: Fancy books on woodworking.
+        url: https://lostartpress.com/
+        icon: book-2-fill
+        iconColor: neutral
+  - title: Gardening
+    icon: leaf-line
+    links:
+      - name: Illinois Extension
+        subtitle: Local University extension.
+        url: https://extension.illinois.edu/global/horticulture
+        icon: school-fill
+        iconColor: orange
+      - name: Country Arbors Nursery
+        subtitle: Great local nursery.
+        url: https://countryarbors.com/
+        icon: tree-fill
+        iconColor: green
+      - name: Johnny's Seeds
+        subtitle: Seends and tools.
+        url: https://www.johnnyseeds.com/
+        icon: flowerpot-fill
+        iconColor: red
+      - name: Prairie Moon Nursery
+        subtitle: Native plants.
+        url: https://www.prairiemoon.com/
+        icon: flower-2-fill
+        iconColor: green
+      - name: Lee Valley
+        subtitle: Quality gardening tools and supplies.
+        url: https://www.leevalley.com/
+        icon: shovel-fill
+        iconColor: blue
+      - name: Rain garden LibGuides
+        subtitle: Good info on rain gardens.
+        url: https://guides.library.illinois.edu/raingarden
+        icon: watering-can-fill
+        iconColor: orange
+  - title: Shopping
+    icon: shopping-cart-2-line
+    links:
+      - name: JetPens
+        subtitle: Cool pens and stationery.
+        url: https://www.jetpens.com/
+        icon: quill-pen-fill
+        iconColor: teal
+      - name: ElohirLeather
+        subtitle: Awesome leather journals.
+        url: https://www.etsy.com/shop/ElrohirLeather
+        icon: diary-fill
+        iconColor: rose
+      - name: Oberon Design
+        subtitle: More awesome leather things.
+        url: https://www.oberondesign.com/
+        icon: notebook-2-fill
+        iconColor: rose
+      - name: Fabrikate
+        subtitle: Cool bags and purses.
+        url: https://www.fabrikate.net/
+        icon: shopping-bag-2-fill
+        iconColor: violet
+      - name: McMaster-Carr
+        subtitle: ALL the hardware.
+        url: https://www.mcmaster.com/
+        icon: settings-3-fill
+        iconColor: gold
+      - name: SparkFun
+        subtitle: Arduino and other electronics.
+        url: https://www.sparkfun.com/
+        icon: flame-fill
+        iconColor: red
+      - name: MarieWrightPottery
+        subtitle: Wonderful crystal glaze pottery.
+        url: https://www.etsy.com/shop/MarieWrightPottery
+        icon: vase-fill
+        iconColor: neutral
+  - title: 3D Printing
+    icon: cube-3d-line
+    links:
+      - name: Prusa Research
+        subtitle: Solid, reliable 3D printers.
+        url: https://www.prusa3d.com/
+        icon: hexagons-fill
+        iconColor: orange
+      - name: Printables
+        subtitle: Best site for 3D models.
+        url: https://www.printables.com/
+        icon: layers-fill
+        iconColor: orange
+      - name: Thingiverse
+        subtitle: Secondary site for models.
+        url: https://www.thingiverse.com/
+        icon: box-3-fill
+        iconColor: blue
+      - name: Printed Solid
+        subtitle: Great filaments and supplies.
+        url: https://www.printedsolid.com/
+        icon: cube-3d-fill
+        iconColor: red
