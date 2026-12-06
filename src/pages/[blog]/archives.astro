@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths } from "astro";
+import { BLOGS, type BlogDef, blogSegment, postUrl } from "../../blogs.ts";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import { getPublishedPosts } from "../../lib/blog-content.ts";
+import { formatPostDate } from "../../lib/post-date.ts";
+
+export const getStaticPaths = (() =>
+    BLOGS.map((blog) => ({ params: { blog: blogSegment(blog) }, props: { blog } }))) satisfies GetStaticPaths;
+
+interface Props {
+    blog: BlogDef;
+}
+
+const { blog } = Astro.props;
+const posts = await getPublishedPosts(blog);
+const postsByYear = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear());
+---
+<BlogLayout blog={blog} section="archives" title="Archives">
+    <div class="blog-listing blog-archives">
+        <h1 class="blog-listing-heading">Archives</h1>
+        {posts.length === 0 && <p class="blog-empty">No posts yet.</p>}
+        {[...postsByYear].map(([year, entries]) => (
+            <section class="archive-year" aria-labelledby={`year-${year}`}>
+                <h2 id={`year-${year}`}>{year}</h2>
+                <ul class="post-list" role="list">
+                    {entries.map((post) => (
+                        <li>
+                            <h3><a href={postUrl(blog, post.id)}>{post.data.title}</a></h3>
+                            <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        ))}
+    </div>
+</BlogLayout>

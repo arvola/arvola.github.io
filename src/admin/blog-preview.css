@@ -3,10 +3,7 @@
     font-size: 80%;
 }
 
-body {
-    background-color: var(--card-bg);
-}
-
-.blog-main {
-    padding-block-start: 1.25rem;
+.blog.blog-main {
+    min-height: 0;
+    padding-block: 1.25rem;
 }

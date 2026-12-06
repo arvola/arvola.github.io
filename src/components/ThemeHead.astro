@@ -1,0 +1,24 @@
+<script is:inline>
+    (() => {
+        const root = document.documentElement;
+
+        function restoreTime() {
+            try {
+                const stored = localStorage.getItem("arvola-time");
+                if (stored === "day" || stored === "evening" || stored === "night") {
+                    root.dataset.time = stored;
+                }
+            } catch {
+                // Keep the current time when storage is unavailable.
+            }
+        }
+
+        // Match Home's initial scene, which uses Central Standard Time.
+        const hour = (new Date().getUTCHours() + 18) % 24;
+        root.dataset.time = hour < 9 || hour >= 21 ? "night" : hour < 18 ? "day" : "evening";
+        restoreTime();
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) restoreTime();
+        });
+    })();
+</script>

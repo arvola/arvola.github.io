@@ -9,7 +9,7 @@ export function blogPreview({ entry, widgetFor }: CustomPreviewTemplateProps) {
     const date = typeof dateValue === "string" ? new Date(dateValue) : undefined;
     const tags = entry.getIn(["data", "tags"]);
 
-    return h("main", { className: "blog-main" },
+    return h("main", { className: "blog blog-main" },
         h("article", null,
             h("header", { className: "post-header" },
                 h("h1", { "data-key-path": "title" }, typeof title === "string" ? title : ""),
@@ -18,7 +18,7 @@ export function blogPreview({ entry, widgetFor }: CustomPreviewTemplateProps) {
                         formatPostDate(date),
                     ),
                 tags?.size > 0 &&
-                    h("ul", { className: "post-tags", "aria-label": "Tags", "data-key-path": "tags" },
+                    h("ul", { className: "post-tags", role: "list", "aria-label": "Keywords", "data-key-path": "tags" },
                         tags.map((tag: string, index: number) => h("li", { key: index }, tag)).toArray(),
                     ),
             ),

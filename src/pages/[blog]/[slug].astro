@@ -21,13 +21,13 @@ interface Props {
 const { blog, post } = Astro.props;
 const { Content } = await render(post);
 ---
-<BlogLayout blog={blog} title={post.data.title} description={post.data.summary}>
+<BlogLayout blog={blog} section="latest" title={post.data.title} description={post.data.summary}>
     <article class="post">
         <header class="post-header">
             <h1>{post.data.title}</h1>
             <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
             {post.data.tags.length > 0 && (
-                <ul class="post-tags" aria-label="Tags">
+                <ul class="post-tags" role="list" aria-label="Keywords">
                     {post.data.tags.map((tag) => <li>{tag}</li>)}
                 </ul>
             )}
@@ -46,5 +46,15 @@ const { Content } = await render(post);
 
     for (const [index, gallery] of document.querySelectorAll<HTMLElement>(".post-body .gallery").entries()) {
         enhanceGallery(gallery, `Photo gallery ${index + 1}`);
+    }
+
+    for (const table of document.querySelectorAll<HTMLTableElement>(".post-body table")) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-scroll";
+        wrapper.tabIndex = 0;
+        wrapper.setAttribute("role", "region");
+        wrapper.setAttribute("aria-label", table.caption?.textContent?.trim() || "Table");
+        table.before(wrapper);
+        wrapper.append(table);
     }
 </script>

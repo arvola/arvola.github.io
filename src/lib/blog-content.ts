@@ -6,10 +6,17 @@ export type BlogPost = CollectionEntry<CollectionKey>;
 
 /** Pages that exist outside the blogs, aliases must not replace them. */
 const SITE_ROUTES = ["/", "/admin/"];
+const BLOG_SECTIONS = ["archives", "about"];
 
 /** The blog's published posts, newest first. */
 export async function getPublishedPosts(blog: BlogDef): Promise<BlogPost[]> {
-    return publishedPosts(await getCollection(blog.id as CollectionKey));
+    const posts = publishedPosts(await getCollection(blog.id as CollectionKey));
+    for (const post of posts) {
+        if (BLOG_SECTIONS.includes(post.id)) {
+            throw new Error(`Blog post "${postUrl(blog, post.id)}" collides with a blog page.`);
+        }
+    }
+    return posts;
 }
 
 /** The published posts of every registered blog. */
@@ -24,7 +31,7 @@ export async function getAllPublishedPosts(): Promise<{ blog: BlogDef; entry: Bl
 export function realRoutes(posts: readonly { blog: BlogDef; entry: BlogPost }[]): string[] {
     return [
         ...SITE_ROUTES,
-        ...BLOGS.map(blogUrl),
+        ...BLOGS.flatMap((blog) => [blogUrl(blog), ...BLOG_SECTIONS.map((section) => postUrl(blog, section))]),
         ...posts.map(({ blog, entry }) => postUrl(blog, entry.id)),
     ];
 }

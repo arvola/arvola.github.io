@@ -8,36 +8,7 @@ import {
     TimeOfDay,
 } from "./header/header.ts";
 
-let styleIndex = 0;
-
-function getSelectedScene(): [keyof Scenes, keyof Season, keyof TimeOfDay] {
-    let season = document.getElementById("season-select") as HTMLInputElement;
-    let weather = document.getElementById("weather-select") as HTMLInputElement;
-    let time = document.querySelector(
-        "#time-select :checked",
-    ) as HTMLInputElement;
-
-    return [
-        season.value as keyof Scenes,
-        time.value as keyof Season,
-        weather.value as keyof TimeOfDay,
-    ];
-}
-
 window.addEventListener("load", () => {
-    document.querySelectorAll("#time-select input")?.forEach((element) => {
-        element.addEventListener("change", () => {
-            drawScene(...getSelectedScene());
-        });
-    });
-
-    document
-        .getElementById("weather-select")
-        ?.addEventListener("change", () => {
-            drawScene(...getSelectedScene());
-        });
-
-
     // Determine current season based on user's locale
     const getCurrentSeason = (): keyof Scenes => {
         const month = new Date().getMonth(); // 0-11, 0 is January and 11 is December
@@ -57,15 +28,42 @@ window.addEventListener("load", () => {
     };
 
     const season = getCurrentSeason();
-    // Draw the art based on Central Standard Time
-    const hour = (new Date().getUTCHours() + 18) % 24;
-    if (hour >= 9 && hour < 18) {
-        drawScene(season, "day");
-    } else if (hour >= 18 && hour < 21) {
-        drawScene(season, "evening");
-    } else {
-        drawScene(season, "night");
+    const weather = document.querySelector<HTMLSelectElement>("#weather-select")!;
+
+    function updateScene() {
+        const time = document.documentElement.dataset.time as keyof Season;
+        drawScene(season, time, weather.value as keyof TimeOfDay);
     }
+
+    function restoreWeather() {
+        try {
+            const stored = localStorage.getItem("arvola-weather");
+            if (stored && Array.from(weather.options).some((option) => option.value === stored)) {
+                weather.value = stored;
+            }
+        } catch {
+            // Keep the current weather when storage is unavailable.
+        }
+    }
+
+    document.getElementById("time-select")?.addEventListener("change", updateScene);
+    weather.addEventListener("change", () => {
+        try {
+            localStorage.setItem("arvola-weather", weather.value);
+        } catch {
+            // Weather selection still works when storage is unavailable.
+        }
+        updateScene();
+    });
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+            restoreWeather();
+            updateScene();
+        }
+    });
+
+    restoreWeather();
+    updateScene();
 
     let resizeTimer: number | undefined;
     window.addEventListener("resize", () => {

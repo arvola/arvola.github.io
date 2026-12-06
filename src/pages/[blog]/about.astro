@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from "astro";
+import { BLOGS, type BlogDef, blogSegment } from "../../blogs.ts";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+
+export const getStaticPaths = (() =>
+    BLOGS.map((blog) => ({ params: { blog: blogSegment(blog) }, props: { blog } }))) satisfies GetStaticPaths;
+
+interface Props {
+    blog: BlogDef;
+}
+
+const { blog } = Astro.props;
+---
+<BlogLayout blog={blog} section="about" title="About">
+    <div class="blog-about">
+        <h1 class="blog-page-title">About</h1>
+        <div class="post-body">
+            <p>{blog.description}</p>
+        </div>
+    </div>
+</BlogLayout>
