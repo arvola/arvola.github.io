@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import { type BlogDef, blogSegment, blogUrl } from "../../blogs.ts";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import { type BlogPost, getAllPublishedPosts } from "../../lib/blog-content.ts";
+import { formatPostDate } from "../../lib/posts.ts";
+
+export const getStaticPaths = (async () =>
+    (await getAllPublishedPosts()).map(({ blog, entry }) => ({
+        params: { blog: blogSegment(blog), slug: entry.id },
+        props: { blog, post: entry },
+    }))) satisfies GetStaticPaths;
+
+interface Props {
+    blog: BlogDef;
+    post: BlogPost;
+}
+
+const { blog, post } = Astro.props;
+const { Content } = await render(post);
+---
+<BlogLayout blog={blog} title={post.data.title} description={post.data.summary}>
+    <article class="post">
+        <header class="post-header">
+            <h1>{post.data.title}</h1>
+            <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+            {post.data.tags.length > 0 && (
+                <ul class="post-tags" aria-label="Tags">
+                    {post.data.tags.map((tag) => <li>{tag}</li>)}
+                </ul>
+            )}
+        </header>
+        <div class="post-body">
+            <Content/>
+        </div>
+        <footer class="post-footer">
+            <a href={blogUrl(blog)}>&larr; All posts</a>
+        </footer>
+    </article>
+</BlogLayout>

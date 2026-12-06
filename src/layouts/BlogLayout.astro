@@ -1,0 +1,48 @@
+---
+import "../styles/blog.css";
+import { type BlogDef, blogUrl } from "../blogs.ts";
+
+interface Props {
+    blog: BlogDef;
+    /** Page title, the blog title is appended. Omit on the blog's front page. */
+    title?: string;
+    description?: string;
+}
+
+const { blog, title, description = blog.description } = Astro.props;
+const pageTitle = title ? `${title} | ${blog.title}` : blog.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const feedUrl = `${blogUrl(blog)}index.xml`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="manifest" href="/site.webmanifest"/>
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"/>
+    <meta name="msapplication-TileColor" content="#00aba9"/>
+    <meta name="theme-color" content="#ffffff"/>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description}/>
+    <link rel="canonical" href={canonical}/>
+    <link rel="alternate" type="application/rss+xml" title={blog.title} href={feedUrl}/>
+    <meta property="og:title" content={pageTitle}/>
+    <meta property="og:description" content={description}/>
+</head>
+<body>
+<header class="blog-header">
+    <p class="blog-title"><a href={blogUrl(blog)}>{blog.title}</a></p>
+    <nav class="blog-nav" aria-label="Site">
+        <a href="/">Arvola Home</a>
+        <a href={feedUrl}>RSS</a>
+    </nav>
+</header>
+<main class="blog-main">
+    <slot/>
+</main>
+<footer class="blog-footer">
+    <p>&#169; {new Date().getFullYear()} Mikael Arvola.</p>
+</footer>
+</body>
+</html>

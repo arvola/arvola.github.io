@@ -6,11 +6,12 @@
     "scripts": {
         "dev": "astro dev",
         "host-dev": "astro dev --host",
-        "build": "tsc && astro build",
+        "build": "astro sync && tsc && astro build",
         "preview": "astro preview",
         "test": "vitest run"
     },
     "dependencies": {
+        "@astrojs/rss": "^4.0.20",
         "@sveltia/cms": "^5.6.2",
         "simplex-noise": "^4.0.3"
     },
