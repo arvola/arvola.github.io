@@ -7,7 +7,7 @@
         "dev": "astro dev",
         "host-dev": "astro dev --host",
         "build": "astro sync && tsc && astro build",
-        "preview": "astro preview",
+        "preview": "npm run build && astro preview",
         "test": "vitest run"
     },
     "dependencies": {
