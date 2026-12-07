@@ -345,7 +345,7 @@
         inline-size: auto;
         max-block-size: min(31.25rem, 65vh);
         margin-inline: auto;
-        border-radius: 0.5rem;
+        border-radius: 2px;
         object-fit: contain;
     }
 
