@@ -155,6 +155,19 @@ export function iconSvg(name: string): string | null {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 }
 
+export function categoryIcon(icon?: string): string | null {
+    const name = resolveCategoryIcon(icon);
+    return name ? iconSvg(name) : null;
+}
+
+export function bookmarkIcon(icon?: string): string | null {
+    return (icon ? iconSvg(icon) : null) ?? iconSvg(DEFAULT_BOOKMARK_ICON);
+}
+
+export function bookmarkColor(color: unknown): IconColor {
+    return isIconColor(color) ? color : "neutral";
+}
+
 export function createIconElement(name: string): SVGSVGElement | null {
     const svg = iconSvg(name);
     if (!svg) {

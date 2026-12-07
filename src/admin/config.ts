@@ -14,6 +14,8 @@ export function blogCollection(blog: BlogDef): EntryCollection {
         path: "{{slug}}/index",
         media_folder: "",
         public_folder: "",
+        table_columns: ["title", "date", "tags", "draft"],
+        sortable_fields: ["title", { field: "date", default_sort: "desc" }],
         fields: [
             { name: "title", label: "Title", widget: "string" },
             { name: "date", label: "Date", widget: "datetime", type: "date", format: "YYYY-MM-DD", default: "{{now}}" },
@@ -53,6 +55,7 @@ export function buildCmsConfig(): CmsConfig {
                                 widget: "list",
                                 label_singular: "Category",
                                 summary: "{{fields.title}}",
+                                collapsed: true,
                                 required: false,
                                 fields: [
                                     { name: "title", label: "Title", widget: "string" },
@@ -63,6 +66,7 @@ export function buildCmsConfig(): CmsConfig {
                                         widget: "list",
                                         label_singular: "Link",
                                         summary: "{{fields.name}}",
+                                        collapsed: true,
                                         required: false,
                                         fields: [
                                             { name: "name", label: "Name", widget: "string" },

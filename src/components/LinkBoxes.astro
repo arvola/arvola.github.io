@@ -1,21 +1,8 @@
 ---
-import { DEFAULT_BOOKMARK_ICON, iconSvg, isIconColor, resolveCategoryIcon, type IconColor } from "../icons.ts";
+import { bookmarkColor, bookmarkIcon, categoryIcon } from "../icons.ts";
 import { loadLinks } from "../lib/links.ts";
 
 const categories = loadLinks();
-
-function categoryIcon(icon?: string): string | null {
-    const name = resolveCategoryIcon(icon);
-    return name ? iconSvg(name) : null;
-}
-
-function bookmarkIcon(icon?: string): string | null {
-    return (icon ? iconSvg(icon) : null) ?? iconSvg(DEFAULT_BOOKMARK_ICON);
-}
-
-function bookmarkColor(color?: string): IconColor {
-    return isIconColor(color) ? color : "neutral";
-}
 ---
 <div id="boxes">
     {categories.map((cat, catIndex) => (
