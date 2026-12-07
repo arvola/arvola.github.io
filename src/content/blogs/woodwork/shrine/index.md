@@ -58,9 +58,9 @@ The shelves were glued in mostly to the left board as well, rather than the
 back. I wanted to make sure the movement of the back panel would not cause
 issues.
 
-I added little pegs to the perimiter of the small shelves to make sure cats
+I added little pegs to the perimeter of the small shelves to make sure cats
 couldn't knock the boxes out of the shelves. The pegs I made from a long dowel
-of walnut
+of walnut.
 
 <figure>
 
