@@ -35,7 +35,8 @@ export function buildCmsConfig(): CmsConfig {
             name: "github",
             repo: "arvola/arvola.github.io",
             branch: "main",
-            base_url: "https://sveltia-cms-auth.example.workers.dev",
+            auth_type: "additions",
+            base_url: "https://sveltia.arvola.com",
         },
         media_folder: "public/uploads",
         public_folder: "/uploads",
@@ -58,8 +59,17 @@ export function buildCmsConfig(): CmsConfig {
                                 collapsed: true,
                                 required: false,
                                 fields: [
-                                    { name: "title", label: "Title", widget: "string" },
-                                    iconField({ name: "icon", label: "Icon", variant: "line", required: false }),
+                                    {
+                                        name: "title",
+                                        label: "Title",
+                                        widget: "string",
+                                    },
+                                    iconField({
+                                        name: "icon",
+                                        label: "Icon",
+                                        variant: "line",
+                                        required: false,
+                                    }),
                                     {
                                         name: "links",
                                         label: "Links",
@@ -69,15 +79,32 @@ export function buildCmsConfig(): CmsConfig {
                                         collapsed: true,
                                         required: false,
                                         fields: [
-                                            { name: "name", label: "Name", widget: "string" },
-                                            { name: "subtitle", label: "Description", widget: "string", required: false },
+                                            {
+                                                name: "name",
+                                                label: "Name",
+                                                widget: "string",
+                                            },
+                                            {
+                                                name: "subtitle",
+                                                label: "Description",
+                                                widget: "string",
+                                                required: false,
+                                            },
                                             {
                                                 name: "url",
                                                 label: "URL",
                                                 widget: "string",
-                                                pattern: ["^https?://", "Must start with http:// or https://"],
+                                                pattern: [
+                                                    "^https?://",
+                                                    "Must start with http:// or https://",
+                                                ],
                                             },
-                                            iconField({ name: "icon", label: "Icon", variant: "fill", required: false }),
+                                            iconField({
+                                                name: "icon",
+                                                label: "Icon",
+                                                variant: "fill",
+                                                required: false,
+                                            }),
                                             {
                                                 name: "iconColor",
                                                 label: "Icon colour",

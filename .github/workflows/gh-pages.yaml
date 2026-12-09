@@ -40,6 +40,8 @@ jobs:
       - name: Test
         run: npm test
       - name: Build
+        env:
+          PUBLIC_CMS_AUTH_URL: ${{ vars.PUBLIC_CMS_AUTH_URL }}
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v6

@@ -1,5 +1,5 @@
 import type { EntryCollection, Field, FileCollection, ListFieldWithSubFields } from "@sveltia/cms";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildCmsConfig } from "../src/admin/config.ts";
 import { BLOGS, blogContentDir } from "../src/blogs.ts";
 import { ICON_COLORS, ICONS } from "../src/icons.ts";
@@ -28,8 +28,17 @@ describe("buildCmsConfig", () => {
             name: "github",
             repo: "arvola/arvola.github.io",
             branch: "main",
-            base_url: "https://sveltia-cms-auth.example.workers.dev",
         });
+    });
+
+    it("uses the configured Worker URL for GitHub sign-in", () => {
+        const url = "https://auth.example.org";
+        vi.stubEnv("PUBLIC_CMS_AUTH_URL", url);
+        try {
+            expect(buildCmsConfig().backend).toMatchObject({ base_url: url });
+        } finally {
+            vi.unstubAllEnvs();
+        }
     });
 
     it("edits the homepage YAML through nested category and link lists", () => {

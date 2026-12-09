@@ -4,7 +4,7 @@ This is a simple homepage for [arvola.com](https://arvola.com), with links to so
 
 It is largely written from scratch:
 
-- The only JavaScript library being used in production is [simplex-noise](https://www.npmjs.com/package/simplex-noise) - 
+- The only JavaScript library used by the homepage is [simplex-noise](https://www.npmjs.com/package/simplex-noise) -
   it seemed silly to rewrite a basic algorithm for noise. 
 - The build tools in development are existing tools.
 - The graphics are mostly generated with code, with a few exceptions:
@@ -22,6 +22,29 @@ in [`src/lib/links.ts`](./src/lib/links.ts).
 
 I wanted it to be simple for my wife to edit the links as well, so the file is set up to be edited with
 [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
+
+## Editing the site
+
+Open [the site editor](https://arvola.com/admin/) and choose **Sign in with GitHub**. Each editor uses their own GitHub account and authorizes the app on first sign-in.
+
+- Choose **Home page → Links** to add, rename or reorder categories and links.
+- Choose **Woodworking blog** to write a post. Use **Figure** for a single photo or **Gallery** for a group. Keep **Draft** checked to keep a saved post off the public blog.
+
+Saving a change in the live CMS commits it directly to `main`. GitHub Actions tests and builds the site, then deploys it to Pages. Check the [deployment workflow](https://github.com/arvola/arvola.github.io/actions/workflows/gh-pages.yaml) to see when the change is live.
+
+## Setting up GitHub sign-in
+
+The site owner configures authentication once for both editors.
+
+1. Follow **Deploy to Cloudflare** in the [Sveltia CMS Authenticator repository](https://github.com/sveltia/sveltia-cms-auth). Open the deployed Worker in Cloudflare and copy its HTTPS origin, such as `https://sveltia-cms-auth.<your-subdomain>.workers.dev`.
+2. [Register a GitHub OAuth App](https://github.com/settings/applications/new). Give it a recognizable name such as **Arvola site editor**, set the homepage URL to `https://arvola.com`, and set the authorization callback URL to the Worker origin followed by `/callback`. Register the app, copy its Client ID and generate a client secret.
+3. In the Worker's **Settings → Variables and Secrets**, set `GITHUB_CLIENT_ID` to the Client ID, store `GITHUB_CLIENT_SECRET` as a secret, and set `ALLOWED_DOMAINS` to `arvola.com`. Save and deploy the Worker.
+4. In the site repository, open **Settings → Secrets and variables → Actions → Variables**. Create the repository variable `PUBLIC_CMS_AUTH_URL` with the Worker origin alone (omit `/callback`). The Pages build uses this public value for `backend.base_url` in [the CMS config](./src/admin/config.ts). Run **Deploy static content to Pages** from the Actions tab to rebuild with the new value.
+5. Under **Settings → Collaborators**, invite the second editor by GitHub username. Have them accept the invitation so their account has write access to the repository. Both accounts need permission to commit content directly to `main`.
+
+## Editing a local checkout
+
+With Node.js 26 installed, run `npm ci` and `npm run dev` from the repository root. Open `/admin/` on the local URL printed by Astro in desktop Chrome or Edge. Choose **Work with Local Repository**, select the repository root and allow read/write access. This mode saves edits into the checkout without GitHub sign-in. Preview them on the local site, then commit and push when ready to publish.
 
 ## Graphic
 
