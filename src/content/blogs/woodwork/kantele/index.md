@@ -18,28 +18,21 @@ This is a project I originally completed in 2020.
 <figcaption>Figure 1. The completed kantele.</figcaption>
 </figure>
 
-A [kantele](https://en.wikipedia.org/wiki/Kantele) is a traditional
-Finnish box zither, a string instrument. It is typically plucked or
-strummed, but can also be used with a bow.
+A [kantele](https://en.wikipedia.org/wiki/Kantele) is a traditional Finnish box zither, a string instrument. It is typically plucked or strummed, but can also be used with a bow.
 
-Since it was my first time building one, I found some pre-existing plans
-from [Michael J King](http://www.michaeljking.com/index.htm). The plans
-provided all the necessary information for sizing and placement for the
-tuning pins.
+Since it was my first time building one, I found some pre-existing plans from [Michael J King](http://www.michaeljking.com/index.htm). The plans provided all the necessary information for sizing and placement for the tuning pins.
 
+I found some nice quarter-sawn sapele for the soundboard, a beautiful wood that's also a decent tone wood. The sides of the frame are also from the same board of sapele, and then for the rest I chose hard maple as a good wood for holding the tuning pins and the stock steel bar.
+
+When gluing the frame, I inserted a few dowels between the maple and the sapele sides to stop movement during gluing. I added an additional piece of sapele on the bottom of the maple head to complete the frame, and then did shaping using chisels, gouges, rasps and files to finish off the shape of the frame.
+
+<div class="gallery">
 <figure>
 
 ![A printed paper plan of the kantele outline, with the string and tuning pin positions marked, laid over a sapele board.](plan.jpg)
 
 <figcaption>Figure 2. Printed paper plan for the soundboard.</figcaption>
 </figure>
-
-I found some nice quarter-sawn sapele for the soundboard, a beautiful
-wood that's also a decent tone wood. The sides of the frame are also
-from the same board of sapele, and then for the rest I chose hard maple
-as a good wood for holding the tuning pins and the stock steel bar.
-
-<div class="gallery">
 <figure>
 
 ![Two long sapele strips and a maple block on the bench, pressed together by red-handled bar clamps.](frame-stock.jpg)
@@ -58,24 +51,15 @@ as a good wood for holding the tuning pins and the stock steel bar.
 
 <figcaption>Figure 5. Shaping the frame.</figcaption>
 </figure>
-</div>
-
-When gluing the frame, I inserted a few dowels between the maple and
-the sapele sides to stop movement during gluing. I added an additional piece
-of sapele on the bottom of the maple head to complete the frame, and then
-did shaping using chisels, gouges, rasps and files to finish off the shape
-of the frame.
-
 <figure>
 
 ![The assembled kantele frame made of sapele and maple, lying on the workbench.](frame.jpg)
 
 <figcaption>Figure 6. Completed frame.</figcaption>
 </figure>
+</div>
 
-Next, it was time to attach the soundboard. I cut it to a very rough shape
-first for gluing it to the frame, and then trimmed it down to match the
-frame after.
+Next, it was time to attach the soundboard. I cut it to a very rough shape first for gluing it to the frame, and then trimmed it down to match the frame after.
 
 <figure>
 
@@ -84,9 +68,7 @@ frame after.
 <figcaption>Figure 7. Gluing on the soundboard.</figcaption>
 </figure>
 
-I wanted to add some accent between the soundboard and the maple head,
-so I made some strips of wood from bloodwood and wenge. The red and dark
-colors complement the otherwise fairly light instrument very nicely.
+I wanted to add some accent between the soundboard and the maple head, so I made some strips of wood from bloodwood and wenge. The red and dark colors complement the otherwise fairly light instrument very nicely.
 
 <div class="gallery">
 <figure>
@@ -121,10 +103,11 @@ colors complement the otherwise fairly light instrument very nicely.
 </figure>
 </div>
 
-With the frame and the soundboard complete, it only remained to add the main
-stock that holds the steel bar for the strings to attach. I spent a lot of
-time shaping the stock, since that's where the player's right hand rests most
-of the time.
+With the frame and the soundboard complete, it only remained to add the main stock that holds the steel bar for the strings to attach. I spent a lot of time shaping the stock, since that's where the player's right hand rests most of the time.
+
+Before proceeding to add the hardware parts, I added the finish to the wood. I wanted to do a classic French polish, which is basically rubbing on very, very thin layers of shellac to build up a hundred or more layers of finish. It's time-consuming, but the outcome is stunning. Unfortunately I forgot to take pictures of the process.
+
+After finishing, I added the steel bar to the stock, drilled the holes for the zither pins, and added strings.
 
 <div class="gallery">
 <figure>
@@ -139,15 +122,6 @@ of the time.
 
 <figcaption>Figure 14. Wooden parts fully assembled.</figcaption>
 </figure>
-</div>
-
-Before proceeding to add the hardware parts, I added the finish to the wood.
-I wanted to do a classic French polish, which is basically rubbing on
-very, very thin layers of shellac to build up a hundred or more layers
-of finish. It's time-consuming, but the outcome is stunning. Unfortunately
-I forgot to take pictures of the process.
-
-<div class="gallery">
 <figure>
 
 ![A steel rod being fitted through the holes in the maple stock of the kantele.](rod.jpg)
@@ -160,16 +134,12 @@ I forgot to take pictures of the process.
 
 <figcaption>Figure 16. Drilling holes for the zither pins. The only time I used a power tool.</figcaption>
 </figure>
-</div>
-
-After finishing, I added the steel bar to the stock, drilled the holes for
-the zither pins, and added strings.
-
 <figure>
 
 ![Close-up of the finished tuning pins along the maple head, with the strings and the dark accent strip running beside them.](finish.jpg)
 
 <figcaption>Figure 17. Detail of the accent after finishing.</figcaption>
 </figure>
+</div>
 
 Thank you for reading.
