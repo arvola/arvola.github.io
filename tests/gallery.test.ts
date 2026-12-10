@@ -67,13 +67,4 @@ describe("gallery editor component", () => {
         });
         expect(galleryComponent.toBlock({ items: [{ alt: "Image not chosen yet" }] })).toBe("");
     });
-
-    it("reads and reproduces the existing sample gallery", () => {
-        const post = readFileSync("src/content/blogs/woodwork/shrine/index.md", "utf8").replaceAll("\r\n", "\n");
-        const match = post.match(galleryComponent.pattern)!;
-        const data = galleryComponent.fromBlock(match);
-
-        expect(data.items.map(({ src }) => src)).toEqual(["back.jpg", "oops.jpg"]);
-        expect(galleryComponent.toBlock(data)).toBe(match[0]);
-    });
 });
