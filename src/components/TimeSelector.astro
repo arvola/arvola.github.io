@@ -1,5 +1,11 @@
-<span id="controls-legend" class="sr-only">Time of day</span>
-<div id="time-select" class="control-box" role="radiogroup" aria-labelledby="controls-legend">
+---
+interface Props {
+    label: string;
+}
+
+const { label } = Astro.props;
+---
+<div id="time-select" class="control-box" role="radiogroup" aria-label={label}>
     <div class="time-item-wrap">
         <input type="radio" id="day" name="time-of-day" value="day" checked>
         <label for="day">

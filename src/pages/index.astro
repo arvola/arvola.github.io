@@ -32,7 +32,7 @@ import kitty from "../img/kitty.svg";
                 <figcaption id="scene-caption"></figcaption>
             </figure>
             <div id="header-controls">
-                <TimeSelector/>
+                <TimeSelector label="Time of day for the landscape illustration"/>
                 <div class="weather-wrap control-box">
                     <label for="weather-select" id="weather-label">
                         <svg id="weather-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -74,19 +74,19 @@ import kitty from "../img/kitty.svg";
             </div>
         </div>
     </div>
+    <button
+        type="button"
+        id="kitty"
+        aria-pressed="false"
+        aria-describedby="kitty-instructions"
+    >
+        <img src={kitty.src} alt="Hand-drawn cat floating in the weather scene" draggable="false"/>
+    </button>
+    <span id="kitty-instructions" class="sr-only">
+        Use arrow keys to move, Home to reset, or activate to pick up and place.
+    </span>
+    <span id="kitty-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
 </header>
-<button
-    type="button"
-    id="kitty"
-    aria-pressed="false"
-    aria-describedby="kitty-instructions"
->
-    <img src={kitty.src} alt="Hand-drawn cat floating in the weather scene" draggable="false"/>
-</button>
-<span id="kitty-instructions" class="sr-only">
-    Use arrow keys to move, Home to reset, or activate to pick up and place.
-</span>
-<span id="kitty-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
 
 <main id="app">
     <h1 class="wordmark">

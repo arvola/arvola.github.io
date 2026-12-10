@@ -8,14 +8,14 @@ import Wordmark from "../components/Wordmark.astro";
 
 interface Props {
     blog: BlogDef;
-    /** Page title, the blog title is appended. Omit on the blog's front page. */
-    title?: string;
+    /** Page heading, followed by the blog name in the document title. */
+    title: string;
     description?: string;
     section: "latest" | "archives" | "about";
 }
 
 const { blog, title, description = blog.description, section } = Astro.props;
-const pageTitle = title ? `${title} | ${blog.title}` : blog.title;
+const pageTitle = `${title} | ${blog.title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const latest = blogUrl(blog);
 const feedUrl = `${latest}index.xml`;
@@ -44,7 +44,7 @@ const navigation = [
 </head>
 <body class="blog">
 <header class="blog-header">
-    <div class="blog-time"><TimeSelector/></div>
+    <div class="blog-time"><TimeSelector label="Time of day for the blog color theme"/></div>
     <a class="wordmark" href={latest}>
         <Wordmark subtitle={blog.title.replace(/^Arvola /, "")}/>
     </a>

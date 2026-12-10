@@ -11,10 +11,11 @@ interface Props {
 }
 
 const { blog } = Astro.props;
+const title = "About";
 ---
-<BlogLayout blog={blog} section="about" title="About">
+<BlogLayout blog={blog} section="about" title={title}>
     <div class="blog-about">
-        <h1 class="blog-page-title">About</h1>
+        <h1 class="blog-page-title">{title}</h1>
         <div class="post-body">
             <p>{blog.description}</p>
         </div>

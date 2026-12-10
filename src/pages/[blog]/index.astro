@@ -15,15 +15,16 @@ interface Props {
 }
 
 const { blog } = Astro.props;
+const title = "Latest articles";
 const recentPosts = (await getPublishedPosts(blog)).slice(0, 6);
 const entries = await Promise.all(recentPosts.map(async (post) => ({
     post,
     thumbnail: await getPostThumbnail(post),
 })));
 ---
-<BlogLayout blog={blog} section="latest">
+<BlogLayout blog={blog} section="latest" title={title}>
     <div class="blog-listing blog-latest">
-        <h1 class="blog-listing-heading">Latest articles</h1>
+        <h1 class="blog-listing-heading">{title}</h1>
         {entries.length === 0 ? (
             <p class="blog-empty">No posts yet.</p>
         ) : (

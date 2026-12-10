@@ -13,12 +13,13 @@ interface Props {
 }
 
 const { blog } = Astro.props;
+const title = "Archives";
 const posts = await getPublishedPosts(blog);
 const postsByYear = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear());
 ---
-<BlogLayout blog={blog} section="archives" title="Archives">
+<BlogLayout blog={blog} section="archives" title={title}>
     <div class="blog-listing blog-archives">
-        <h1 class="blog-listing-heading">Archives</h1>
+        <h1 class="blog-listing-heading">{title}</h1>
         {posts.length === 0 && <p class="blog-empty">No posts yet.</p>}
         {[...postsByYear].map(([year, entries]) => (
             <section class="archive-year" aria-labelledby={`year-${year}`}>
