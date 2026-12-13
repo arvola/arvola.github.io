@@ -1,4 +1,4 @@
-import CMS from "@sveltia/cms";
+import CMS, { type CustomPreviewTemplateProps } from "@sveltia/cms";
 import { BLOGS } from "../blogs.ts";
 import themeStyles from "../styles/theme.css?inline";
 import blogStyles from "../styles/blog.css?inline";
@@ -18,7 +18,7 @@ for (const blog of BLOGS) {
         raw: true,
         collection: blog.id,
     });
-    CMS.registerPreviewTemplate(blog.id, blogPreview);
+    CMS.registerPreviewTemplate(blog.id, (props: CustomPreviewTemplateProps) => blogPreview(props, blog.id));
 }
 CMS.registerPreviewStyle([themeStyles, linksPreviewStyles].join("\n"), {
     raw: true,

@@ -23,6 +23,13 @@ export const BLOGS: BlogDef[] = [
         description: "Mikael's woodworking journal.",
         basePath: "/woodwork",
     },
+    {
+        id: "piano",
+        title: "Arvola Piano",
+        label: "Piano blog",
+        description: "A journal about learning to play and understand the music of Frédéric Chopin.",
+        basePath: "/piano",
+    },
 ];
 
 export const BLOG_CONTENT_ROOT = "src/content/blogs";

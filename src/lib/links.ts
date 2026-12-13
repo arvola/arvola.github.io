@@ -2,6 +2,7 @@ import { z } from "astro/zod";
 import { parse } from "yaml";
 import linksSource from "../content/home/links.yml?raw";
 import { ICON_COLORS } from "../icons.ts";
+import { LINK_URL_MESSAGE, LINK_URL_PATTERN } from "../link-url.ts";
 
 export const LINKS_FILE = "src/content/home/links.yml";
 
@@ -15,7 +16,7 @@ function optional<T extends z.ZodType>(schema: T) {
 export const LinkSchema = z.object({
     name: z.string().min(1),
     subtitle: z.preprocess((value) => value ?? "", z.string()),
-    url: z.string().regex(/^https?:\/\//, "URL must start with http:// or https://"),
+    url: z.string().regex(LINK_URL_PATTERN, LINK_URL_MESSAGE),
     icon: optional(z.string()),
     iconColor: optional(z.enum(ICON_COLORS)),
 });

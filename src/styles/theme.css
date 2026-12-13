@@ -161,6 +161,51 @@ a {
     border-radius: 0.625rem;
 }
 
+[data-blog="piano"],
+:root[data-blog="piano"][data-time] {
+    --page-bg: #E6CCAB;
+    --card-bg: #FFFAF1;
+    --text: #302B38;
+    --text-muted: #5D4A46;
+    --accent: #713A63;
+    --wordmark: #512A48;
+    --border: #D6BC9B;
+    --control-bg: #FBF0E0;
+    --selected-bg: #E9D2E0;
+    --hover-bg: #F4E6D4;
+    --focus-ring: var(--accent);
+    --control-border: var(--border);
+    --control-hover-border: var(--border);
+    --selected-border: var(--focus-ring);
+    background-color: var(--page-bg);
+}
+
+:root[data-blog="piano"][data-time="evening"] {
+    --page-bg: #422D3B;
+    --card-bg: #372D34;
+    --text: #F3E5DC;
+    --text-muted: #D1BDC7;
+    --accent: #E4B4C5;
+    --wordmark: #F0C8B8;
+    --border: #594451;
+    --control-bg: #382B36;
+    --selected-bg: #594253;
+    --hover-bg: #483641;
+}
+
+:root[data-blog="piano"][data-time="night"] {
+    --page-bg: #181B30;
+    --card-bg: #23263A;
+    --text: #E5E4F1;
+    --text-muted: #B8BDD4;
+    --accent: #B2BFE9;
+    --wordmark: #D5C7ED;
+    --border: #383D54;
+    --control-bg: #22253A;
+    --selected-bg: #353C59;
+    --hover-bg: #30364D;
+}
+
 #time-select {
     margin: 0;
     display: flex;

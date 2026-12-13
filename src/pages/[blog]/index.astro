@@ -1,7 +1,10 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { Image } from "astro:assets";
+import { parse } from "yaml";
 import { BLOGS, type BlogDef, blogSegment, blogUrl, postUrl } from "../../blogs.ts";
+import { ICONS } from "../../icons.ts";
+import pianoSite from "../../content/blogs/piano/site.yml?raw";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import { getPublishedPosts } from "../../lib/blog-content.ts";
 import { formatPostDate } from "../../lib/post-date.ts";
@@ -15,16 +18,26 @@ interface Props {
 }
 
 const { blog } = Astro.props;
-const title = "Latest articles";
+const piano = blog.id === "piano";
+const title = piano ? "Learning Chopin" : "Latest articles";
+const subtitle: string | undefined = piano ? parse(pianoSite).subtitle : undefined;
 const recentPosts = (await getPublishedPosts(blog)).slice(0, 6);
 const entries = await Promise.all(recentPosts.map(async (post) => ({
     post,
-    thumbnail: await getPostThumbnail(post),
+    thumbnail: piano ? undefined : await getPostThumbnail(post),
 })));
 ---
 <BlogLayout blog={blog} section="latest" title={title}>
     <div class="blog-listing blog-latest">
-        <h1 class="blog-listing-heading">{title}</h1>
+        {piano ? (
+            <header class="piano-intro">
+                <span class="blog-ornament" aria-hidden="true"><Fragment set:html={ICONS["music-2-fill"]}/></span>
+                <h1>{title}</h1>
+                {subtitle && <p>{subtitle}</p>}
+            </header>
+        ) : (
+            <h1 class="blog-listing-heading">{title}</h1>
+        )}
         {entries.length === 0 ? (
             <p class="blog-empty">No posts yet.</p>
         ) : (
@@ -42,7 +55,15 @@ const entries = await Promise.all(recentPosts.map(async (post) => ({
                             />
                         )}
                         <div class="post-list-copy">
-                            <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+                            <div class={piano ? "piano-entry-meta" : undefined}>
+                                <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+                                {piano && post.data.category && <span class="piano-category">{post.data.category}</span>}
+                            </div>
+                            {piano && !!post.data.compositions?.length && (
+                                <ul class="post-tags" role="list" aria-label="Compositions">
+                                    {post.data.compositions.map((name) => <li>{name}</li>)}
+                                </ul>
+                            )}
                             <h2><a class="post-title-link" href={postUrl(blog, post.id)}>{post.data.title}</a></h2>
                             {post.data.summary?.trim() && <p>{post.data.summary}</p>}
                             {post.data.tags.length > 0 && (

@@ -1,6 +1,7 @@
-import type { CmsConfig, EntryCollection } from "@sveltia/cms";
+import type { CmsConfig, EntryCollection, Field } from "@sveltia/cms";
 import { BLOGS, type BlogDef, blogContentDir } from "../blogs.ts";
 import { ICON_COLORS } from "../icons.ts";
+import { LINK_URL_MESSAGE, LINK_URL_PATTERN } from "../link-url.ts";
 import { iconField } from "./fields/icon.ts";
 
 export function blogCollection(blog: BlogDef): EntryCollection {
@@ -23,6 +24,20 @@ export function blogCollection(blog: BlogDef): EntryCollection {
             { name: "tags", label: "Tags", widget: "list", required: false },
             { name: "draft", label: "Draft", widget: "boolean", default: false },
             { name: "aliases", label: "Aliases", widget: "list", required: false },
+            ...(blog.id === "piano" ? [
+                { name: "category", label: "Editorial category", widget: "string", required: false },
+                { name: "compositions", label: "Composition names", widget: "list", required: false },
+                {
+                    name: "recordings",
+                    label: "Recordings",
+                    widget: "list",
+                    required: false,
+                    fields: [
+                        { name: "title", label: "Recording title", widget: "string" },
+                        { name: "src", label: "Audio file", widget: "file" },
+                    ],
+                },
+            ] satisfies Field[] : []),
             { name: "body", label: "Body", widget: "richtext", editor_components: ["figure", "gallery"] },
         ],
     };
@@ -94,10 +109,7 @@ export function buildCmsConfig(): CmsConfig {
                                                 name: "url",
                                                 label: "URL",
                                                 widget: "string",
-                                                pattern: [
-                                                    "^https?://",
-                                                    "Must start with http:// or https://",
-                                                ],
+                                                pattern: [LINK_URL_PATTERN.source, LINK_URL_MESSAGE],
                                             },
                                             iconField({
                                                 name: "icon",
@@ -121,6 +133,16 @@ export function buildCmsConfig(): CmsConfig {
                 ],
             },
             ...BLOGS.map(blogCollection),
+            {
+                name: "piano-settings",
+                label: "Piano settings",
+                files: [{
+                    name: "landing",
+                    label: "Landing page",
+                    file: "src/content/blogs/piano/site.yml",
+                    fields: [{ name: "subtitle", label: "Introduction", widget: "text" }],
+                }],
+            },
         ],
     };
 }

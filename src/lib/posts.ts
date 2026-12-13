@@ -16,6 +16,12 @@ export const PostSchema = z.object({
     tags: z.preprocess((value) => blankAsMissing(value) ?? [], z.array(z.string())),
     draft: z.preprocess((value) => blankAsMissing(value) ?? false, z.boolean()),
     aliases: z.preprocess((value) => blankAsMissing(value) ?? [], z.array(z.string())),
+    category: z.preprocess(blankAsMissing, z.string().trim().min(1).optional()),
+    compositions: z.preprocess(blankAsMissing, z.array(z.string().trim().min(1)).optional()),
+    recordings: z.preprocess(blankAsMissing, z.array(z.object({
+        src: z.string().min(1),
+        title: z.string().trim().min(1),
+    })).optional()),
 });
 
 export type Post = z.infer<typeof PostSchema>;

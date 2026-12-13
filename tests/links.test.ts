@@ -7,7 +7,8 @@ describe("links.yml", () => {
 
     it("contains all categories and links", () => {
         expect(categories).toHaveLength(7);
-        expect(categories.flatMap((cat) => cat.links)).toHaveLength(35);
+        expect(categories.flatMap((cat) => cat.links)).toHaveLength(36);
+        expect(categories[0].links).toContainEqual(expect.objectContaining({ name: "Arvola Piano", url: "/piano/" }));
     });
 
     it("uses real icon names", () => {

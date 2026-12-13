@@ -17,6 +17,11 @@ categories:
         url: https://arvola.com/woodwork
         icon: pencil-ruler-fill
         iconColor: neutral
+      - name: Arvola Piano
+        subtitle: A journal about learning Chopin.
+        url: /piano/
+        icon: music-2-fill
+        iconColor: rose
       - name: BoardGameGeek
         subtitle: Our board game collection.
         url: https://boardgamegeek.com/collection/user/orblog?gallery=large&rankobjecttype=subtype&rankobjectid=1&columns=title%7Cstatus%7Cversion%7Crating%7Cbggrating%7Cplays%7Ccomment%7Ccommands&geekranks=Board%20Game%20Rank&excludesubtype=boardgameexpansion&own=1&objecttype=thing&ff=1&subtype=boardgame
