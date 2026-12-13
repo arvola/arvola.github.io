@@ -2,6 +2,7 @@
 import ThemeHead from "../components/ThemeHead.astro";
 import TimeSelector from "../components/TimeSelector.astro";
 import Wordmark from "../components/Wordmark.astro";
+import BlogNav from "../components/BlogNav.astro";
 import LinkBoxes from "../components/LinkBoxes.astro";
 import kitty from "../img/kitty.svg";
 ---
@@ -88,13 +89,16 @@ import kitty from "../img/kitty.svg";
     <span id="kitty-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
 </header>
 
-<main id="app">
+<div id="app">
     <h1 class="wordmark">
         <Wordmark subtitle="HOME"/>
     </h1>
 
-    <LinkBoxes/>
-</main>
+    <BlogNav/>
+    <main>
+        <LinkBoxes/>
+    </main>
+</div>
 <footer id="footer">
     <p>
         &#169; 2026 Mikael Arvola. All graphics crafted by Mikael

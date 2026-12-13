@@ -7,8 +7,10 @@ describe("links.yml", () => {
 
     it("contains all categories and links", () => {
         expect(categories).toHaveLength(7);
-        expect(categories.flatMap((cat) => cat.links)).toHaveLength(36);
-        expect(categories[0].links).toContainEqual(expect.objectContaining({ name: "Arvola Piano", url: "/piano/" }));
+        const links = categories.flatMap((cat) => cat.links);
+        expect(links).toHaveLength(34);
+        expect(links.map((link) => link.name)).not.toContain("Arvola Piano");
+        expect(links.map((link) => link.name)).not.toContain("Woodworking Blog");
     });
 
     it("uses real icon names", () => {

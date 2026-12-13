@@ -1,0 +1,115 @@
+---
+import { blogUrl, getBlog } from "../blogs.ts";
+import { iconSvg } from "../icons.ts";
+
+const woodwork = {
+    url: blogUrl(getBlog("woodwork")),
+    title: "Woodwork",
+    description: "Notes from the workshop.",
+    icon: "hammer-fill",
+};
+const piano = {
+    url: blogUrl(getBlog("piano")),
+    title: "Piano",
+    description: "A journey through Chopin.",
+    icon: "music-2-fill",
+};
+---
+<nav class="blog-nav" aria-label="Blogs">
+    {[woodwork, piano].map(({ url, title, description, icon }, index) => (
+        <Fragment>
+            {index > 0 && <span class="blog-divider" aria-hidden="true"></span>}
+            <a class="blog-link" href={url}>
+                <span class="blog-icon" aria-hidden="true"><Fragment set:html={iconSvg(icon)} /></span>
+                <span class="blog-copy">
+                    <span class="blog-title-row">
+                        <span class="blog-title">{title}</span>
+                        <span class="blog-arrow" aria-hidden="true"><Fragment set:html={iconSvg("arrow-right-line")} /></span>
+                    </span>
+                    <span class="blog-description">{description}</span>
+                </span>
+            </a>
+        </Fragment>
+    ))}
+</nav>
+
+<style>
+    .blog-nav {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        padding-block: 8px 12px;
+    }
+
+    .blog-divider {
+        flex: 0 0 1px;
+        background-color: var(--border);
+    }
+
+    .blog-link {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: -4px -8px;
+        padding: 4px 8px;
+        border-radius: 5px;
+        color: var(--accent);
+        text-decoration: none;
+
+        &:hover {
+            background: var(--card-bg);
+        }
+    }
+
+    .blog-icon {
+        flex: none;
+        margin-block-start: 3px;
+    }
+
+    .blog-icon :global(svg) {
+        display: block;
+        width: 20px;
+        height: 20px;
+    }
+
+    .blog-copy {
+        display: grid;
+        gap: 3px;
+    }
+
+    .blog-title-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font: 400 22px/26px var(--font-editorial);
+    }
+
+    .blog-title {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+    }
+
+    .blog-arrow :global(svg) {
+        display: block;
+        width: 14px;
+        height: 14px;
+    }
+
+    .blog-description {
+        color: var(--text-muted);
+        font: 400 14px/20px var(--font-ui);
+    }
+
+    @media (max-width: 490px) {
+        .blog-nav {
+            display: grid;
+            justify-items: start;
+            gap: 16px;
+        }
+
+        .blog-divider {
+            display: none;
+        }
+    }
+</style>

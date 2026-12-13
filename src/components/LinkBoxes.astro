@@ -4,12 +4,13 @@ import { loadLinks } from "../lib/links.ts";
 
 const categories = loadLinks();
 ---
+<h2 class="bookmarks-heading">Bookmarks</h2>
 <div id="boxes">
     {categories.map((cat, catIndex) => (
         <section class="bookmark-card" aria-labelledby={`cat-${catIndex}`}>
             <header class="category-heading">
                 <span class="category-icon" aria-hidden="true"><Fragment set:html={categoryIcon(cat.icon)} /></span>
-                <h2 id={`cat-${catIndex}`}>{cat.title}</h2>
+                <h3 id={`cat-${catIndex}`}>{cat.title}</h3>
             </header>
             <ul class="bookmark-list">
                 {cat.links.map((link) => (

@@ -312,6 +312,29 @@ html[data-kitty-placing="true"] * {
     color: var(--text);
 }
 
+#app .wordmark {
+    margin-block-end: 24px;
+}
+
+.bookmarks-heading {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 32px 0 20px;
+    color: var(--text);
+    font: 400 28px/1.15 var(--font-editorial);
+    letter-spacing: normal;
+    text-align: center;
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1;
+        block-size: 1px;
+        background-color: var(--border);
+    }
+}
+
 #boxes {
     column-width: 20rem;
     column-gap: 1.5rem;
@@ -370,7 +393,7 @@ html[data-kitty-placing="true"] * {
     margin-block-end: 0.625rem;
     border-bottom: 1px solid var(--border);
 
-    h2 {
+    h3 {
         margin: 0;
         color: var(--text);
         font-family: var(--font-editorial);
@@ -503,7 +526,7 @@ html[data-kitty-placing="true"] * {
         padding: 0.875rem 1.25rem 1.25rem;
     }
 
-    .category-heading h2 {
+    .category-heading h3 {
         font-size: 1.625rem;
     }
 }
