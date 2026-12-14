@@ -1,3 +1,5 @@
+/// <reference path="../../.astro/types.d.ts" />
+
 import { type CollectionEntry, type CollectionKey, getCollection } from "astro:content";
 import { BLOGS, type BlogDef, blogUrl, postUrl } from "../blogs.ts";
 import { publishedPosts } from "./posts.ts";
