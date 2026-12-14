@@ -1,0 +1,8 @@
+---
+import { renderReferences } from "../references/publish";
+import { library } from "../references/library";
+
+interface Props { article: string }
+const html = await Astro.slots.render("default");
+---
+<Fragment set:html={renderReferences(html, library, Astro.props.article)} />

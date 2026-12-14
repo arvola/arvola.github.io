@@ -9,10 +9,13 @@ import linksPreviewStyles from "./links-preview.css?inline";
 import { linksPreview } from "./links-preview.ts";
 import { figureComponent } from "./components/figure.ts";
 import { galleryComponent } from "./components/gallery.ts";
+import { citationComponent, noteComponent } from "./components/references";
 import { buildCmsConfig } from "./config.ts";
 
 CMS.registerEditorComponent(figureComponent);
 CMS.registerEditorComponent(galleryComponent);
+CMS.registerEditorComponent(citationComponent);
+CMS.registerEditorComponent(noteComponent);
 for (const blog of BLOGS) {
     CMS.registerPreviewStyle([themeStyles, blogStyles, galleryStyles, previewStyles].join("\n"), {
         raw: true,

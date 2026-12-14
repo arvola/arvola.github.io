@@ -7,3 +7,8 @@
     min-height: 0;
     padding-block: 1.25rem;
 }
+
+.post-notes .reference-content,
+.post-notes .reference-content p {
+    display: inline;
+}

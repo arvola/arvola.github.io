@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import { posix } from "node:path";
 import { type BlogDef, blogSegment, blogUrl } from "../../blogs.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
+import PianoReferences from "../../components/PianoReferences.astro";
 import { type BlogPost, getAllPublishedPosts } from "../../lib/blog-content.ts";
 import { formatPostDate } from "../../lib/post-date.ts";
 import "../../styles/gallery.css";
@@ -50,13 +51,17 @@ const recordings = blog.id === "piano" ? await Promise.all((post.data.recordings
             )}
         </header>
         <div class="post-body">
-            <Content/>
-            {recordings.map(({ src, title }) => (
-                <figure>
-                    <audio src={src} controls preload="none" aria-label={title}></audio>
-                    <figcaption>{title} · <a href={src}>Open audio file</a></figcaption>
-                </figure>
-            ))}
+            {blog.id === "piano" ? (
+                <PianoReferences article={post.id}>
+                    <Content/>
+                    {recordings.map(({ src, title }) => (
+                        <figure>
+                            <audio src={src} controls preload="none" aria-label={title}></audio>
+                            <figcaption>{title} · <a href={src}>Open audio file</a></figcaption>
+                        </figure>
+                    ))}
+                </PianoReferences>
+            ) : <Content/>}
         </div>
         <footer class="post-footer">
             <a href={blogUrl(blog)}>&larr; All posts</a>

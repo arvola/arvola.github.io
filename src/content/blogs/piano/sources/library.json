@@ -1,0 +1,99 @@
+[
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/CERR4965",
+		"type": "webpage",
+		"container-title": "Piano Library",
+		"title": "Works by difficulty: Frédéric Chopin",
+		"URL": "https://www.pianolibrary.org/difficulty/chopin/",
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					13
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/3W4QVYXY",
+		"type": "book",
+		"edition": "Partitur",
+		"ISBN": "978-0-7390-4753-8",
+		"language": "zxx",
+		"number-of-pages": "1",
+		"publisher": "Alfred",
+		"publisher-place": "Van Nuys",
+		"source": "K10plus ISBN",
+		"title": "14 of his easiest piano selections: a practical performing edition",
+		"title-short": "14 of his easiest piano selections",
+		"author": [
+			{
+				"family": "Chopin",
+				"given": "Frédéric"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"1995"
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/39PXU8Z7",
+		"type": "book",
+		"ISBN": "978-1-4950-0073-7",
+		"language": "eng",
+		"note": "OCLC: 1465750607",
+		"publisher": "Editions Salabert",
+		"source": "Open WorldCat",
+		"title": "Complete Preludes and Waltzes for Piano: Ed. Alfred Cortot",
+		"title-short": "Complete Preludes and Waltzes for Piano",
+		"author": [
+			{
+				"family": "Chopin",
+				"given": "Frédéric"
+			},
+			{
+				"family": "Cortot",
+				"given": "Alfred"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2014"
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/DY34XPQZ",
+		"type": "song",
+		"event-place": "Hong Kong",
+		"language": "eng",
+		"note": "Book Title: CHOPIN, F.: Nocturnes (Moravec)\ncollection-title: Naxos Music Library",
+		"publisher": "Naxos Digital Services US Inc.",
+		"source": "i-share-uiu.primo.exlibrisgroup.com",
+		"title": "CHOPIN, F.: Nocturnes (Moravec)",
+		"title-short": "CHOPIN, F.",
+		"author": [
+			{
+				"family": "Chopin",
+				"given": "Fryderyk"
+			},
+			{
+				"literal": "Naxos Digital Services US"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2005"
+				]
+			]
+		}
+	}
+]

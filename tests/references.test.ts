@@ -1,0 +1,105 @@
+import { describe, expect, it } from "vitest";
+import { readLibrary, marker, sourceOptions } from "../src/references/model";
+import { renderReferences } from "../src/references/publish";
+import { citationComponent, noteComponent } from "../src/admin/components/references";
+import { blogCollection } from "../src/admin/config";
+import { BLOGS } from "../src/blogs";
+
+const book = {
+    id: "bio",
+    type: "book",
+    title: "A Biography",
+    author: [{ family: "Zimmer", given: "Anna" }],
+    issued: { "date-parts": [[1985]] },
+};
+const library = readLibrary([
+    book,
+    {
+        id: "score",
+        type: "musical_score",
+        title: "Sonata",
+        author: [{ family: "Chopin", given: "Frédéric" }],
+        editor: [{ family: "Smith", given: "John" }],
+    },
+    { id: "audio", type: "song", title: "Nocturne", author: [{ literal: "A Quartet" }] },
+    { id: "paper", type: "article-journal", title: "Trills", "container-title": "Piano Journal" },
+]);
+const cite = (value: object) => marker("citation", value);
+const prose = (text: string) => marker("note", { text });
+const render = (body: string) => renderReferences(body, library, "demo");
+
+describe("piano references", () => {
+    it("limits dialogs to the piano body and round trips Unicode, punctuation and nested data", () => {
+        for (const blog of BLOGS) {
+            const body = blogCollection(blog).fields?.find((field) => field.name === "body");
+            expect(body).toMatchObject({
+                editor_components:
+                    blog.id === "piano" ? ["figure", "gallery", "citation", "note"] : ["figure", "gallery"],
+            });
+        }
+        for (const [editor, data] of [
+            [citationComponent, { source: "bio", additional: [{ source: "score", locator: "4–6", label: "measure" }] }],
+            [noteComponent, { text: 'Étude "1" & <b>2</b>\n100%' }],
+        ] as const) {
+            const markup = editor.toBlock(data);
+            expect(editor.fromBlock!(editor.pattern.exec("Here." + markup + " Next.")!)).toEqual(data);
+        }
+        expect(sourceOptions(library).find((o) => o.value === "bio")?.label).toContain(
+            "Zimmer, Anna · A Biography · 1985",
+        );
+    });
+
+    it("numbers in order and shortens repeats while listing cited works only once", () => {
+        const html = render(
+            cite({ source: "bio", locator: "23" }) + prose("An *aside*.") + cite({ source: "bio", locator: "45" }),
+        );
+        expect(html).toContain('href="#piano-note-3"');
+        expect(html).toContain('href="#piano-ref-2"');
+        expect(html).toContain("Anna Zimmer, <i>A Biography</i> (1985), 23.");
+        expect(html).toContain('id="piano-note-3">Zimmer, <i>A Biography</i>, 45.');
+        expect(html).toContain("<em>aside</em>");
+        expect(html.match(/csl-entry/g)).toHaveLength(1);
+        expect(html).not.toContain("Sonata");
+    });
+
+    it("handles multi-source notes, music locators and a sorted bibliography", () => {
+        const html = render(
+            cite({
+                source: "bio",
+                prefix: "See also",
+                additional: [
+                    { source: "score", label: "measure", locator: "17–24" },
+                    { source: "audio", label: "timestamp", locator: "02:48" },
+                    { source: "paper", label: "custom", locator: "fig. A" },
+                ],
+            }),
+        );
+        for (const text of ["See also", "Frédéric", "Smith", "mm. 17–24", "02:48", "fig. A", "Piano Journal"])
+            expect(html).toContain(text);
+        const bib = html.split("Bibliography</h2>")[1];
+        expect(bib.indexOf("Chopin")).toBeLessThan(bib.indexOf("Zimmer"));
+        expect(bib.match(/csl-entry/g)).toHaveLength(4);
+    });
+
+    it("keeps plain posts unchanged and sanitizes prose-only notes", () => {
+        expect(render("<p>Hello</p>")).toBe("<p>Hello</p>");
+        const html = render(prose("**Hello** <script>alert(1)</script> [link](javascript:evil)"));
+        expect(html).toContain("<strong>Hello</strong>");
+        expect(html).not.toMatch(/Bibliography|script|alert/);
+    });
+
+    it("publishes inline formatting from Sveltia's rich-text note field", () => {
+        expect(noteComponent.fields[0]).toMatchObject({ widget: "richtext", multiline: false, editor_components: [] });
+        const html = render(prose("**Bold**, _italic_, ~~deleted~~ and [a link](https://example.org/)."));
+        expect(html).toContain(
+            '<strong>Bold</strong>, <em>italic</em>, <del>deleted</del> and <a href="https://example.org/">a link</a>.',
+        );
+        expect(html).not.toContain("<p>");
+    });
+
+    it("reports broken libraries and missing sources", () => {
+        expect(() => readLibrary([book, book])).toThrow(/Duplicate.*bio/);
+        expect(() => readLibrary([{ type: "book" }])).toThrow();
+        expect(() => render(cite({ source: "lost" }))).toThrow(/demo.*Note 1.*lost/);
+    });
+});

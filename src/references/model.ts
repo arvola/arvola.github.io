@@ -1,0 +1,70 @@
+import { z } from "astro/zod";
+
+const author = z.looseObject({
+    family: z.string().optional(),
+    literal: z.string().optional(),
+    given: z.string().optional(),
+});
+const item = z.looseObject({
+    id: z.union([z.string().trim().min(1), z.number()]).transform(String),
+    type: z.string().trim().min(1),
+    title: z.string().optional(),
+    author: z.array(author).optional(),
+    editor: z.array(author).optional(),
+    issued: z.looseObject({ "date-parts": z.array(z.array(z.union([z.string(), z.number()]))).optional() }).optional(),
+});
+export type Library = Map<string, z.infer<typeof item>>;
+
+export function readLibrary(data: unknown): Library {
+    const library: Library = new Map();
+    for (const source of z.array(item).parse(data)) {
+        if (library.has(source.id)) throw new Error(`Duplicate Zotero source ID "${source.id}".`);
+        library.set(source.id, source);
+    }
+    return library;
+}
+
+export function sourceOptions(library: Library) {
+    return Array.from(library.values(), (source) => {
+        const names = (source.author ?? source.editor ?? []).map(
+            (a) => a.literal || [a.family, a.given].filter(Boolean).join(", "),
+        );
+        const year = source.issued?.["date-parts"]?.[0]?.[0];
+        const label = [names.join("; "), source.title, year, source.id].filter(Boolean).join(" · ");
+        return { label, value: source.id };
+    }).sort((a, b) => a.label.localeCompare(b.label, "en"));
+}
+
+export const labels = ["page", "chapter", "section", "volume", "measure", "movement", "timestamp", "custom"] as const;
+const optional = z
+    .string()
+    .trim()
+    .nullish()
+    .transform((v) => v || "");
+const citation = z.object({
+    source: z.string().trim().min(1),
+    label: z.enum(labels).default("page"),
+    locator: optional,
+    prefix: optional,
+    suffix: optional,
+});
+const note = z.union([
+    citation.extend({
+        additional: z
+            .array(citation)
+            .nullish()
+            .transform((v) => v ?? []),
+    }),
+    z.object({ text: z.string().trim().min(1) }),
+]);
+export type Note = z.infer<typeof note>;
+export type Citation = z.infer<typeof citation>;
+
+// One line, even with Markdown, quotes and line breaks in a note.
+export function marker(kind: "citation" | "note", value: object) {
+    return `<span data-piano-${kind}="v1:${encodeURIComponent(JSON.stringify(value))}"></span>`;
+}
+
+export function decodeNote(payload: string): Note {
+    return note.parse(JSON.parse(decodeURIComponent(payload)));
+}

@@ -32,6 +32,26 @@ Open [the site editor](https://arvola.com/admin/) and choose **Sign in with GitH
 
 Saving a change in the live CMS commits it directly to `main`. GitHub Actions tests and builds the site, then deploys it to Pages. Check the [deployment workflow](https://github.com/arvola/arvola.github.io/actions/workflows/gh-pages.yaml) to see when the change is live.
 
+## Piano references
+
+1. Export the shared collection from Zotero as **CSL JSON**. Include all previously cited items.
+   Keep each item's exported `id` stable across updates. If using citation keys, pin them before
+   citing and avoid regenerating them. Check for private metadata before uploading to the public repository.
+2. Open **Piano settings → Reference library**. Upload the JSON file, select it and save.
+   Wait for deployment and reload the editor. Each new export replaces the active collection.
+3. In **Piano blog**, place the cursor after punctuation and use **Insert → Citation**.
+   Choose a source by author, title or year. Enter the locator without a page or measure label
+   (e.g. `17–24`), or choose **custom** and supply the full locator. Use **Additional sources**
+   for more works in the same note. Use **Insert → Note** for prose with inline formatting.
+4. Open **Preview** to check the notes and bibliography. A missing ID will prevent deployment.
+   Restore the source in the export or correct its citation in the affected article.
+
+The initial export is `src/content/blogs/piano/sources/library.json`. Uploading a replacement sets the active
+filename in `src/content/blogs/piano/reference-settings.json`. Astro and the preview
+use citeproc-js with local copies of [Chicago 18th edition, notes and bibliography](https://github.com/citation-style-language/styles/blob/master/chicago-notes-bibliography.csl)
+and the [US English locale](https://github.com/citation-style-language/locales/blob/master/locales-en-US.xml).
+Both files retain their contributor credits and [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) license.
+
 ## Setting up GitHub sign-in
 
 The site owner configures authentication once for both editors.

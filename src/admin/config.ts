@@ -38,7 +38,10 @@ export function blogCollection(blog: BlogDef): EntryCollection {
                     ],
                 },
             ] satisfies Field[] : []),
-            { name: "body", label: "Body", widget: "richtext", editor_components: ["figure", "gallery"] },
+            {
+                name: "body", label: "Body", widget: "richtext",
+                editor_components: blog.id === "piano" ? ["figure", "gallery", "citation", "note"] : ["figure", "gallery"],
+            },
         ],
     };
 }
@@ -141,6 +144,17 @@ export function buildCmsConfig(): CmsConfig {
                     label: "Landing page",
                     file: "src/content/blogs/piano/site.yml",
                     fields: [{ name: "subtitle", label: "Introduction", widget: "text" }],
+                }, {
+                    name: "library",
+                    label: "Reference library",
+                    file: "src/content/blogs/piano/reference-settings.json",
+                    media_folder: "sources",
+                    public_folder: "sources",
+                    fields: [{
+                        name: "file", label: "Zotero CSL JSON export", widget: "file", accept: ".json",
+                        choose_url: false,
+                        hint: "Upload the complete public collection, including previously cited sources. Save, wait for deployment, then reload the editor.",
+                    }],
                 }],
             },
         ],
