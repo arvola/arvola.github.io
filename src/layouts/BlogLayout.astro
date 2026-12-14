@@ -11,7 +11,7 @@ interface Props {
     /** Page heading, followed by the blog name in the document title. */
     title: string;
     description?: string;
-    section: "latest" | "archives" | "about";
+    section: "latest" | "archives" | "about" | "repertoire";
 }
 
 const { blog, title, description = blog.description, section } = Astro.props;
@@ -22,6 +22,7 @@ const feedUrl = `${latest}index.xml`;
 const navigation = [
     { label: "Home", href: "/" },
     { label: "Latest", href: latest, section: "latest" },
+    ...(blog.id === "piano" ? [{ label: "Repertoire", href: `${latest}repertoire/`, section: "repertoire" }] : []),
     { label: "Archives", href: `${latest}archives/`, section: "archives" },
     { label: "About", href: `${latest}about/`, section: "about" },
 ];

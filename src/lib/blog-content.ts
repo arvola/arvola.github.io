@@ -1,22 +1,38 @@
 import { type CollectionEntry, type CollectionKey, getCollection } from "astro:content";
 import { BLOGS, type BlogDef, blogUrl, postUrl } from "../blogs.ts";
 import { publishedPosts } from "./posts.ts";
+import { renderMentions } from "./composition-mentions";
 
 export type BlogPost = CollectionEntry<CollectionKey>;
 
 /** Pages that exist outside the blogs, aliases must not replace them. */
 const SITE_ROUTES = ["/", "/admin/"];
-const BLOG_SECTIONS = ["archives", "about"];
+function blogSections(blog: BlogDef) {
+    return blog.id === "piano" ? ["archives", "about", "repertoire"] : ["archives", "about"];
+}
 
 /** The blog's published posts, newest first. */
 export async function getPublishedPosts(blog: BlogDef): Promise<BlogPost[]> {
     const posts = publishedPosts(await getCollection(blog.id as CollectionKey));
     for (const post of posts) {
-        if (BLOG_SECTIONS.includes(post.id)) {
+        if (blogSections(blog).includes(post.id)) {
             throw new Error(`Blog post "${postUrl(blog, post.id)}" collides with a blog page.`);
         }
     }
-    return posts;
+    if (blog.id !== "piano") return posts;
+    return posts.map(post => {
+        if (!post.rendered) return post;
+        try {
+            const { html, ids } = renderMentions(post.rendered.html, post.data.compositions);
+            return {
+                ...post,
+                data: { ...post.data, compositions: ids },
+                rendered: { ...post.rendered, html },
+            };
+        } catch (error) {
+            throw new Error(`Piano article "${post.id}": ${error instanceof Error ? error.message : error}`);
+        }
+    });
 }
 
 /** The published posts of every registered blog. */
@@ -31,7 +47,7 @@ export async function getAllPublishedPosts(): Promise<{ blog: BlogDef; entry: Bl
 export function realRoutes(posts: readonly { blog: BlogDef; entry: BlogPost }[]): string[] {
     return [
         ...SITE_ROUTES,
-        ...BLOGS.flatMap((blog) => [blogUrl(blog), ...BLOG_SECTIONS.map((section) => postUrl(blog, section))]),
+        ...BLOGS.flatMap((blog) => [blogUrl(blog), ...blogSections(blog).map((section) => postUrl(blog, section))]),
         ...posts.map(({ blog, entry }) => postUrl(blog, entry.id)),
     ];
 }

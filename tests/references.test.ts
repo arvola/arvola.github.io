@@ -34,7 +34,7 @@ describe("piano references", () => {
             const body = blogCollection(blog).fields?.find((field) => field.name === "body");
             expect(body).toMatchObject({
                 editor_components:
-                    blog.id === "piano" ? ["figure", "gallery", "citation", "note"] : ["figure", "gallery"],
+                    blog.id === "piano" ? ["figure", "gallery", "citation", "note", "composition"] : ["figure", "gallery"],
             });
         }
         for (const [editor, data] of [

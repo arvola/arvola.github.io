@@ -1,9 +1,9 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
-import { posix } from "node:path";
 import { type BlogDef, blogSegment, blogUrl } from "../../blogs.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
+import CompositionLinks from "../../components/CompositionLinks.astro";
 import PianoReferences from "../../components/PianoReferences.astro";
 import { type BlogPost, getAllPublishedPosts } from "../../lib/blog-content.ts";
 import { formatPostDate } from "../../lib/post-date.ts";
@@ -22,17 +22,6 @@ interface Props {
 
 const { blog, post } = Astro.props;
 const { Content } = await render(post);
-const bundledAudio = import.meta.glob<string>("/src/content/blogs/piano/**/*.{mp3,m4a,aac,ogg,oga,opus,wav,flac,webm}", {
-    query: "?url&no-inline",
-    import: "default",
-});
-const recordings = blog.id === "piano" ? await Promise.all((post.data.recordings ?? []).map(async ({ src, title }) => {
-    if (/^(?:https?:\/\/|\/(?![/\\]))/i.test(src)) return { src, title };
-    const folder = posix.dirname((post.filePath ?? "").replaceAll("\\", "/"));
-    const load = bundledAudio[posix.join("/", folder, src)];
-    if (!load) throw new Error(`Piano article "${post.id}" refers to a missing or unsupported audio file "${src}".`);
-    return { src: await load(), title };
-})) : [];
 ---
 <BlogLayout blog={blog} section="latest" title={post.data.title} description={post.data.summary}>
     <article class="post">
@@ -40,9 +29,7 @@ const recordings = blog.id === "piano" ? await Promise.all((post.data.recordings
             <h1>{post.data.title}</h1>
             <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
             {blog.id === "piano" && !!post.data.compositions?.length && (
-                <ul class="post-tags" role="list" aria-label="Compositions">
-                    {post.data.compositions.map((name) => <li>{name}</li>)}
-                </ul>
+                <CompositionLinks ids={post.data.compositions}/>
             )}
             {post.data.tags.length > 0 && (
                 <ul class="post-tags" role="list" aria-label="Keywords">
@@ -54,12 +41,6 @@ const recordings = blog.id === "piano" ? await Promise.all((post.data.recordings
             {blog.id === "piano" ? (
                 <PianoReferences article={post.id}>
                     <Content/>
-                    {recordings.map(({ src, title }) => (
-                        <figure>
-                            <audio src={src} controls preload="none" aria-label={title}></audio>
-                            <figcaption>{title} · <a href={src}>Open audio file</a></figcaption>
-                        </figure>
-                    ))}
                 </PianoReferences>
             ) : <Content/>}
         </div>

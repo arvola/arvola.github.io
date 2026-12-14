@@ -32,6 +32,28 @@ Open [the site editor](https://arvola.com/admin/) and choose **Sign in with GitH
 
 Saving a change in the live CMS commits it directly to `main`. GitHub Actions tests and builds the site, then deploys it to Pages. Check the [deployment workflow](https://github.com/arvola/arvola.github.io/actions/workflows/gh-pages.yaml) to see when the change is live.
 
+## Piano repertoire
+
+Open **Piano settings → Repertoire** to add, reorder or update compositions. Each piece has a
+permanent ID, title with key, optional catalogue number and progress setting. Choose **Catalogue only**
+for a piece you want to list without marking it as **Working on** or **Learned**.
+
+In a piano post, use **Insert → Composition** to search for a work. Choose **Full**, **Short**,
+**Catalogue only** or **Custom** wording. The title is used if the catalogue number or custom wording
+is blank. Turn off **Link to repertoire** for plain text, for example on repeat mentions.
+Each mentioned piece automatically appears once in the post header and links back to the post from
+the repertoire, even when the inline link is off. Use the post's **Compositions** field for additional
+pieces or to put selected works first. Keep IDs unchanged when renaming a work.
+
+The starting catalogue covers op. 1–74, the WN sequence through 65, and further unnumbered works.
+Sets have individual entries, while movements and alternative editions share their parent work.
+The catalogue excludes lost works and does not attempt to list every sketch or disputed attribution.
+Cross-checks include the [Chopin catalogue](https://www.chopin.pl/alphabetic_list_of_works.en.html),
+[National Edition numbering](https://en.wikipedia.org/wiki/Chopin_National_Edition#Catalogue_(WN)),
+[work and edition concordances](https://en.wikipedia.org/wiki/List_of_compositions_by_Fr%C3%A9d%C3%A9ric_Chopin)
+and [the Morgan manuscript](https://www.themorgan.org/press/2024/chopin-manuscript).
+Mazurka numbering differs between editions, particularly opp. 6–7, 33 and 41. Check the key too.
+
 ## Piano references
 
 1. Export the shared collection from Zotero as **CSL JSON**. Include all previously cited items.

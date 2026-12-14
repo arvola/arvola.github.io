@@ -61,7 +61,7 @@ export type Note = z.infer<typeof note>;
 export type Citation = z.infer<typeof citation>;
 
 // One line, even with Markdown, quotes and line breaks in a note.
-export function marker(kind: "citation" | "note", value: object) {
+export function marker(kind: "citation" | "note" | "composition", value: object) {
     return `<span data-piano-${kind}="v1:${encodeURIComponent(JSON.stringify(value))}"></span>`;
 }
 

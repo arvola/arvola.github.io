@@ -6,6 +6,7 @@ import { BLOGS, type BlogDef, blogSegment, blogUrl, postUrl } from "../../blogs.
 import { ICONS } from "../../icons.ts";
 import pianoSite from "../../content/blogs/piano/site.yml?raw";
 import BlogLayout from "../../layouts/BlogLayout.astro";
+import CompositionLinks from "../../components/CompositionLinks.astro";
 import { getPublishedPosts } from "../../lib/blog-content.ts";
 import { formatPostDate } from "../../lib/post-date.ts";
 import { getPostThumbnail } from "../../lib/post-thumbnail.ts";
@@ -60,9 +61,7 @@ const entries = await Promise.all(recentPosts.map(async (post) => ({
                                 {piano && post.data.category && <span class="piano-category">{post.data.category}</span>}
                             </div>
                             {piano && !!post.data.compositions?.length && (
-                                <ul class="post-tags" role="list" aria-label="Compositions">
-                                    {post.data.compositions.map((name) => <li>{name}</li>)}
-                                </ul>
+                                <CompositionLinks ids={post.data.compositions}/>
                             )}
                             <h2><a class="post-title-link" href={postUrl(blog, post.id)}>{post.data.title}</a></h2>
                             {post.data.summary?.trim() && <p>{post.data.summary}</p>}

@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import { BLOGS, type BlogDef, blogSegment, postUrl } from "../../blogs.ts";
 import { ICONS } from "../../icons.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
+import CompositionLinks from "../../components/CompositionLinks.astro";
 import { getPublishedPosts } from "../../lib/blog-content.ts";
 import { formatPostDate } from "../../lib/post-date.ts";
 
@@ -36,9 +37,7 @@ const postsByYear = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear()
                             <div>
                                 <h3><a href={postUrl(blog, post.id)}>{post.data.title}</a></h3>
                                 {blog.id === "piano" && !!post.data.compositions?.length && (
-                                    <ul class="post-tags" role="list" aria-label="Compositions">
-                                        {post.data.compositions.map((name) => <li>{name}</li>)}
-                                    </ul>
+                                    <CompositionLinks ids={post.data.compositions}/>
                                 )}
                             </div>
                             <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>

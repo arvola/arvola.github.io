@@ -3,6 +3,8 @@ import { BLOGS, type BlogDef, blogContentDir } from "../blogs.ts";
 import { ICON_COLORS } from "../icons.ts";
 import { LINK_URL_MESSAGE, LINK_URL_PATTERN } from "../link-url.ts";
 import { iconField } from "./fields/icon.ts";
+import { compositionId } from "../lib/repertoire";
+import { compositionPicker } from "./components/composition";
 
 export function blogCollection(blog: BlogDef): EntryCollection {
     return {
@@ -26,21 +28,14 @@ export function blogCollection(blog: BlogDef): EntryCollection {
             { name: "aliases", label: "Aliases", widget: "list", required: false },
             ...(blog.id === "piano" ? [
                 { name: "category", label: "Editorial category", widget: "string", required: false },
-                { name: "compositions", label: "Composition names", widget: "list", required: false },
                 {
-                    name: "recordings",
-                    label: "Recordings",
-                    widget: "list",
-                    required: false,
-                    fields: [
-                        { name: "title", label: "Recording title", widget: "string" },
-                        { name: "src", label: "Audio file", widget: "file" },
-                    ],
+                    ...compositionPicker, name: "compositions", label: "Compositions", multiple: true, required: false,
+                    hint: "Inline compositions are included automatically. Add any other pieces here.",
                 },
             ] satisfies Field[] : []),
             {
                 name: "body", label: "Body", widget: "richtext",
-                editor_components: blog.id === "piano" ? ["figure", "gallery", "citation", "note"] : ["figure", "gallery"],
+                editor_components: blog.id === "piano" ? ["figure", "gallery", "citation", "note", "composition"] : ["figure", "gallery"],
             },
         ],
     };
@@ -144,6 +139,32 @@ export function buildCmsConfig(): CmsConfig {
                     label: "Landing page",
                     file: "src/content/blogs/piano/site.yml",
                     fields: [{ name: "subtitle", label: "Introduction", widget: "text" }],
+                }, {
+                    name: "repertoire",
+                    label: "Repertoire",
+                    file: "src/content/blogs/piano/repertoire.json",
+                    fields: [{
+                        name: "works", label: "Compositions", label_singular: "Composition", widget: "list",
+                        collapsed: true, required: false,
+                        summary: "{{fields.title}} · {{fields.catalogue}} · {{fields.status}}",
+                        fields: [
+                            { name: "title", label: "Title and key", widget: "string", hint: "Prelude in E minor" },
+                            { name: "catalogue", label: "Catalogue number", widget: "string", required: false, hint: "op. 28, no. 4 or WN 37" },
+                            {
+                                name: "status", label: "Progress", widget: "select", default: "listed",
+                                options: [
+                                    { label: "Catalogue only", value: "listed" },
+                                    { label: "Working on", value: "working" },
+                                    { label: "Learned", value: "learned" },
+                                ],
+                            },
+                            {
+                                name: "id", label: "Permanent ID", widget: "string",
+                                hint: "For example, chopin-op28-4. Keep this unchanged once linked from a post.",
+                                pattern: [compositionId.source, "Use lowercase letters, numbers and single hyphens."],
+                            },
+                        ],
+                    }],
                 }, {
                     name: "library",
                     label: "Reference library",
