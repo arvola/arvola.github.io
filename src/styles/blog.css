@@ -331,6 +331,14 @@
         margin-inline-start: 0.08em;
     }
 
+    /* Enlarge the tap area without changing inline spacing. */
+    .note-ref > a, .post-notes a[role="doc-backlink"] {
+        position: relative;
+        padding: 0.125rem 0.25rem;
+        margin-inline: -0.25rem;
+        outline-offset: 0;
+    }
+
     .note-ref, .post-notes li {
         scroll-margin-block-start: 2rem;
     }
