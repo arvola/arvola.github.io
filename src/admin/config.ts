@@ -44,6 +44,8 @@ export function blogCollection(blog: BlogDef): EntryCollection {
 export function buildCmsConfig(): CmsConfig {
     return {
         load_config_file: false,
+        app_title: "Arvola Admin",
+        logo: { src: "/android-chrome-192x192.png" },
         backend: {
             name: "github",
             repo: "arvola/arvola.github.io",

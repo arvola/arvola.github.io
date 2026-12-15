@@ -4,19 +4,101 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="robots" content="noindex"/>
-    <title>Arvola Home CMS</title>
+    <title>Arvola Admin</title>
     <script is:inline>
         window.CMS_MANUAL_INIT = true;
     </script>
 </head>
 <body>
 <script>
-    import "../../admin/main.ts";
+    // Keep the browser menu available before Sveltia's app shell can cancel it.
+    document.addEventListener("contextmenu", (event) => event.stopPropagation(), { capture: true });
+
+    // Sveltia mounts a fresh form when returning from setup or signing out.
+    // Keep the DOM and Tab order aligned, even when GitHub arrives later.
+    function updateSignInOptions() {
+        const form = document.querySelector(".buttons > form.additions:has(input[name=username])");
+        const buttons = form?.parentElement;
+        const existing = document.querySelector(".alternative-sign-in");
+        if (!form || !buttons) {
+            // The moved button is outside the range Svelte clears on screen changes.
+            document.querySelector(".buttons > .github-sign-in")?.remove();
+            existing?.remove();
+            return;
+        }
+
+        const provider = buttons.querySelector(":scope > button.secondary");
+        if (provider?.textContent?.includes("GitHub")) {
+            provider.classList.add("github-sign-in");
+            if (buttons.firstElementChild !== provider) buttons.prepend(provider);
+        }
+        if (existing?.parentElement === buttons) return;
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "alternative-sign-in";
+        toggle.textContent = "Alternative sign-in methods";
+        toggle.ariaExpanded = String(!!form.querySelector("[role=alert], [role=status]"));
+        toggle.onclick = () => {
+            toggle.ariaExpanded = String(toggle.ariaExpanded !== "true");
+        };
+        if (provider?.classList.contains("github-sign-in")) provider.after(toggle);
+        else buttons.prepend(toggle);
+    }
+
+    new MutationObserver((changes) => {
+        if (changes.some(({ target, addedNodes }) =>
+            (target instanceof Element && target.closest(".buttons")) ||
+            Array.from(addedNodes).some(node => node instanceof Element && node.querySelector("form.additions"))
+        )) {
+            updateSignInOptions();
+        }
+    }).observe(document.body, { childList: true, subtree: true });
+    await import("../../admin/main.ts");
+    updateSignInOptions();
 </script>
 </body>
 </html>
 
 <style is:global>
+    .alternative-sign-in {
+        padding: 8px;
+        background: transparent;
+        border: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .alternative-sign-in::before {
+        content: "▸ ";
+    }
+
+    .alternative-sign-in[aria-expanded="true"]::before {
+        content: "▾ ";
+    }
+
+    /* Credentials can render several frames before the provider button arrives. */
+    .buttons:has(> form.additions input[name=username]):not(:has(.alternative-sign-in[aria-expanded="true"]))
+        > :not(.alternative-sign-in, .github-sign-in, [role="alert"]) {
+        display: none;
+    }
+
+    .buttons > button.button.github-sign-in {
+        min-height: 48px;
+        margin-bottom: 8px;
+        background-color: #24292f;
+        border: 1px solid #656d76;
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .buttons > button.button.github-sign-in:is(:hover, :focus-visible) {
+        background-color: #424a53;
+        color: white;
+    }
+
     /* Sveltia's hidden clone measures the text and grows the textarea. */
     [data-component-name="x-figure"] [data-typed-key-path$=":alt"] .text-area > :is(textarea, .clone),
     [data-component-name="x-gallery"] [data-typed-key-path$=":items.*.alt"] .text-area > :is(textarea, .clone) {
