@@ -37,4 +37,6 @@ After I decided on the piano, I also decided to be ambitious. Here's what I set 
 
 ## Piano, Instrument
 
-The first hurdle when deciding to learn to play piano is getting a piano. That meant solving some logistical issues. First and foremost, where do I buy it? A new piano is expensive. Used ones are either
+The first hurdle when deciding to learn to play piano is getting a piano. That meant solving some logistical issues. First and foremost, where do I buy it? A new piano is expensive, and I didn't have the knowledge to evaluate a used one. Even if the cost of the instrument is low, it costs to move it and get it tuned. It is also a large thing in your house that doesn't really move.
+
+I decided to start with a cheaper option. I found a used full upright 1915 Emerson with a price tag of $300. It was in much better shape than the free ones. I had my future piano teacher come with me to check it out, and it passed the initial inspection.
