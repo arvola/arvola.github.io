@@ -15,11 +15,16 @@ function citationItem({ source, prefix, suffix, locator, label }: Citation) {
     return { ...base, suffix: locator ? ", " + location + (suffix ? " " + suffix : "") : suffix };
 }
 
-export function callout(number: number) {
-    return `<sup class="note-ref" id="piano-ref-${number}"><a href="#piano-note-${number}" role="doc-noteref" aria-label="Note ${number}">${number}</a></sup>`;
+export function callout(number: number, anchorPrefix = "piano") {
+    return `<sup class="note-ref" id="${anchorPrefix}-ref-${number}"><a href="#${anchorPrefix}-note-${number}" role="doc-noteref" aria-label="Note ${number}">${number}</a></sup>`;
 }
 
-export function formatNotes(payloads: string[], library: Library, render: (content: ReferenceContent) => string) {
+export function formatNotes(
+    payloads: string[],
+    library: Library,
+    render: (content: ReferenceContent) => string,
+    anchorPrefix = "piano",
+) {
     if (!payloads.length) return "";
     const notes: ReferenceContent[] = [];
     // citeproc can revise earlier notes for disambiguation. Its indexes skip prose-only notes.
@@ -58,7 +63,7 @@ export function formatNotes(payloads: string[], library: Library, render: (conte
     const list = notes
         .map(
             (note, i) =>
-                `<li id="piano-note-${i + 1}">${render(note)} <a href="#piano-ref-${i + 1}" role="doc-backlink" aria-label="Return to note ${i + 1} in text">↩</a></li>`,
+                `<li id="${anchorPrefix}-note-${i + 1}">${render(note)} <a href="#${anchorPrefix}-ref-${i + 1}" role="doc-backlink" aria-label="Return to note ${i + 1} in text">↩</a></li>`,
         )
         .join("");
     const bibliography = engine?.makeBibliography();

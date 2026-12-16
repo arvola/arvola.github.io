@@ -36,14 +36,21 @@ function renderContent({ format, value }: ReferenceContent) {
     return hastToHtml(root).trim();
 }
 
-export function renderReferences(html: string, library: Library, article: string) {
+export function renderReferenceSections(sections: string[], library: Library, context: string, anchorPrefix = "piano") {
     const payloads: string[] = [];
-    const body = html.replace(/<span data-piano-(?:citation|note)="v1:([^"]+)"><\/span>/g, (_, payload) =>
-        callout(payloads.push(payload)),
+    const bodies = sections.map(html =>
+        html.replace(/<span data-piano-(?:citation|note)="v1:([^"]+)"><\/span>/g, (_, payload) =>
+            callout(payloads.push(payload), anchorPrefix),
+        ),
     );
     try {
-        return body + formatNotes(payloads, library, renderContent);
+        return { bodies, endnotes: formatNotes(payloads, library, renderContent, anchorPrefix) };
     } catch (error) {
-        throw new Error(`Piano article "${article}": ${error instanceof Error ? error.message : error}`);
+        throw new Error(`${context}: ${error instanceof Error ? error.message : error}`);
     }
+}
+
+export function renderReferences(html: string, library: Library, context: string) {
+    const { bodies: [body], endnotes } = renderReferenceSections([html], library, context);
+    return body + endnotes;
 }

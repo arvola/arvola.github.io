@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { readLibrary, marker, sourceOptions } from "../src/references/model";
-import { renderReferences } from "../src/references/publish";
+import { renderReferences, renderReferenceSections } from "../src/references/publish";
 import { citationComponent, noteComponent } from "../src/admin/components/references";
 import { blogCollection } from "../src/admin/config";
 import { BLOGS } from "../src/blogs";
+import { renderRepertoireNotes } from "../src/lib/repertoire-notes";
 
 const book = {
     id: "bio",
@@ -29,7 +30,7 @@ const prose = (text: string) => marker("note", { text });
 const render = (body: string) => renderReferences(body, library, "demo");
 
 describe("piano references", () => {
-    it("limits dialogs to the piano body and round trips Unicode, punctuation and nested data", () => {
+    it("configures post dialogs and round trips Unicode, punctuation and nested data", () => {
         for (const blog of BLOGS) {
             const body = blogCollection(blog).fields?.find((field) => field.name === "body");
             expect(body).toMatchObject({
@@ -47,6 +48,30 @@ describe("piano references", () => {
         expect(sourceOptions(library).find((o) => o.value === "bio")?.label).toContain(
             "Zimmer, Anna · A Biography · 1985",
         );
+    });
+
+    it("shares numbered notes and a deduplicated bibliography across repertoire entries", () => {
+        const citation = cite({ source: "bio", locator: "23" });
+        const notes = "An *alternate title*." + citation + "\n\n" + "`" + citation + "`";
+        const { bodies, endnotes } = renderReferenceSections(
+            [notes, "", cite({ source: "bio", locator: "45" })].map(renderRepertoireNotes),
+            library, "Piano repertoire", "repertoire",
+        );
+        expect(bodies[0]).toContain("<em>alternate title</em>");
+        expect(bodies[1]).toBe("");
+        for (const [index, html] of [bodies[0], bodies[2]].entries()) {
+            const number = index + 1;
+            expect(html).toContain(`id="repertoire-ref-${number}"`);
+            expect(html).toContain(`href="#repertoire-note-${number}"`);
+            expect(html).not.toContain("Bibliography");
+            expect(html.match(/role="doc-noteref"/g)).toHaveLength(1);
+            expect(endnotes).toContain(`id="repertoire-note-${number}"`);
+            expect(endnotes).toContain(`href="#repertoire-ref-${number}"`);
+        }
+        expect(endnotes).toContain("Anna Zimmer, <i>A Biography</i> (1985), 23.");
+        expect(endnotes).toContain("Zimmer, <i>A Biography</i>, 45.");
+        expect(endnotes.match(/role="doc-endnotes"/g)).toHaveLength(1);
+        expect(endnotes.match(/csl-entry/g)).toHaveLength(1);
     });
 
     it("numbers in order and shortens repeats while listing cited works only once", () => {

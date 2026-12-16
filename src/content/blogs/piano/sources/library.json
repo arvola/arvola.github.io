@@ -95,5 +95,51 @@
 				]
 			]
 		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/MPBM8VJV",
+		"type": "chapter",
+		"collection-number": "V",
+		"collection-title": "National Edition of the Works of Fryderyk Chopin, Series B",
+		"container-title": "Various Compositions: Nocturnes, Ecossaises, Impromptu in C-sharp Minor, and Others",
+		"edition": "2",
+		"language": "en",
+		"page": "4-18",
+		"publisher": "Foundation for the National Edition and PWM Edition",
+		"publisher-place": "Warsaw",
+		"title": "Source Commentary (Abridged)",
+		"title-short": "Source Commentary to Various Compositions",
+		"URL": "https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/comment.-Various-compositions_2022.pdf",
+		"author": [
+			{
+				"family": "Ekier",
+				"given": "Jan"
+			},
+			{
+				"family": "Kamiński",
+				"given": "Paweł"
+			}
+		],
+		"editor": [
+			{
+				"family": "Ekier",
+				"given": "Jan"
+			},
+			{
+				"family": "Kamiński",
+				"given": "Paweł"
+			},
+			{
+				"family": "Szmyd-Dormus",
+				"given": "Maria"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2006"
+				]
+			]
+		}
 	}
 ]

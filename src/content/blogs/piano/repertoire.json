@@ -1,245 +1,2320 @@
 {
-    "works": [
-        { "id": "chopin-op1", "title": "Rondo in C minor", "catalogue": "op. 1", "status": "listed" },
-        { "id": "chopin-op2", "title": "Variations on “Là ci darem la mano” in B-flat major", "catalogue": "op. 2", "status": "listed" },
-        { "id": "chopin-op3", "title": "Introduction and Polonaise brillante in C major for cello and piano", "catalogue": "op. 3", "status": "listed" },
-        { "id": "chopin-op4", "title": "Piano Sonata No. 1 in C minor", "catalogue": "op. 4", "status": "listed" },
-        { "id": "chopin-op5", "title": "Rondo à la mazur in F major", "catalogue": "op. 5", "status": "listed" },
-        { "id": "chopin-op6-1", "title": "Mazurka in F-sharp minor", "catalogue": "op. 6, no. 1", "status": "listed" },
-        { "id": "chopin-op6-2", "title": "Mazurka in C-sharp minor", "catalogue": "op. 6, no. 2", "status": "listed" },
-        { "id": "chopin-op6-3", "title": "Mazurka in E major", "catalogue": "op. 6, no. 3", "status": "listed" },
-        { "id": "chopin-op6-4", "title": "Mazurka in E-flat minor", "catalogue": "op. 6, no. 4", "status": "listed" },
-        { "id": "chopin-op7-1", "title": "Mazurka in B-flat major", "catalogue": "op. 7, no. 1", "status": "listed" },
-        { "id": "chopin-op7-2", "title": "Mazurka in A minor", "catalogue": "op. 7, no. 2", "status": "listed" },
-        { "id": "chopin-op7-3", "title": "Mazurka in F minor", "catalogue": "op. 7, no. 3", "status": "listed" },
-        { "id": "chopin-op7-4", "title": "Mazurka in A-flat major", "catalogue": "op. 7, no. 4", "status": "listed" },
-        { "id": "chopin-op7-5", "title": "Mazurka in C major", "catalogue": "op. 7, no. 5", "status": "listed" },
-        { "id": "chopin-op8", "title": "Piano Trio in G minor", "catalogue": "op. 8", "status": "listed" },
-        { "id": "chopin-op9-1", "title": "Nocturne in B-flat minor", "catalogue": "op. 9, no. 1", "status": "listed" },
-        { "id": "chopin-op9-2", "title": "Nocturne in E-flat major", "catalogue": "op. 9, no. 2", "status": "learned" },
-        { "id": "chopin-op9-3", "title": "Nocturne in B major", "catalogue": "op. 9, no. 3", "status": "listed" },
-        { "id": "chopin-op10-1", "title": "Étude in C major", "catalogue": "op. 10, no. 1", "status": "listed" },
-        { "id": "chopin-op10-2", "title": "Étude in A minor", "catalogue": "op. 10, no. 2", "status": "listed" },
-        { "id": "chopin-op10-3", "title": "Étude in E major", "catalogue": "op. 10, no. 3", "status": "listed" },
-        { "id": "chopin-op10-4", "title": "Étude in C-sharp minor", "catalogue": "op. 10, no. 4", "status": "listed" },
-        { "id": "chopin-op10-5", "title": "Étude in G-flat major", "catalogue": "op. 10, no. 5", "status": "listed" },
-        { "id": "chopin-op10-6", "title": "Étude in E-flat minor", "catalogue": "op. 10, no. 6", "status": "listed" },
-        { "id": "chopin-op10-7", "title": "Étude in C major", "catalogue": "op. 10, no. 7", "status": "listed" },
-        { "id": "chopin-op10-8", "title": "Étude in F major", "catalogue": "op. 10, no. 8", "status": "listed" },
-        { "id": "chopin-op10-9", "title": "Étude in F minor", "catalogue": "op. 10, no. 9", "status": "listed" },
-        { "id": "chopin-op10-10", "title": "Étude in A-flat major", "catalogue": "op. 10, no. 10", "status": "listed" },
-        { "id": "chopin-op10-11", "title": "Étude in E-flat major", "catalogue": "op. 10, no. 11", "status": "listed" },
-        { "id": "chopin-op10-12", "title": "Étude in C minor", "catalogue": "op. 10, no. 12", "status": "listed" },
-        { "id": "chopin-op11", "title": "Piano Concerto No. 1 in E minor", "catalogue": "op. 11", "status": "listed" },
-        { "id": "chopin-op12", "title": "Variations brillantes in B-flat major", "catalogue": "op. 12", "status": "listed" },
-        { "id": "chopin-op13", "title": "Fantasia on Polish Airs in A major", "catalogue": "op. 13", "status": "listed" },
-        { "id": "chopin-op14", "title": "Krakowiak in F major", "catalogue": "op. 14", "status": "listed" },
-        { "id": "chopin-op15-1", "title": "Nocturne in F major", "catalogue": "op. 15, no. 1", "status": "listed" },
-        { "id": "chopin-op15-2", "title": "Nocturne in F-sharp major", "catalogue": "op. 15, no. 2", "status": "listed" },
-        { "id": "chopin-op15-3", "title": "Nocturne in G minor", "catalogue": "op. 15, no. 3", "status": "listed" },
-        { "id": "chopin-op16", "title": "Rondo in E-flat major", "catalogue": "op. 16", "status": "listed" },
-        { "id": "chopin-op17-1", "title": "Mazurka in B-flat major", "catalogue": "op. 17, no. 1", "status": "listed" },
-        { "id": "chopin-op17-2", "title": "Mazurka in E minor", "catalogue": "op. 17, no. 2", "status": "listed" },
-        { "id": "chopin-op17-3", "title": "Mazurka in A-flat major", "catalogue": "op. 17, no. 3", "status": "listed" },
-        { "id": "chopin-op17-4", "title": "Mazurka in A minor", "catalogue": "op. 17, no. 4", "status": "listed" },
-        { "id": "chopin-op18", "title": "Grande valse brillante in E-flat major", "catalogue": "op. 18", "status": "listed" },
-        { "id": "chopin-op19", "title": "Boléro in A minor", "catalogue": "op. 19", "status": "listed" },
-        { "id": "chopin-op20", "title": "Scherzo No. 1 in B minor", "catalogue": "op. 20", "status": "listed" },
-        { "id": "chopin-op21", "title": "Piano Concerto No. 2 in F minor", "catalogue": "op. 21", "status": "listed" },
-        { "id": "chopin-op22", "title": "Andante spianato and Grande polonaise brillante in E-flat major", "catalogue": "op. 22", "status": "listed" },
-        { "id": "chopin-op23", "title": "Ballade No. 1 in G minor", "catalogue": "op. 23", "status": "listed" },
-        { "id": "chopin-op24-1", "title": "Mazurka in G minor", "catalogue": "op. 24, no. 1", "status": "listed" },
-        { "id": "chopin-op24-2", "title": "Mazurka in C major", "catalogue": "op. 24, no. 2", "status": "listed" },
-        { "id": "chopin-op24-3", "title": "Mazurka in A-flat major", "catalogue": "op. 24, no. 3", "status": "listed" },
-        { "id": "chopin-op24-4", "title": "Mazurka in B-flat minor", "catalogue": "op. 24, no. 4", "status": "listed" },
-        { "id": "chopin-op25-1", "title": "Étude in A-flat major", "catalogue": "op. 25, no. 1", "status": "listed" },
-        { "id": "chopin-op25-2", "title": "Étude in F minor", "catalogue": "op. 25, no. 2", "status": "listed" },
-        { "id": "chopin-op25-3", "title": "Étude in F major", "catalogue": "op. 25, no. 3", "status": "listed" },
-        { "id": "chopin-op25-4", "title": "Étude in A minor", "catalogue": "op. 25, no. 4", "status": "listed" },
-        { "id": "chopin-op25-5", "title": "Étude in E minor", "catalogue": "op. 25, no. 5", "status": "listed" },
-        { "id": "chopin-op25-6", "title": "Étude in G-sharp minor", "catalogue": "op. 25, no. 6", "status": "listed" },
-        { "id": "chopin-op25-7", "title": "Étude in C-sharp minor", "catalogue": "op. 25, no. 7", "status": "listed" },
-        { "id": "chopin-op25-8", "title": "Étude in D-flat major", "catalogue": "op. 25, no. 8", "status": "listed" },
-        { "id": "chopin-op25-9", "title": "Étude in G-flat major", "catalogue": "op. 25, no. 9", "status": "listed" },
-        { "id": "chopin-op25-10", "title": "Étude in B minor", "catalogue": "op. 25, no. 10", "status": "listed" },
-        { "id": "chopin-op25-11", "title": "Étude in A minor", "catalogue": "op. 25, no. 11", "status": "listed" },
-        { "id": "chopin-op25-12", "title": "Étude in C minor", "catalogue": "op. 25, no. 12", "status": "listed" },
-        { "id": "chopin-op26-1", "title": "Polonaise in C-sharp minor", "catalogue": "op. 26, no. 1", "status": "listed" },
-        { "id": "chopin-op26-2", "title": "Polonaise in E-flat minor", "catalogue": "op. 26, no. 2", "status": "listed" },
-        { "id": "chopin-op27-1", "title": "Nocturne in C-sharp minor", "catalogue": "op. 27, no. 1", "status": "listed" },
-        { "id": "chopin-op27-2", "title": "Nocturne in D-flat major", "catalogue": "op. 27, no. 2", "status": "listed" },
-        { "id": "chopin-op28-1", "title": "Prelude in C major", "catalogue": "op. 28, no. 1", "status": "listed" },
-        { "id": "chopin-op28-2", "title": "Prelude in A minor", "catalogue": "op. 28, no. 2", "status": "listed" },
-        { "id": "chopin-op28-3", "title": "Prelude in G major", "catalogue": "op. 28, no. 3", "status": "listed" },
-        { "id": "chopin-op28-4", "title": "Prelude in E minor", "catalogue": "op. 28, no. 4", "status": "learned" },
-        { "id": "chopin-op28-5", "title": "Prelude in D major", "catalogue": "op. 28, no. 5", "status": "listed" },
-        { "id": "chopin-op28-6", "title": "Prelude in B minor", "catalogue": "op. 28, no. 6", "status": "learned" },
-        { "id": "chopin-op28-7", "title": "Prelude in A major", "catalogue": "op. 28, no. 7", "status": "learned" },
-        { "id": "chopin-op28-8", "title": "Prelude in F-sharp minor", "catalogue": "op. 28, no. 8", "status": "listed" },
-        { "id": "chopin-op28-9", "title": "Prelude in E major", "catalogue": "op. 28, no. 9", "status": "listed" },
-        { "id": "chopin-op28-10", "title": "Prelude in C-sharp minor", "catalogue": "op. 28, no. 10", "status": "listed" },
-        { "id": "chopin-op28-11", "title": "Prelude in B major", "catalogue": "op. 28, no. 11", "status": "listed" },
-        { "id": "chopin-op28-12", "title": "Prelude in G-sharp minor", "catalogue": "op. 28, no. 12", "status": "listed" },
-        { "id": "chopin-op28-13", "title": "Prelude in F-sharp major", "catalogue": "op. 28, no. 13", "status": "listed" },
-        { "id": "chopin-op28-14", "title": "Prelude in E-flat minor", "catalogue": "op. 28, no. 14", "status": "listed" },
-        { "id": "chopin-op28-15", "title": "Prelude in D-flat major", "catalogue": "op. 28, no. 15", "status": "learned" },
-        { "id": "chopin-op28-16", "title": "Prelude in B-flat minor", "catalogue": "op. 28, no. 16", "status": "listed" },
-        { "id": "chopin-op28-17", "title": "Prelude in A-flat major", "catalogue": "op. 28, no. 17", "status": "listed" },
-        { "id": "chopin-op28-18", "title": "Prelude in F minor", "catalogue": "op. 28, no. 18", "status": "listed" },
-        { "id": "chopin-op28-19", "title": "Prelude in E-flat major", "catalogue": "op. 28, no. 19", "status": "listed" },
-        { "id": "chopin-op28-20", "title": "Prelude in C minor", "catalogue": "op. 28, no. 20", "status": "listed" },
-        { "id": "chopin-op28-21", "title": "Prelude in B-flat major", "catalogue": "op. 28, no. 21", "status": "listed" },
-        { "id": "chopin-op28-22", "title": "Prelude in G minor", "catalogue": "op. 28, no. 22", "status": "listed" },
-        { "id": "chopin-op28-23", "title": "Prelude in F major", "catalogue": "op. 28, no. 23", "status": "listed" },
-        { "id": "chopin-op28-24", "title": "Prelude in D minor", "catalogue": "op. 28, no. 24", "status": "listed" },
-        { "id": "chopin-op29", "title": "Impromptu No. 1 in A-flat major", "catalogue": "op. 29", "status": "listed" },
-        { "id": "chopin-op30-1", "title": "Mazurka in C minor", "catalogue": "op. 30, no. 1", "status": "listed" },
-        { "id": "chopin-op30-2", "title": "Mazurka in B minor", "catalogue": "op. 30, no. 2", "status": "listed" },
-        { "id": "chopin-op30-3", "title": "Mazurka in D-flat major", "catalogue": "op. 30, no. 3", "status": "listed" },
-        { "id": "chopin-op30-4", "title": "Mazurka in C-sharp minor", "catalogue": "op. 30, no. 4", "status": "listed" },
-        { "id": "chopin-op31", "title": "Scherzo No. 2 in B-flat minor", "catalogue": "op. 31", "status": "listed" },
-        { "id": "chopin-op32-1", "title": "Nocturne in B major", "catalogue": "op. 32, no. 1", "status": "listed" },
-        { "id": "chopin-op32-2", "title": "Nocturne in A-flat major", "catalogue": "op. 32, no. 2", "status": "listed" },
-        { "id": "chopin-op33-1", "title": "Mazurka in G-sharp minor", "catalogue": "op. 33, no. 1", "status": "listed" },
-        { "id": "chopin-op33-2", "title": "Mazurka in D major", "catalogue": "op. 33, no. 2", "status": "listed" },
-        { "id": "chopin-op33-3", "title": "Mazurka in C major", "catalogue": "op. 33, no. 3", "status": "listed" },
-        { "id": "chopin-op33-4", "title": "Mazurka in B minor", "catalogue": "op. 33, no. 4", "status": "listed" },
-        { "id": "chopin-op34-1", "title": "Waltz in A-flat major", "catalogue": "op. 34, no. 1", "status": "listed" },
-        { "id": "chopin-op34-2", "title": "Waltz in A minor", "catalogue": "op. 34, no. 2", "status": "listed" },
-        { "id": "chopin-op34-3", "title": "Waltz in F major", "catalogue": "op. 34, no. 3", "status": "listed" },
-        { "id": "chopin-op35", "title": "Piano Sonata No. 2 in B-flat minor", "catalogue": "op. 35", "status": "listed" },
-        { "id": "chopin-op36", "title": "Impromptu No. 2 in F-sharp major", "catalogue": "op. 36", "status": "listed" },
-        { "id": "chopin-op37-1", "title": "Nocturne in G minor", "catalogue": "op. 37, no. 1", "status": "listed" },
-        { "id": "chopin-op37-2", "title": "Nocturne in G major", "catalogue": "op. 37, no. 2", "status": "listed" },
-        { "id": "chopin-op38", "title": "Ballade No. 2 in F major", "catalogue": "op. 38", "status": "listed" },
-        { "id": "chopin-op39", "title": "Scherzo No. 3 in C-sharp minor", "catalogue": "op. 39", "status": "listed" },
-        { "id": "chopin-op40-1", "title": "Polonaise in A major", "catalogue": "op. 40, no. 1", "status": "listed" },
-        { "id": "chopin-op40-2", "title": "Polonaise in C minor", "catalogue": "op. 40, no. 2", "status": "listed" },
-        { "id": "chopin-op41-1", "title": "Mazurka in C-sharp minor", "catalogue": "op. 41, no. 1", "status": "listed" },
-        { "id": "chopin-op41-2", "title": "Mazurka in E minor", "catalogue": "op. 41, no. 2", "status": "listed" },
-        { "id": "chopin-op41-3", "title": "Mazurka in B major", "catalogue": "op. 41, no. 3", "status": "listed" },
-        { "id": "chopin-op41-4", "title": "Mazurka in A-flat major", "catalogue": "op. 41, no. 4", "status": "listed" },
-        { "id": "chopin-op42", "title": "Waltz in A-flat major", "catalogue": "op. 42", "status": "listed" },
-        { "id": "chopin-op43", "title": "Tarantella in A-flat major", "catalogue": "op. 43", "status": "listed" },
-        { "id": "chopin-op44", "title": "Polonaise in F-sharp minor", "catalogue": "op. 44", "status": "listed" },
-        { "id": "chopin-op45", "title": "Prelude in C-sharp minor", "catalogue": "op. 45", "status": "listed" },
-        { "id": "chopin-op46", "title": "Allegro de concert in A major", "catalogue": "op. 46", "status": "listed" },
-        { "id": "chopin-op47", "title": "Ballade No. 3 in A-flat major", "catalogue": "op. 47", "status": "listed" },
-        { "id": "chopin-op48-1", "title": "Nocturne in C minor", "catalogue": "op. 48, no. 1", "status": "listed" },
-        { "id": "chopin-op48-2", "title": "Nocturne in F-sharp minor", "catalogue": "op. 48, no. 2", "status": "listed" },
-        { "id": "chopin-op49", "title": "Fantaisie in F minor", "catalogue": "op. 49", "status": "listed" },
-        { "id": "chopin-op50-1", "title": "Mazurka in G major", "catalogue": "op. 50, no. 1", "status": "listed" },
-        { "id": "chopin-op50-2", "title": "Mazurka in A-flat major", "catalogue": "op. 50, no. 2", "status": "listed" },
-        { "id": "chopin-op50-3", "title": "Mazurka in C-sharp minor", "catalogue": "op. 50, no. 3", "status": "listed" },
-        { "id": "chopin-op51", "title": "Impromptu No. 3 in G-flat major", "catalogue": "op. 51", "status": "listed" },
-        { "id": "chopin-op52", "title": "Ballade No. 4 in F minor", "catalogue": "op. 52", "status": "listed" },
-        { "id": "chopin-op53", "title": "Polonaise in A-flat major", "catalogue": "op. 53", "status": "listed" },
-        { "id": "chopin-op54", "title": "Scherzo No. 4 in E major", "catalogue": "op. 54", "status": "listed" },
-        { "id": "chopin-op55-1", "title": "Nocturne in F minor", "catalogue": "op. 55, no. 1", "status": "listed" },
-        { "id": "chopin-op55-2", "title": "Nocturne in E-flat major", "catalogue": "op. 55, no. 2", "status": "listed" },
-        { "id": "chopin-op56-1", "title": "Mazurka in B major", "catalogue": "op. 56, no. 1", "status": "listed" },
-        { "id": "chopin-op56-2", "title": "Mazurka in C major", "catalogue": "op. 56, no. 2", "status": "listed" },
-        { "id": "chopin-op56-3", "title": "Mazurka in C minor", "catalogue": "op. 56, no. 3", "status": "listed" },
-        { "id": "chopin-op57", "title": "Berceuse in D-flat major", "catalogue": "op. 57", "status": "listed" },
-        { "id": "chopin-op58", "title": "Piano Sonata No. 3 in B minor", "catalogue": "op. 58", "status": "listed" },
-        { "id": "chopin-op59-1", "title": "Mazurka in A minor", "catalogue": "op. 59, no. 1", "status": "listed" },
-        { "id": "chopin-op59-2", "title": "Mazurka in A-flat major", "catalogue": "op. 59, no. 2", "status": "listed" },
-        { "id": "chopin-op59-3", "title": "Mazurka in F-sharp minor", "catalogue": "op. 59, no. 3", "status": "listed" },
-        { "id": "chopin-op60", "title": "Barcarolle in F-sharp major", "catalogue": "op. 60", "status": "listed" },
-        { "id": "chopin-op61", "title": "Polonaise-Fantaisie in A-flat major", "catalogue": "op. 61", "status": "listed" },
-        { "id": "chopin-op62-1", "title": "Nocturne in B major", "catalogue": "op. 62, no. 1", "status": "listed" },
-        { "id": "chopin-op62-2", "title": "Nocturne in E major", "catalogue": "op. 62, no. 2", "status": "listed" },
-        { "id": "chopin-op63-1", "title": "Mazurka in B major", "catalogue": "op. 63, no. 1", "status": "listed" },
-        { "id": "chopin-op63-2", "title": "Mazurka in F minor", "catalogue": "op. 63, no. 2", "status": "listed" },
-        { "id": "chopin-op63-3", "title": "Mazurka in C-sharp minor", "catalogue": "op. 63, no. 3", "status": "listed" },
-        { "id": "chopin-op64-1", "title": "Waltz in D-flat major", "catalogue": "op. 64, no. 1", "status": "listed" },
-        { "id": "chopin-op64-2", "title": "Waltz in C-sharp minor", "catalogue": "op. 64, no. 2", "status": "listed" },
-        { "id": "chopin-op64-3", "title": "Waltz in A-flat major", "catalogue": "op. 64, no. 3", "status": "listed" },
-        { "id": "chopin-op65", "title": "Cello Sonata in G minor", "catalogue": "op. 65", "status": "listed" },
-        { "id": "chopin-op66", "title": "Fantaisie-Impromptu in C-sharp minor", "catalogue": "op. 66 · WN 46", "status": "listed" },
-        { "id": "chopin-op67-1", "title": "Mazurka in G major", "catalogue": "op. 67, no. 1 · WN 26", "status": "listed" },
-        { "id": "chopin-op67-2", "title": "Mazurka in G minor", "catalogue": "op. 67, no. 2 · WN 64", "status": "listed" },
-        { "id": "chopin-op67-3", "title": "Mazurka in C major", "catalogue": "op. 67, no. 3 · WN 48", "status": "listed" },
-        { "id": "chopin-op67-4", "title": "Mazurka in A minor", "catalogue": "op. 67, no. 4 · WN 60", "status": "learned" },
-        { "id": "chopin-op68-1", "title": "Mazurka in C major", "catalogue": "op. 68, no. 1 · WN 24", "status": "listed" },
-        { "id": "chopin-op68-2", "title": "Mazurka in A minor", "catalogue": "op. 68, no. 2 · WN 14", "status": "listed" },
-        { "id": "chopin-op68-3", "title": "Mazurka in F major", "catalogue": "op. 68, no. 3 · WN 25", "status": "listed" },
-        { "id": "chopin-op68-4", "title": "Mazurka in F minor", "catalogue": "op. 68, no. 4 · WN 65", "status": "listed" },
-        { "id": "chopin-op69-1", "title": "Waltz in A-flat major", "catalogue": "op. 69, no. 1 · WN 47", "status": "listed" },
-        { "id": "chopin-op69-2", "title": "Waltz in B minor", "catalogue": "op. 69, no. 2 · WN 19", "status": "listed" },
-        { "id": "chopin-op70-1", "title": "Waltz in G-flat major", "catalogue": "op. 70, no. 1 · WN 42", "status": "listed" },
-        { "id": "chopin-op70-2", "title": "Waltz in F minor", "catalogue": "op. 70, no. 2 · WN 55", "status": "listed" },
-        { "id": "chopin-op70-3", "title": "Waltz in D-flat major", "catalogue": "op. 70, no. 3 · WN 20", "status": "listed" },
-        { "id": "chopin-op71-1", "title": "Polonaise in D minor", "catalogue": "op. 71, no. 1 · WN 11", "status": "listed" },
-        { "id": "chopin-op71-2", "title": "Polonaise in B-flat major", "catalogue": "op. 71, no. 2 · WN 17", "status": "listed" },
-        { "id": "chopin-op71-3", "title": "Polonaise in F minor", "catalogue": "op. 71, no. 3 · WN 12", "status": "listed" },
-        { "id": "chopin-op72-1", "title": "Nocturne in E minor", "catalogue": "op. 72, no. 1 · WN 23", "status": "listed" },
-        { "id": "chopin-op72-2", "title": "Funeral March in C minor", "catalogue": "op. 72, no. 2 · WN 9", "status": "listed" },
-        { "id": "chopin-op72-3-1", "title": "Écossaise in D major", "catalogue": "op. 72, no. 3/1 · WN 13", "status": "listed" },
-        { "id": "chopin-op72-3-2", "title": "Écossaise in G major", "catalogue": "op. 72, no. 3/2 · WN 13", "status": "listed" },
-        { "id": "chopin-op72-3-3", "title": "Écossaise in D-flat major", "catalogue": "op. 72, no. 3/3 · WN 13", "status": "listed" },
-        { "id": "chopin-op73", "title": "Rondo in C major for two pianos", "catalogue": "op. 73 · WN 15", "status": "listed" },
-        { "id": "chopin-op74-1", "title": "Song: Życzenie", "catalogue": "op. 74, no. 1 · WN 21", "status": "listed" },
-        { "id": "chopin-op74-2", "title": "Song: Wiosna", "catalogue": "op. 74, no. 2 · WN 52", "status": "listed" },
-        { "id": "chopin-op74-3", "title": "Song: Smutna rzeka", "catalogue": "op. 74, no. 3 · WN 39", "status": "listed" },
-        { "id": "chopin-op74-4", "title": "Song: Hulanka", "catalogue": "op. 74, no. 4 · WN 32", "status": "listed" },
-        { "id": "chopin-op74-5", "title": "Song: Gdzie lubi", "catalogue": "op. 74, no. 5 · WN 22", "status": "listed" },
-        { "id": "chopin-op74-6", "title": "Song: Precz z moich oczu", "catalogue": "op. 74, no. 6 · WN 33", "status": "listed" },
-        { "id": "chopin-op74-7", "title": "Song: Poseł", "catalogue": "op. 74, no. 7 · WN 30", "status": "listed" },
-        { "id": "chopin-op74-8", "title": "Song: Śliczny chłopiec", "catalogue": "op. 74, no. 8 · WN 54", "status": "listed" },
-        { "id": "chopin-op74-9", "title": "Song: Melodia", "catalogue": "op. 74, no. 9 · WN 61", "status": "listed" },
-        { "id": "chopin-op74-10", "title": "Song: Wojak", "catalogue": "op. 74, no. 10 · WN 34", "status": "listed" },
-        { "id": "chopin-op74-11", "title": "Song: Dwojaki koniec", "catalogue": "op. 74, no. 11 · WN 58", "status": "listed" },
-        { "id": "chopin-op74-12", "title": "Song: Moja pieszczotka", "catalogue": "op. 74, no. 12 · WN 51", "status": "listed" },
-        { "id": "chopin-op74-13", "title": "Song: Nie ma, czego trzeba", "catalogue": "op. 74, no. 13 · WN 57", "status": "listed" },
-        { "id": "chopin-op74-14", "title": "Song: Pierścień", "catalogue": "op. 74, no. 14 · WN 50", "status": "listed" },
-        { "id": "chopin-op74-15", "title": "Song: Narzeczony", "catalogue": "op. 74, no. 15 · WN 40", "status": "listed" },
-        { "id": "chopin-op74-16", "title": "Song: Piosnka litewska", "catalogue": "op. 74, no. 16 · WN 38", "status": "listed" },
-        { "id": "chopin-op74-17", "title": "Song: Śpiew z mogiłki", "catalogue": "op. 74, no. 17 · WN 49", "status": "listed" },
-        { "id": "chopin-wn1", "title": "Polonaise in B-flat major", "catalogue": "WN 1", "status": "listed" },
-        { "id": "chopin-wn2", "title": "Polonaise in G minor", "catalogue": "WN 2", "status": "listed" },
-        { "id": "chopin-wn3", "title": "Polonaise in A-flat major", "catalogue": "WN 3", "status": "listed" },
-        { "id": "chopin-wn4", "title": "Polonaise in G-sharp minor", "catalogue": "WN 4", "status": "listed" },
-        { "id": "chopin-wn5", "title": "Variations in D major on a theme by Thomas Moore for piano four hands", "catalogue": "WN 5", "status": "listed" },
-        { "id": "chopin-wn6", "title": "Variations in E major on “Der Schweizerbub”", "catalogue": "WN 6", "status": "listed" },
-        { "id": "chopin-wn7", "title": "Mazurka in B-flat major", "catalogue": "WN 7", "status": "listed" },
-        { "id": "chopin-wn8", "title": "Mazurka in G major", "catalogue": "WN 8", "status": "listed" },
-        { "id": "chopin-wn10", "title": "Polonaise in B-flat minor", "catalogue": "WN 10", "status": "listed" },
-        { "id": "chopin-wn16", "title": "Souvenir de Paganini in A major", "catalogue": "WN 16", "status": "listed" },
-        { "id": "chopin-wn17a", "title": "Mazur in G major (Jakież kwiaty, jakie wianki)", "catalogue": "WN 17a", "status": "listed" },
-        { "id": "chopin-wn18", "title": "Waltz in E major", "catalogue": "WN 18", "status": "listed" },
-        { "id": "chopin-wn27", "title": "Contredanse in G-flat major (attributed)", "catalogue": "WN 27", "status": "listed" },
-        { "id": "chopin-wn28", "title": "Waltz in A-flat major", "catalogue": "WN 28", "status": "listed" },
-        { "id": "chopin-wn29", "title": "Waltz in E minor", "catalogue": "WN 29", "status": "listed" },
-        { "id": "chopin-wn31", "title": "Song: Czary", "catalogue": "WN 31", "status": "listed" },
-        { "id": "chopin-wn35", "title": "Polonaise in G-flat major", "catalogue": "WN 35", "status": "listed" },
-        { "id": "chopin-wn36", "title": "Allegretto in F-sharp major (reconstruction)", "catalogue": "WN 36", "status": "listed" },
-        { "id": "chopin-wn37", "title": "Nocturne in C-sharp minor", "catalogue": "WN 37 · B. 49", "status": "listed" },
-        { "id": "chopin-wn41", "title": "Mazurka in B-flat major", "catalogue": "WN 41", "status": "listed" },
-        { "id": "chopin-wn43", "title": "Cantabile in B-flat major", "catalogue": "WN 43", "status": "listed" },
-        { "id": "chopin-wn44", "title": "Prelude in A-flat major", "catalogue": "WN 44", "status": "listed" },
-        { "id": "chopin-wn45", "title": "Mazurka in A-flat major", "catalogue": "WN 45", "status": "listed" },
-        { "id": "chopin-wn52a", "title": "Wiosna in G minor for solo piano", "catalogue": "WN 52a", "status": "listed" },
-        { "id": "chopin-wn53", "title": "Sostenuto in E-flat major", "catalogue": "WN 53 · B. 133", "status": "learned" },
-        { "id": "chopin-wn56", "title": "Moderato in E major (Album Leaf)", "catalogue": "WN 56", "status": "listed" },
-        { "id": "chopin-wn59", "title": "Galop Marquis in A-flat major", "catalogue": "WN 59", "status": "listed" },
-        { "id": "chopin-wn62", "title": "Nocturne in C minor", "catalogue": "WN 62", "status": "listed" },
-        { "id": "chopin-wn63", "title": "Waltz in A minor", "catalogue": "WN 63 · B. 150", "status": "learned" },
-        { "id": "chopin-b9", "title": "Variations on “Non più mesta” in E major for flute and piano (attributed)", "catalogue": "B. 9", "status": "listed" },
-        { "id": "chopin-b46", "title": "Waltz in E-flat major", "catalogue": "B. 46", "status": "listed" },
-        { "id": "chopin-b70", "title": "Grand Duo concertant in E major with Auguste Franchomme", "catalogue": "B. 70", "status": "listed" },
-        { "id": "chopin-b109", "title": "Largo in E-flat major", "catalogue": "B. 109", "status": "listed" },
-        { "id": "chopin-b113", "title": "Hexaméron, Variation VI in E major", "catalogue": "B. 113", "status": "listed" },
-        { "id": "chopin-b129b", "title": "Canon in F minor (unfinished)", "catalogue": "B. 129b", "status": "listed" },
-        { "id": "chopin-b132", "title": "Song: Dumka", "catalogue": "B. 132", "status": "listed" },
-        { "id": "chopin-b134", "title": "Mazurka in A minor (Notre Temps)", "catalogue": "B. 134", "status": "listed" },
-        { "id": "chopin-b140", "title": "Mazurka in A minor (À Émile Gaillard)", "catalogue": "B. 140", "status": "listed" },
-        { "id": "chopin-b144", "title": "Fugue in A minor", "catalogue": "B. 144", "status": "listed" },
-        { "id": "chopin-b130-1", "title": "Trois nouvelles études, no. 1 in F minor", "catalogue": "B. 130, no. 1", "status": "working" },
-        { "id": "chopin-b130-2", "title": "Trois nouvelles études, no. 2 in A-flat major", "catalogue": "B. 130, no. 2", "status": "listed" },
-        { "id": "chopin-b130-3", "title": "Trois nouvelles études, no. 3 in D-flat major", "catalogue": "B. 130, no. 3", "status": "listed" },
-        { "id": "chopin-b160b-1", "title": "Bourrée in G major", "catalogue": "B. 160b, no. 1", "status": "listed" },
-        { "id": "chopin-b160b-2", "title": "Bourrée in A major", "catalogue": "B. 160b, no. 2", "status": "listed" },
-        { "id": "chopin-morgan", "title": "Waltz in A minor (Morgan manuscript)", "catalogue": "", "status": "listed" }
-    ]
+  "works": [
+    {
+      "title": "Rondo in C minor",
+      "catalogue": "op. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op1"
+    },
+    {
+      "title": "Variations on “Là ci darem la mano” in B-flat major",
+      "catalogue": "op. 2",
+      "tags": [
+        "Piano and orchestra"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op2"
+    },
+    {
+      "title": "Introduction and Polonaise brillante in C major for cello and piano",
+      "catalogue": "op. 3",
+      "tags": [
+        "Chamber music"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op3"
+    },
+    {
+      "title": "Piano Sonata No. 1 in C minor",
+      "catalogue": "op. 4",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "Published in 1851; opus number probably assigned by publisher.",
+      "status": "listed",
+      "id": "chopin-op4"
+    },
+    {
+      "title": "Rondo à la mazur in F major",
+      "catalogue": "op. 5",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op5"
+    },
+    {
+      "title": "Mazurka in F-sharp minor",
+      "catalogue": "op. 6, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op6-1"
+    },
+    {
+      "title": "Mazurka in C-sharp minor",
+      "catalogue": "op. 6, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op6-2"
+    },
+    {
+      "title": "Mazurka in E major",
+      "catalogue": "op. 6, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op6-3"
+    },
+    {
+      "title": "Mazurka in E-flat minor",
+      "catalogue": "op. 6, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op6-4"
+    },
+    {
+      "title": "Mazurka in B-flat major",
+      "catalogue": "op. 7, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op7-1"
+    },
+    {
+      "title": "Mazurka in A minor",
+      "catalogue": "op. 7, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op7-2"
+    },
+    {
+      "title": "Mazurka in F minor",
+      "catalogue": "op. 7, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op7-3"
+    },
+    {
+      "title": "Mazurka in A-flat major",
+      "catalogue": "op. 7, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op7-4"
+    },
+    {
+      "title": "Mazurka in C major",
+      "catalogue": "op. 7, no. 5",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op7-5"
+    },
+    {
+      "title": "Piano Trio in G minor",
+      "catalogue": "op. 8",
+      "tags": [
+        "Chamber music"
+      ],
+      "notes": "Piano, violin and cello.",
+      "status": "listed",
+      "id": "chopin-op8"
+    },
+    {
+      "title": "Nocturne in B-flat minor",
+      "catalogue": "op. 9, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op9-1"
+    },
+    {
+      "title": "Nocturne in E-flat major",
+      "catalogue": "op. 9, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "learned",
+      "id": "chopin-op9-2"
+    },
+    {
+      "title": "Nocturne in B major",
+      "catalogue": "op. 9, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op9-3"
+    },
+    {
+      "title": "Étude in C major",
+      "catalogue": "op. 10, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-1"
+    },
+    {
+      "title": "Étude in A minor",
+      "catalogue": "op. 10, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-2"
+    },
+    {
+      "title": "Étude in E major",
+      "catalogue": "op. 10, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-3"
+    },
+    {
+      "title": "Étude in C-sharp minor",
+      "catalogue": "op. 10, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-4"
+    },
+    {
+      "title": "Étude in G-flat major",
+      "catalogue": "op. 10, no. 5",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-5"
+    },
+    {
+      "title": "Étude in E-flat minor",
+      "catalogue": "op. 10, no. 6",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-6"
+    },
+    {
+      "title": "Étude in C major",
+      "catalogue": "op. 10, no. 7",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-7"
+    },
+    {
+      "title": "Étude in F major",
+      "catalogue": "op. 10, no. 8",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-8"
+    },
+    {
+      "title": "Étude in F minor",
+      "catalogue": "op. 10, no. 9",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-9"
+    },
+    {
+      "title": "Étude in A-flat major",
+      "catalogue": "op. 10, no. 10",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-10"
+    },
+    {
+      "title": "Étude in E-flat major",
+      "catalogue": "op. 10, no. 11",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-11"
+    },
+    {
+      "title": "Étude in C minor",
+      "catalogue": "op. 10, no. 12",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op10-12"
+    },
+    {
+      "title": "Piano Concerto No. 1 in E minor",
+      "catalogue": "op. 11",
+      "tags": [
+        "Piano and orchestra"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op11"
+    },
+    {
+      "title": "Variations brillantes in B-flat major",
+      "catalogue": "op. 12",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op12"
+    },
+    {
+      "title": "Fantasia on Polish Airs in A major",
+      "catalogue": "op. 13",
+      "tags": [
+        "Piano and orchestra"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op13"
+    },
+    {
+      "title": "Krakowiak in F major",
+      "catalogue": "op. 14",
+      "tags": [
+        "Piano and orchestra"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op14"
+    },
+    {
+      "title": "Nocturne in F major",
+      "catalogue": "op. 15, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op15-1"
+    },
+    {
+      "title": "Nocturne in F-sharp major",
+      "catalogue": "op. 15, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op15-2"
+    },
+    {
+      "title": "Nocturne in G minor",
+      "catalogue": "op. 15, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op15-3"
+    },
+    {
+      "title": "Rondo in E-flat major",
+      "catalogue": "op. 16",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op16"
+    },
+    {
+      "title": "Mazurka in B-flat major",
+      "catalogue": "op. 17, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op17-1"
+    },
+    {
+      "title": "Mazurka in E minor",
+      "catalogue": "op. 17, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op17-2"
+    },
+    {
+      "title": "Mazurka in A-flat major",
+      "catalogue": "op. 17, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op17-3"
+    },
+    {
+      "title": "Mazurka in A minor",
+      "catalogue": "op. 17, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op17-4"
+    },
+    {
+      "title": "Grande valse brillante in E-flat major",
+      "catalogue": "op. 18",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op18"
+    },
+    {
+      "title": "Boléro in A minor",
+      "catalogue": "op. 19",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op19"
+    },
+    {
+      "title": "Scherzo No. 1 in B minor",
+      "catalogue": "op. 20",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op20"
+    },
+    {
+      "title": "Piano Concerto No. 2 in F minor",
+      "catalogue": "op. 21",
+      "tags": [
+        "Piano and orchestra"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op21"
+    },
+    {
+      "title": "Andante spianato and Grande polonaise brillante in E-flat major",
+      "catalogue": "op. 22",
+      "tags": [
+        "Piano and orchestra"
+      ],
+      "notes": "The Andante is for solo piano; the Polonaise is for piano and orchestra. A solo piano version is also available.",
+      "status": "listed",
+      "id": "chopin-op22"
+    },
+    {
+      "title": "Ballade No. 1 in G minor",
+      "catalogue": "op. 23",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op23"
+    },
+    {
+      "title": "Mazurka in G minor",
+      "catalogue": "op. 24, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op24-1"
+    },
+    {
+      "title": "Mazurka in C major",
+      "catalogue": "op. 24, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op24-2"
+    },
+    {
+      "title": "Mazurka in A-flat major",
+      "catalogue": "op. 24, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op24-3"
+    },
+    {
+      "title": "Mazurka in B-flat minor",
+      "catalogue": "op. 24, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op24-4"
+    },
+    {
+      "title": "Étude in A-flat major",
+      "catalogue": "op. 25, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-1"
+    },
+    {
+      "title": "Étude in F minor",
+      "catalogue": "op. 25, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-2"
+    },
+    {
+      "title": "Étude in F major",
+      "catalogue": "op. 25, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-3"
+    },
+    {
+      "title": "Étude in A minor",
+      "catalogue": "op. 25, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-4"
+    },
+    {
+      "title": "Étude in E minor",
+      "catalogue": "op. 25, no. 5",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-5"
+    },
+    {
+      "title": "Étude in G-sharp minor",
+      "catalogue": "op. 25, no. 6",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-6"
+    },
+    {
+      "title": "Étude in C-sharp minor",
+      "catalogue": "op. 25, no. 7",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-7"
+    },
+    {
+      "title": "Étude in D-flat major",
+      "catalogue": "op. 25, no. 8",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-8"
+    },
+    {
+      "title": "Étude in G-flat major",
+      "catalogue": "op. 25, no. 9",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-9"
+    },
+    {
+      "title": "Étude in B minor",
+      "catalogue": "op. 25, no. 10",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-10"
+    },
+    {
+      "title": "Étude in A minor",
+      "catalogue": "op. 25, no. 11",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-11"
+    },
+    {
+      "title": "Étude in C minor",
+      "catalogue": "op. 25, no. 12",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op25-12"
+    },
+    {
+      "title": "Polonaise in C-sharp minor",
+      "catalogue": "op. 26, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op26-1"
+    },
+    {
+      "title": "Polonaise in E-flat minor",
+      "catalogue": "op. 26, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op26-2"
+    },
+    {
+      "title": "Nocturne in C-sharp minor",
+      "catalogue": "op. 27, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op27-1"
+    },
+    {
+      "title": "Nocturne in D-flat major",
+      "catalogue": "op. 27, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op27-2"
+    },
+    {
+      "title": "Prelude in C major",
+      "catalogue": "op. 28, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-1"
+    },
+    {
+      "title": "Prelude in A minor",
+      "catalogue": "op. 28, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-2"
+    },
+    {
+      "title": "Prelude in G major",
+      "catalogue": "op. 28, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-3"
+    },
+    {
+      "title": "Prelude in E minor",
+      "catalogue": "op. 28, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "learned",
+      "id": "chopin-op28-4"
+    },
+    {
+      "title": "Prelude in D major",
+      "catalogue": "op. 28, no. 5",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-5"
+    },
+    {
+      "title": "Prelude in B minor",
+      "catalogue": "op. 28, no. 6",
+      "tags": [],
+      "notes": "",
+      "status": "learned",
+      "id": "chopin-op28-6"
+    },
+    {
+      "title": "Prelude in A major",
+      "catalogue": "op. 28, no. 7",
+      "tags": [],
+      "notes": "",
+      "status": "learned",
+      "id": "chopin-op28-7"
+    },
+    {
+      "title": "Prelude in F-sharp minor",
+      "catalogue": "op. 28, no. 8",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-8"
+    },
+    {
+      "title": "Prelude in E major",
+      "catalogue": "op. 28, no. 9",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-9"
+    },
+    {
+      "title": "Prelude in C-sharp minor",
+      "catalogue": "op. 28, no. 10",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-10"
+    },
+    {
+      "title": "Prelude in B major",
+      "catalogue": "op. 28, no. 11",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-11"
+    },
+    {
+      "title": "Prelude in G-sharp minor",
+      "catalogue": "op. 28, no. 12",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-12"
+    },
+    {
+      "title": "Prelude in F-sharp major",
+      "catalogue": "op. 28, no. 13",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-13"
+    },
+    {
+      "title": "Prelude in E-flat minor",
+      "catalogue": "op. 28, no. 14",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-14"
+    },
+    {
+      "title": "Prelude in D-flat major",
+      "catalogue": "op. 28, no. 15",
+      "tags": [],
+      "notes": "",
+      "status": "learned",
+      "id": "chopin-op28-15"
+    },
+    {
+      "title": "Prelude in B-flat minor",
+      "catalogue": "op. 28, no. 16",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-16"
+    },
+    {
+      "title": "Prelude in A-flat major",
+      "catalogue": "op. 28, no. 17",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-17"
+    },
+    {
+      "title": "Prelude in F minor",
+      "catalogue": "op. 28, no. 18",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-18"
+    },
+    {
+      "title": "Prelude in E-flat major",
+      "catalogue": "op. 28, no. 19",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-19"
+    },
+    {
+      "title": "Prelude in C minor",
+      "catalogue": "op. 28, no. 20",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-20"
+    },
+    {
+      "title": "Prelude in B-flat major",
+      "catalogue": "op. 28, no. 21",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-21"
+    },
+    {
+      "title": "Prelude in G minor",
+      "catalogue": "op. 28, no. 22",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-22"
+    },
+    {
+      "title": "Prelude in F major",
+      "catalogue": "op. 28, no. 23",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-23"
+    },
+    {
+      "title": "Prelude in D minor",
+      "catalogue": "op. 28, no. 24",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op28-24"
+    },
+    {
+      "title": "Impromptu No. 1 in A-flat major",
+      "catalogue": "op. 29",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op29"
+    },
+    {
+      "title": "Mazurka in C minor",
+      "catalogue": "op. 30, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op30-1"
+    },
+    {
+      "title": "Mazurka in B minor",
+      "catalogue": "op. 30, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op30-2"
+    },
+    {
+      "title": "Mazurka in D-flat major",
+      "catalogue": "op. 30, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op30-3"
+    },
+    {
+      "title": "Mazurka in C-sharp minor",
+      "catalogue": "op. 30, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op30-4"
+    },
+    {
+      "title": "Scherzo No. 2 in B-flat minor",
+      "catalogue": "op. 31",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op31"
+    },
+    {
+      "title": "Nocturne in B major",
+      "catalogue": "op. 32, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op32-1"
+    },
+    {
+      "title": "Nocturne in A-flat major",
+      "catalogue": "op. 32, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op32-2"
+    },
+    {
+      "title": "Mazurka in G-sharp minor",
+      "catalogue": "op. 33, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op33-1"
+    },
+    {
+      "title": "Mazurka in D major",
+      "catalogue": "op. 33, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op33-2"
+    },
+    {
+      "title": "Mazurka in C major",
+      "catalogue": "op. 33, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op33-3"
+    },
+    {
+      "title": "Mazurka in B minor",
+      "catalogue": "op. 33, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op33-4"
+    },
+    {
+      "title": "Waltz in A-flat major",
+      "catalogue": "op. 34, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op34-1"
+    },
+    {
+      "title": "Waltz in A minor",
+      "catalogue": "op. 34, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op34-2"
+    },
+    {
+      "title": "Waltz in F major",
+      "catalogue": "op. 34, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op34-3"
+    },
+    {
+      "title": "Piano Sonata No. 2 in B-flat minor",
+      "catalogue": "op. 35",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op35"
+    },
+    {
+      "title": "Impromptu No. 2 in F-sharp major",
+      "catalogue": "op. 36",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op36"
+    },
+    {
+      "title": "Nocturne in G minor",
+      "catalogue": "op. 37, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op37-1"
+    },
+    {
+      "title": "Nocturne in G major",
+      "catalogue": "op. 37, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op37-2"
+    },
+    {
+      "title": "Ballade No. 2 in F major",
+      "catalogue": "op. 38",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op38"
+    },
+    {
+      "title": "Scherzo No. 3 in C-sharp minor",
+      "catalogue": "op. 39",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op39"
+    },
+    {
+      "title": "Polonaise in A major",
+      "catalogue": "op. 40, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op40-1"
+    },
+    {
+      "title": "Polonaise in C minor",
+      "catalogue": "op. 40, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op40-2"
+    },
+    {
+      "title": "Mazurka in C-sharp minor",
+      "catalogue": "op. 41, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op41-1"
+    },
+    {
+      "title": "Mazurka in E minor",
+      "catalogue": "op. 41, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op41-2"
+    },
+    {
+      "title": "Mazurka in B major",
+      "catalogue": "op. 41, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op41-3"
+    },
+    {
+      "title": "Mazurka in A-flat major",
+      "catalogue": "op. 41, no. 4",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op41-4"
+    },
+    {
+      "title": "Waltz in A-flat major",
+      "catalogue": "op. 42",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op42"
+    },
+    {
+      "title": "Tarantella in A-flat major",
+      "catalogue": "op. 43",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op43"
+    },
+    {
+      "title": "Polonaise in F-sharp minor",
+      "catalogue": "op. 44",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op44"
+    },
+    {
+      "title": "Prelude in C-sharp minor",
+      "catalogue": "op. 45",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op45"
+    },
+    {
+      "title": "Allegro de concert in A major",
+      "catalogue": "op. 46",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op46"
+    },
+    {
+      "title": "Ballade No. 3 in A-flat major",
+      "catalogue": "op. 47",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op47"
+    },
+    {
+      "title": "Nocturne in C minor",
+      "catalogue": "op. 48, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op48-1"
+    },
+    {
+      "title": "Nocturne in F-sharp minor",
+      "catalogue": "op. 48, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op48-2"
+    },
+    {
+      "title": "Fantaisie in F minor",
+      "catalogue": "op. 49",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op49"
+    },
+    {
+      "title": "Mazurka in G major",
+      "catalogue": "op. 50, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op50-1"
+    },
+    {
+      "title": "Mazurka in A-flat major",
+      "catalogue": "op. 50, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op50-2"
+    },
+    {
+      "title": "Mazurka in C-sharp minor",
+      "catalogue": "op. 50, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op50-3"
+    },
+    {
+      "title": "Impromptu No. 3 in G-flat major",
+      "catalogue": "op. 51",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op51"
+    },
+    {
+      "title": "Ballade No. 4 in F minor",
+      "catalogue": "op. 52",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op52"
+    },
+    {
+      "title": "Polonaise in A-flat major",
+      "catalogue": "op. 53",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op53"
+    },
+    {
+      "title": "Scherzo No. 4 in E major",
+      "catalogue": "op. 54",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op54"
+    },
+    {
+      "title": "Nocturne in F minor",
+      "catalogue": "op. 55, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op55-1"
+    },
+    {
+      "title": "Nocturne in E-flat major",
+      "catalogue": "op. 55, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op55-2"
+    },
+    {
+      "title": "Mazurka in B major",
+      "catalogue": "op. 56, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op56-1"
+    },
+    {
+      "title": "Mazurka in C major",
+      "catalogue": "op. 56, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op56-2"
+    },
+    {
+      "title": "Mazurka in C minor",
+      "catalogue": "op. 56, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op56-3"
+    },
+    {
+      "title": "Berceuse in D-flat major",
+      "catalogue": "op. 57",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op57"
+    },
+    {
+      "title": "Piano Sonata No. 3 in B minor",
+      "catalogue": "op. 58",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op58"
+    },
+    {
+      "title": "Mazurka in A minor",
+      "catalogue": "op. 59, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op59-1"
+    },
+    {
+      "title": "Mazurka in A-flat major",
+      "catalogue": "op. 59, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op59-2"
+    },
+    {
+      "title": "Mazurka in F-sharp minor",
+      "catalogue": "op. 59, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op59-3"
+    },
+    {
+      "title": "Barcarolle in F-sharp major",
+      "catalogue": "op. 60",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op60"
+    },
+    {
+      "title": "Polonaise-Fantaisie in A-flat major",
+      "catalogue": "op. 61",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op61"
+    },
+    {
+      "title": "Nocturne in B major",
+      "catalogue": "op. 62, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op62-1"
+    },
+    {
+      "title": "Nocturne in E major",
+      "catalogue": "op. 62, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op62-2"
+    },
+    {
+      "title": "Mazurka in B major",
+      "catalogue": "op. 63, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op63-1"
+    },
+    {
+      "title": "Mazurka in F minor",
+      "catalogue": "op. 63, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op63-2"
+    },
+    {
+      "title": "Mazurka in C-sharp minor",
+      "catalogue": "op. 63, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op63-3"
+    },
+    {
+      "title": "Waltz in D-flat major",
+      "catalogue": "op. 64, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op64-1"
+    },
+    {
+      "title": "Waltz in C-sharp minor",
+      "catalogue": "op. 64, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op64-2"
+    },
+    {
+      "title": "Waltz in A-flat major",
+      "catalogue": "op. 64, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op64-3"
+    },
+    {
+      "title": "Cello Sonata in G minor",
+      "catalogue": "op. 65",
+      "tags": [
+        "Chamber music"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op65"
+    },
+    {
+      "title": "Fantaisie-Impromptu in C-sharp minor",
+      "catalogue": "op. 66 · WN 46",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op66"
+    },
+    {
+      "title": "Mazurka in G major",
+      "catalogue": "op. 67, no. 1 · WN 26",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op67-1"
+    },
+    {
+      "title": "Mazurka in G minor",
+      "catalogue": "op. 67, no. 2 · WN 64",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op67-2"
+    },
+    {
+      "title": "Mazurka in C major",
+      "catalogue": "op. 67, no. 3 · WN 48",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op67-3"
+    },
+    {
+      "title": "Mazurka in A minor",
+      "catalogue": "op. 67, no. 4 · WN 60",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "learned",
+      "id": "chopin-op67-4"
+    },
+    {
+      "title": "Mazurka in C major",
+      "catalogue": "op. 68, no. 1 · WN 24",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op68-1"
+    },
+    {
+      "title": "Mazurka in A minor",
+      "catalogue": "op. 68, no. 2 · WN 14",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op68-2"
+    },
+    {
+      "title": "Mazurka in F major",
+      "catalogue": "op. 68, no. 3 · WN 25",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op68-3"
+    },
+    {
+      "title": "Mazurka in F minor",
+      "catalogue": "op. 68, no. 4 · WN 65",
+      "tags": [
+        "Posthumous",
+        "Reconstruction"
+      ],
+      "notes": "Survives as a difficult working sketch; the National Edition prints an editorial reconstruction.",
+      "status": "listed",
+      "id": "chopin-op68-4"
+    },
+    {
+      "title": "Waltz in A-flat major",
+      "catalogue": "op. 69, no. 1 · WN 47",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op69-1"
+    },
+    {
+      "title": "Waltz in B minor",
+      "catalogue": "op. 69, no. 2 · WN 19",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op69-2"
+    },
+    {
+      "title": "Waltz in G-flat major",
+      "catalogue": "op. 70, no. 1 · WN 42",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op70-1"
+    },
+    {
+      "title": "Waltz in F minor",
+      "catalogue": "op. 70, no. 2 · WN 55",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op70-2"
+    },
+    {
+      "title": "Waltz in D-flat major",
+      "catalogue": "op. 70, no. 3 · WN 20",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op70-3"
+    },
+    {
+      "title": "Polonaise in D minor",
+      "catalogue": "op. 71, no. 1 · WN 11",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op71-1"
+    },
+    {
+      "title": "Polonaise in B-flat major",
+      "catalogue": "op. 71, no. 2 · WN 17",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op71-2"
+    },
+    {
+      "title": "Polonaise in F minor",
+      "catalogue": "op. 71, no. 3 · WN 12",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op71-3"
+    },
+    {
+      "title": "Nocturne in E minor",
+      "catalogue": "op. 72, no. 1 · WN 23",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op72-1"
+    },
+    {
+      "title": "Funeral March in C minor",
+      "catalogue": "op. 72, no. 2 · WN 9",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op72-2"
+    },
+    {
+      "title": "Écossaise in D major",
+      "catalogue": "op. 72, no. 3/1 · WN 13",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "National Edition uses manuscript order, which differs from Fontana.",
+      "status": "listed",
+      "id": "chopin-op72-3-1"
+    },
+    {
+      "title": "Écossaise in G major",
+      "catalogue": "op. 72, no. 3/2 · WN 13",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "National Edition uses manuscript order, which differs from Fontana.",
+      "status": "listed",
+      "id": "chopin-op72-3-2"
+    },
+    {
+      "title": "Écossaise in D-flat major",
+      "catalogue": "op. 72, no. 3/3 · WN 13",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "National Edition uses manuscript order, which differs from Fontana.",
+      "status": "listed",
+      "id": "chopin-op72-3-3"
+    },
+    {
+      "title": "Rondo in C major for two pianos",
+      "catalogue": "op. 73 · WN 15",
+      "tags": [
+        "Two pianos",
+        "Posthumous"
+      ],
+      "notes": "Final two-piano version; the earlier solo-piano working version also survives.",
+      "status": "listed",
+      "id": "chopin-op73"
+    },
+    {
+      "title": "Song: Życzenie",
+      "catalogue": "op. 74, no. 1 · WN 21",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-1"
+    },
+    {
+      "title": "Song: Wiosna",
+      "catalogue": "op. 74, no. 2 · WN 52",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-2"
+    },
+    {
+      "title": "Song: Smutna rzeka",
+      "catalogue": "op. 74, no. 3 · WN 39",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-3"
+    },
+    {
+      "title": "Song: Hulanka",
+      "catalogue": "op. 74, no. 4 · WN 32",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-4"
+    },
+    {
+      "title": "Song: Gdzie lubi",
+      "catalogue": "op. 74, no. 5 · WN 22",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-5"
+    },
+    {
+      "title": "Song: Precz z moich oczu",
+      "catalogue": "op. 74, no. 6 · WN 33",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-6"
+    },
+    {
+      "title": "Song: Poseł",
+      "catalogue": "op. 74, no. 7 · WN 30",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-7"
+    },
+    {
+      "title": "Song: Śliczny chłopiec",
+      "catalogue": "op. 74, no. 8 · WN 54",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-8"
+    },
+    {
+      "title": "Song: Melodia",
+      "catalogue": "op. 74, no. 9 · WN 61",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "National Edition title: Z gór, gdzie dźwigali.",
+      "status": "listed",
+      "id": "chopin-op74-9"
+    },
+    {
+      "title": "Song: Wojak",
+      "catalogue": "op. 74, no. 10 · WN 34",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-10"
+    },
+    {
+      "title": "Song: Dwojaki koniec",
+      "catalogue": "op. 74, no. 11 · WN 58",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-11"
+    },
+    {
+      "title": "Song: Moja pieszczotka",
+      "catalogue": "op. 74, no. 12 · WN 51",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-12"
+    },
+    {
+      "title": "Song: Nie ma, czego trzeba",
+      "catalogue": "op. 74, no. 13 · WN 57",
+      "tags": [
+        "Voice and piano",
+        "Posthumous",
+        "Partial authorship",
+        "Reconstruction"
+      ],
+      "notes": "Chopin wrote the vocal melody; Auguste Franchomme supplied much of the piano accompaniment from fragmentary material.",
+      "status": "listed",
+      "id": "chopin-op74-13"
+    },
+    {
+      "title": "Song: Pierścień",
+      "catalogue": "op. 74, no. 14 · WN 50",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-14"
+    },
+    {
+      "title": "Song: Narzeczony",
+      "catalogue": "op. 74, no. 15 · WN 40",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-15"
+    },
+    {
+      "title": "Song: Piosnka litewska",
+      "catalogue": "op. 74, no. 16 · WN 38",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op74-16"
+    },
+    {
+      "title": "Song: Śpiew z mogiłki",
+      "catalogue": "op. 74, no. 17 · WN 49",
+      "tags": [
+        "Voice and piano",
+        "Posthumous",
+        "Reconstruction"
+      ],
+      "notes": "Fontana assembled the song from sketches; Ekier also reconstructed it. National Edition title: Śpiew z mogiły.",
+      "status": "listed",
+      "id": "chopin-op74-17"
+    },
+    {
+      "title": "Polonaise in B-flat major",
+      "catalogue": "WN 1",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn1"
+    },
+    {
+      "title": "Polonaise in G minor",
+      "catalogue": "WN 2",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "Privately printed in 1817; first formal edition in 1947 (National Edition convention).",
+      "status": "listed",
+      "id": "chopin-wn2"
+    },
+    {
+      "title": "Polonaise in A-flat major",
+      "catalogue": "WN 3",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn3"
+    },
+    {
+      "title": "Polonaise in G-sharp minor",
+      "catalogue": "WN 4",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn4"
+    },
+    {
+      "title": "Variations in D major on a theme by Thomas Moore for piano four hands",
+      "catalogue": "WN 5",
+      "tags": [
+        "Piano four hands",
+        "Posthumous",
+        "Reconstruction"
+      ],
+      "notes": "Incomplete autograph; Jan Ekier reconstructed the missing passages.",
+      "status": "listed",
+      "id": "chopin-wn5"
+    },
+    {
+      "title": "Variations in E major on “Der Schweizerbub”",
+      "catalogue": "WN 6",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn6"
+    },
+    {
+      "title": "Mazurka in B-flat major",
+      "catalogue": "WN 7",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "Privately lithographed in 1826; first formal edition published posthumously.",
+      "status": "listed",
+      "id": "chopin-wn7"
+    },
+    {
+      "title": "Mazurka in G major",
+      "catalogue": "WN 8",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "Privately lithographed in 1826; first formal edition published posthumously.",
+      "status": "listed",
+      "id": "chopin-wn8"
+    },
+    {
+      "title": "Polonaise in B-flat minor",
+      "catalogue": "WN 10",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn10"
+    },
+    {
+      "title": "Souvenir de Paganini in A major",
+      "catalogue": "WN 16",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "National Edition title: Variants in A major.",
+      "status": "listed",
+      "id": "chopin-wn16"
+    },
+    {
+      "title": "Mazur in G major (Jakież kwiaty, jakie wianki)",
+      "catalogue": "WN 17a",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "Song written for Václav Hanka’s album.",
+      "status": "listed",
+      "id": "chopin-wn17a"
+    },
+    {
+      "title": "Waltz in E major",
+      "catalogue": "WN 18",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn18"
+    },
+    {
+      "title": "Contredanse in G-flat major (attributed)",
+      "catalogue": "WN 27",
+      "tags": [
+        "Posthumous",
+        "Disputed"
+      ],
+      "notes": "Attribution disputed, although the National Edition considers the evidence stronger after a better manuscript image was found.",
+      "status": "listed",
+      "id": "chopin-wn27"
+    },
+    {
+      "title": "Waltz in A-flat major",
+      "catalogue": "WN 28",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn28"
+    },
+    {
+      "title": "Waltz in E minor",
+      "catalogue": "WN 29",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn29"
+    },
+    {
+      "title": "Song: Czary",
+      "catalogue": "WN 31",
+      "tags": [
+        "Voice and piano",
+        "Posthumous"
+      ],
+      "notes": "Omitted from Fontana’s collection; subsequently published.",
+      "status": "listed",
+      "id": "chopin-wn31"
+    },
+    {
+      "title": "Polonaise in G-flat major",
+      "catalogue": "WN 35",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn35"
+    },
+    {
+      "title": "Allegretto in F-sharp major (reconstruction)",
+      "catalogue": "WN 36",
+      "tags": [
+        "Posthumous",
+        "Reconstruction",
+        "Disputed"
+      ],
+      "notes": "Ekier isolated and reconstructed the probable Chopin material from the longer mazurka by Charles Mayer.",
+      "status": "listed",
+      "id": "chopin-wn36"
+    },
+    {
+      "title": "Nocturne in C-sharp minor",
+      "catalogue": "WN 37 · B. 49",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "National Edition title: Lento con gran espressione.",
+      "status": "listed",
+      "id": "chopin-wn37"
+    },
+    {
+      "title": "Mazurka in B-flat major",
+      "catalogue": "WN 41",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn41"
+    },
+    {
+      "title": "Cantabile in B-flat major",
+      "catalogue": "WN 43",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn43"
+    },
+    {
+      "title": "Prelude in A-flat major",
+      "catalogue": "WN 44",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "National Edition title: Presto con leggierezza.",
+      "status": "listed",
+      "id": "chopin-wn44"
+    },
+    {
+      "title": "Mazurka in A-flat major",
+      "catalogue": "WN 45",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn45"
+    },
+    {
+      "title": "Wiosna in G minor for solo piano",
+      "catalogue": "WN 52a",
+      "tags": [
+        "Posthumous",
+        "Arrangement"
+      ],
+      "notes": "Chopin’s solo-piano arrangement of the song Wiosna, Op. 74 No. 2.",
+      "status": "listed",
+      "id": "chopin-wn52a"
+    },
+    {
+      "title": "Sostenuto in E-flat major",
+      "catalogue": "WN 53 · B. 133",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "The title Waltz, given in some editions, is certainly inauthentic, as it\r\ndoes not appear in any kind of source<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2215%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FMPBM8VJV%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
+      "status": "learned",
+      "id": "chopin-wn53"
+    },
+    {
+      "title": "Moderato in E major (Album Leaf)",
+      "catalogue": "WN 56",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn56"
+    },
+    {
+      "title": "Galop Marquis in A-flat major",
+      "catalogue": "WN 59",
+      "tags": [
+        "Posthumous",
+        "Exercise"
+      ],
+      "notes": "Listed as an exercise by the Chomiński catalogue; also included in the National Edition.",
+      "status": "listed",
+      "id": "chopin-wn59"
+    },
+    {
+      "title": "Nocturne in C minor",
+      "catalogue": "WN 62",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-wn62"
+    },
+    {
+      "title": "Waltz in A minor",
+      "catalogue": "WN 63 · B. 150",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "",
+      "status": "learned",
+      "id": "chopin-wn63"
+    },
+    {
+      "title": "Variations on “Non più mesta” in E major for flute and piano (attributed)",
+      "catalogue": "B. 9",
+      "tags": [
+        "Chamber music",
+        "Posthumous",
+        "Disputed",
+        "Collaborative",
+        "Partial authorship"
+      ],
+      "notes": "National Edition suggests a joint work with flautist Józef Cichowski, possibly only the third variation by Chopin.",
+      "status": "listed",
+      "id": "chopin-b9"
+    },
+    {
+      "title": "Waltz in E-flat major",
+      "catalogue": "B. 46",
+      "tags": [
+        "Posthumous",
+        "Disputed"
+      ],
+      "notes": "Attribution is uncertain. The original album manuscript is lost; the surviving first edition dates from 1902.",
+      "status": "listed",
+      "id": "chopin-b46"
+    },
+    {
+      "title": "Grand Duo concertant in E major with Auguste Franchomme",
+      "catalogue": "B. 70",
+      "tags": [
+        "Chamber music",
+        "Collaborative"
+      ],
+      "notes": "For cello and piano; co-composed with Franchomme.",
+      "status": "listed",
+      "id": "chopin-b70"
+    },
+    {
+      "title": "Largo in E-flat major",
+      "catalogue": "B. 109",
+      "tags": [
+        "Posthumous",
+        "Harmonization"
+      ],
+      "notes": "Harmonization of an early version of the hymn Boże, coś Polskę.",
+      "status": "listed",
+      "id": "chopin-b109"
+    },
+    {
+      "title": "Hexaméron, Variation VI in E major",
+      "catalogue": "B. 113",
+      "tags": [
+        "Collaborative"
+      ],
+      "notes": "Chopin’s individual variation in a multi-composer collaborative work; his variation itself is fully his.",
+      "status": "listed",
+      "id": "chopin-b113"
+    },
+    {
+      "title": "Canon in F minor (unfinished)",
+      "catalogue": "B. 129b",
+      "tags": [
+        "Posthumous",
+        "Unfinished",
+        "Fragment",
+        "Exercise"
+      ],
+      "notes": "Contrapuntal study (KK IVc/1). Sources disagree on the Brown suffix 129a vs 129b.",
+      "status": "listed",
+      "id": "chopin-b129b"
+    },
+    {
+      "title": "Song: Dumka",
+      "catalogue": "B. 132",
+      "tags": [
+        "Voice and piano",
+        "Posthumous",
+        "Alternate version"
+      ],
+      "notes": "Earlier setting of Nie ma, czego trzeba (Op. 74 No. 13; WN 57).",
+      "status": "listed",
+      "id": "chopin-b132"
+    },
+    {
+      "title": "Mazurka in A minor (Notre Temps)",
+      "catalogue": "B. 134",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-b134"
+    },
+    {
+      "title": "Mazurka in A minor (À Émile Gaillard)",
+      "catalogue": "B. 140",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-b140"
+    },
+    {
+      "title": "Fugue in A minor",
+      "catalogue": "B. 144",
+      "tags": [
+        "Posthumous",
+        "Exercise"
+      ],
+      "notes": "Contrapuntal study, excluded from the National Edition main repertoire.",
+      "status": "listed",
+      "id": "chopin-b144"
+    },
+    {
+      "title": "Trois nouvelles études, no. 1 in F minor",
+      "catalogue": "B. 130, no. 1",
+      "tags": [],
+      "notes": "",
+      "status": "working",
+      "id": "chopin-b130-1"
+    },
+    {
+      "title": "Trois nouvelles études, no. 2 in A-flat major",
+      "catalogue": "B. 130, no. 2",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-b130-2"
+    },
+    {
+      "title": "Trois nouvelles études, no. 3 in D-flat major",
+      "catalogue": "B. 130, no. 3",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-b130-3"
+    },
+    {
+      "title": "Bourrée in G major",
+      "catalogue": "B. 160b, no. 1",
+      "tags": [
+        "Posthumous",
+        "Harmonization"
+      ],
+      "notes": "Harmonization of a French folk tune noted down for George Sand; surviving copy not in Chopin’s hand.",
+      "status": "listed",
+      "id": "chopin-b160b-1"
+    },
+    {
+      "title": "Bourrée in A major",
+      "catalogue": "B. 160b, no. 2",
+      "tags": [
+        "Posthumous",
+        "Harmonization"
+      ],
+      "notes": "Harmonization of a French folk tune noted down for George Sand; surviving copy not in Chopin’s hand.",
+      "status": "listed",
+      "id": "chopin-b160b-2"
+    },
+    {
+      "title": "Waltz in A minor (Morgan manuscript)",
+      "catalogue": "",
+      "tags": [
+        "Posthumous"
+      ],
+      "notes": "Discovered in 2024; Henle published its Urtext in 2025. Morgan describes likely Chopin authorship.",
+      "status": "listed",
+      "id": "chopin-morgan"
+    },
+    {
+      "title": "Rondo in C major for solo piano",
+      "catalogue": "B. 26 (original version of Op. 73)",
+      "tags": [
+        "Posthumous",
+        "Alternate version"
+      ],
+      "notes": "Earlier working version of the two-piano Rondo; printed in the National Edition addendum.",
+      "id": "chopin-b26-solo"
+    },
+    {
+      "title": "Prelude in E-flat minor (Devil’s Trill)",
+      "catalogue": "Unnumbered",
+      "tags": [
+        "Posthumous",
+        "Unfinished",
+        "Fragment",
+        "Reconstruction"
+      ],
+      "notes": "Abandoned sketch for Op. 28; playable realization by Jeffrey Kallberg.",
+      "id": "chopin-prelude-devils-trill"
+    },
+    {
+      "title": "Mazurka in D major (first version)",
+      "catalogue": "B. 31 · KK IVa/7",
+      "tags": [
+        "Posthumous",
+        "Disputed"
+      ],
+      "notes": "Both versions survive only through Oskar Kolberg’s sources; editorial intervention is possible.",
+      "id": "chopin-b31"
+    },
+    {
+      "title": "Mazurka in D major (second version)",
+      "catalogue": "B. 71 · KK IVb/2",
+      "tags": [
+        "Posthumous",
+        "Disputed",
+        "Alternate version"
+      ],
+      "notes": "Later version of the D-major Mazurka B. 31; same source concerns.",
+      "id": "chopin-b71"
+    },
+    {
+      "title": "Mazurka in C major",
+      "catalogue": "B. 82 · KK IVb/3",
+      "tags": [
+        "Posthumous",
+        "Disputed",
+        "Partial authorship"
+      ],
+      "notes": "National Edition considers some material Chopin’s; authorship of the entire piece is doubtful.",
+      "id": "chopin-b82"
+    },
+    {
+      "title": "Mazurek Dąbrowskiego in B-flat major",
+      "catalogue": "KK Ve/4",
+      "tags": [
+        "Posthumous",
+        "Harmonization",
+        "Fragment"
+      ],
+      "notes": "Harmonization of the refrain of the Polish anthem; only eight bars are preserved.",
+      "id": "chopin-kk-ve-4"
+    },
+    {
+      "title": "Allegretto in A major",
+      "catalogue": "KK VIIb/7",
+      "tags": [
+        "Posthumous",
+        "Harmonization"
+      ],
+      "notes": "Harmonization of a Polish folk tune.",
+      "id": "chopin-kk-viib-7"
+    },
+    {
+      "title": "Mazur in D minor",
+      "catalogue": "KK VIIb/8",
+      "tags": [
+        "Posthumous",
+        "Harmonization"
+      ],
+      "notes": "Harmonization of a Polish folk tune.",
+      "id": "chopin-kk-viib-8"
+    },
+    {
+      "title": "Mazurek in D major",
+      "catalogue": "B. 4 · KK Anh. Ia/1",
+      "tags": [
+        "Posthumous",
+        "Disputed"
+      ],
+      "notes": "Disputed juvenile composition; separate from B. 31 and B. 71.",
+      "id": "chopin-b4"
+    },
+    {
+      "title": "Mazurka in F-sharp major (Charles Mayer, Op. 112)",
+      "catalogue": "KK Anh. II/1",
+      "tags": [
+        "Disputed",
+        "Partial authorship"
+      ],
+      "notes": "Long form attributed to Mayer; may contain authentic Chopin material. Existing WN 36 is a reconstruction of the probable Chopin portions.",
+      "id": "chopin-kk-anh-ii-1"
+    },
+    {
+      "title": "Casta Diva transcription in E major",
+      "catalogue": "KK VIIa/1",
+      "tags": [
+        "Posthumous",
+        "Arrangement",
+        "Fragment",
+        "Reconstruction"
+      ],
+      "notes": "Bellini accompaniment sketch for voice and piano; a solo-piano realization has been made. Tags describe the reconstructed solo version.",
+      "id": "chopin-kk-viia-1"
+    },
+    {
+      "title": "Grand Duo concertant for piano four hands",
+      "catalogue": "B. 70 · Dbop. 16 B",
+      "tags": [
+        "Piano four hands",
+        "Arrangement",
+        "Alternate version",
+        "Disputed",
+        "Collaborative"
+      ],
+      "notes": "Four-hand transcription attributed to Chopin and Franchomme; National Edition calls authorship possible, not established.",
+      "id": "chopin-b70-four-hands"
+    },
+    {
+      "title": "Fugue in A minor (Cherubini study)",
+      "catalogue": "KK VIIa/2",
+      "tags": [
+        "Exercise",
+        "Arrangement"
+      ],
+      "notes": "Derived from Cherubini, not the independent Fugue B. 144. Posthumous publication details not verified.",
+      "id": "chopin-kk-viia-2-a-minor"
+    },
+    {
+      "title": "Fugue in F major (Cherubini study)",
+      "catalogue": "KK VIIa/2",
+      "tags": [
+        "Exercise",
+        "Arrangement"
+      ],
+      "notes": "Derived from Cherubini; posthumous publication details not verified.",
+      "id": "chopin-kk-viia-2-f-major"
+    },
+    {
+      "title": "Fugue in D minor (Cherubini study)",
+      "catalogue": "KK VIIa/2",
+      "tags": [
+        "Exercise",
+        "Arrangement",
+        "Unfinished",
+        "Fragment"
+      ],
+      "notes": "Incomplete study derived from Cherubini; posthumous publication details not verified.",
+      "id": "chopin-kk-viia-2-d-minor"
+    }
+  ]
 }

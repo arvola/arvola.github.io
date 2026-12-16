@@ -6,6 +6,8 @@ const piece = z.object({
     id: z.string().regex(compositionId),
     title: z.string().trim().min(1),
     catalogue: z.string().trim().nullish(),
+    tags: z.array(z.string().trim()).nullish().transform(tags => [...new Set(tags?.filter(Boolean))]),
+    notes: z.string().nullish(),
     status: z.enum(["listed", "working", "learned"]).default("listed"),
 });
 export type Composition = z.infer<typeof piece>;

@@ -153,6 +153,15 @@ export function buildCmsConfig(): CmsConfig {
                             { name: "title", label: "Title and key", widget: "string", hint: "Prelude in E minor" },
                             { name: "catalogue", label: "Catalogue number", widget: "string", required: false, hint: "op. 28, no. 4 or WN 37" },
                             {
+                                name: "tags", label: "Tags", widget: "list", required: false,
+                                hint: "For example, disputed, reconstruction or arrangement.",
+                            },
+                            {
+                                name: "notes", label: "Notes", widget: "richtext", required: false,
+                                format: "markdown", minimal: true, editor_components: ["citation"],
+                                hint: "Add alternate names, sources or other context.",
+                            },
+                            {
                                 name: "status", label: "Progress", widget: "select", default: "listed",
                                 options: [
                                     { label: "Catalogue only", value: "listed" },

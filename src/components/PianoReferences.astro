@@ -5,4 +5,4 @@ import { library } from "../references/library";
 interface Props { article: string }
 const html = await Astro.slots.render("default");
 ---
-<Fragment set:html={renderReferences(html, library, Astro.props.article)} />
+<Fragment set:html={renderReferences(html, library, `Piano article "${Astro.props.article}"`)} />

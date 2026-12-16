@@ -321,10 +321,7 @@
     }
 }
 
-.blog .post-body {
-    font: 400 1.125rem/1.75 var(--font-editorial);
-    text-align: start;
-
+.blog :is(.post-body, :where(.repertoire) :is(.notes, .references)) {
     .note-ref {
         font-size: 0.75em;
         line-height: 0;
@@ -361,6 +358,11 @@
         padding-inline-start: 1.75rem;
         text-indent: -1.75rem;
     }
+}
+
+.blog .post-body {
+    font: 400 1.125rem/1.75 var(--font-editorial);
+    text-align: start;
 
     > :not(figure, .gallery) {
         box-sizing: border-box;
