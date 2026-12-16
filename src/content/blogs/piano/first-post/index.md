@@ -25,4 +25,16 @@ After working for corporations and startups as a contractor for a long time, my 
 
 After a period of adjustment to a new kind of working environment, I felt liberated. With the stress and chaos gone, I had capacity again to start thinking about playing an instrument. Guitar and bass were the obvious candidates, as I already had both, and I had already played them well enough to be recorded.
 
-It occurred to me then: why should I limit myself to those? What would I really want to play? By this time I had listened to more and more Chopin, so the answer was clear: the piano.
+It occurred to me then: why should I limit myself to those? What would I really want to play? By this time I had listened to more and more Chopin, so the answer was clear. The piano.
+
+After I decided on the piano, I also decided to be ambitious. Here's what I set out as my goal - part plan, part aspiration:
+
+- I will learn to play all of Chopin's compositions
+- I will learn on an acoustic piano
+- I will learn music theory<span data-piano-note="v1:%7B%22text%22%3A%22Even%20though%20I%20had%20played%20other%20instruments%2C%20I%20was%20almost%20entirely%20self-taught%2C%20and%20never%20learned%20music%20theory%20or%20reading%20music.%22%7D"></span>
+- I will have structured lessons with a piano teacher
+- I will play every day, without exception<span data-piano-note="v1:%7B%22text%22%3A%22As%20I%20write%20this%2C%20nearly%20two%20years%20later%2C%20I%20have%20failed%20to%20play%20piano%20on%20two%20days%20total%2C%20when%20I%20had%20hurt%20my%20hands%20playing%20too%20much%22%7D"></span>
+
+## Piano, Instrument
+
+The first hurdle when deciding to learn to play piano is getting a piano. That meant solving some logistical issues. First and foremost, where do I buy it? A new piano is expensive. Used ones are either
