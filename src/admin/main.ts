@@ -12,7 +12,9 @@ import { galleryComponent } from "./components/gallery.ts";
 import { citationComponent, noteComponent } from "./components/references";
 import { compositionComponent } from "./components/composition";
 import { buildCmsConfig } from "./config.ts";
+import { trackCitationDialog } from "./citation-focus.ts";
 
+document.addEventListener("focusin", trackCitationDialog);
 CMS.registerEditorComponent(figureComponent);
 CMS.registerEditorComponent(galleryComponent);
 CMS.registerEditorComponent(citationComponent);
