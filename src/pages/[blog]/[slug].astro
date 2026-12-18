@@ -53,6 +53,23 @@ const { Content } = await render(post);
 <script>
     import { enhanceGallery } from "../../gallery.ts";
 
+    // The fallback src is the largest optimized version. Preserve authored links.
+    for (const image of document.querySelectorAll<HTMLImageElement>(".post-body img[srcset]")) {
+        if (image.closest("a")) continue;
+        // Keep the description and the action separate in the accessibility tree.
+        const wrapper = document.createElement("span");
+        wrapper.className = "post-photo";
+        const link = document.createElement("a");
+        link.href = image.src;
+        link.textContent = "Open full-size photo";
+        // A completed tap reveals the link without intercepting native image gestures.
+        image.addEventListener("click", (event) => {
+            if (event.pointerType !== "mouse") link.focus({ preventScroll: true });
+        });
+        image.replaceWith(wrapper);
+        wrapper.append(image, link);
+    }
+
     for (const [index, gallery] of document.querySelectorAll<HTMLElement>(".post-body .gallery").entries()) {
         enhanceGallery(gallery, `Photo gallery ${index + 1}`);
     }

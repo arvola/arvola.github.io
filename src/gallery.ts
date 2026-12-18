@@ -31,6 +31,10 @@ export function enhanceGallery(gallery: HTMLElement, label = "Photo gallery") {
         button.setAttribute("aria-label", image.alt ? `${position}: ${image.alt}` : position);
 
         const thumbnail = document.createElement("img");
+        if (image.srcset) {
+            thumbnail.sizes = "clamp(3.5rem, 18vw, 6.375rem)";
+            thumbnail.srcset = image.srcset;
+        }
         thumbnail.src = image.src;
         thumbnail.alt = "";
         thumbnail.loading = "lazy";

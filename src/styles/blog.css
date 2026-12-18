@@ -417,6 +417,39 @@
         object-fit: contain;
     }
 
+    .post-photo {
+        position: relative;
+        display: block;
+        inline-size: fit-content;
+        max-inline-size: 100%;
+        margin-inline: auto;
+
+        > a {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 2px;
+            background: rgb(0 0 0 / 80%);
+            color: white;
+            font: 600 0.875rem/1.5 system-ui, sans-serif;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        > a:focus {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (hover: hover) {
+            &:hover > a {
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+    }
+
     figure {
         inline-size: fit-content;
         max-inline-size: 100%;

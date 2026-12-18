@@ -4,6 +4,7 @@ import postcssNested from "postcss-nested";
 export default defineConfig({
     site: "https://arvola.com",
     trailingSlash: "always",
+    image: { service: { entrypoint: "./src/lib/photo-service.ts" } },
     // Compression drops the line-break whitespace between text and inline tags (e.g. "icons by<a>"), keep it as authored.
     compressHTML: false,
     vite: {

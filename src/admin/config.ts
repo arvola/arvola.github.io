@@ -6,6 +6,8 @@ import { iconField } from "./fields/icon.ts";
 import { compositionId } from "../lib/repertoire";
 import { compositionPicker } from "./components/composition";
 
+const photo = { format: "webp", width: 2560, height: 2560, quality: 90 } as const;
+
 export function blogCollection(blog: BlogDef): EntryCollection {
     return {
         name: blog.id,
@@ -54,6 +56,9 @@ export function buildCmsConfig(): CmsConfig {
             base_url: "https://sveltia.arvola.com",
         },
         media_folder: "public/uploads",
+        media_libraries: {
+            all: { transformations: { jpeg: photo, png: photo, webp: photo, heic: photo, avif: photo } },
+        },
         public_folder: "/uploads",
         collections: [
             {
