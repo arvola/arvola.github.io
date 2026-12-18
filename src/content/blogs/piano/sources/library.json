@@ -141,5 +141,180 @@
 				]
 			]
 		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/IJY67547",
+		"type": "book",
+		"abstract": "Adult Piano Adventures is a comprehensive course in reading, playing, and listening to music. With its logical and effective approach to note-reading, Book One gives you the basic skills to play hundreds of melodies by the completion of the book. The enjoyment of familiar songs is a hallmark of Piano Adventures. You will find world-famous classic and popular melodies, as well as folk songs from around the world, jazz and blues favorites, and beloved spirituals. You will learn to play chords and gain an understanding of basic harmony while developing reading skills. -- Publisher.",
+		"call-number": "MT222 .F22A3 2022",
+		"edition": "Enhanced edition",
+		"ISBN": "978-1-61677-302-1",
+		"language": "eng",
+		"publisher": "Faber Piano Adventures",
+		"publisher-place": "Ann Arbor, MI",
+		"source": "i-share-uiu.primo.exlibrisgroup.com",
+		"title": "Adult piano adventures: all-in-one piano course",
+		"title-short": "Adult piano adventures",
+		"author": [
+			{
+				"family": "Faber",
+				"given": "Nancy"
+			}
+		],
+		"contributor": [
+			{
+				"family": "Faber",
+				"given": "Randall"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2022"
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/4BQPVMMJ",
+		"type": "book",
+		"abstract": "(Piano Adventures Supplementary). While nearly every pianist's training includes the renowned exercises of Charles-Louis Hanon, the power and weight of the modern grand requires an updated approach. This unique edition introduces vital pianistic warm-ups and routines that ensure correct gesture and relaxation. The pedagogical sequence omits inefficient and potentially damaging exercises and presents a long-needed pathway for dexterity and gesture that newly advances the virtuoso pianist. * Includes selected exercises from Hanon's The Virtuoso Pianist, Parts 1 and 2 * New transformative warm-ups develop gesture, dexterity, and virtuosity * For students in Levels 3A, 3B, and above",
+		"ISBN": "978-1-61677-738-8",
+		"language": "en",
+		"number-of-pages": "64",
+		"publisher": "Hal Leonard Corporation",
+		"source": "Google Books",
+		"title": "Hanon-Faber: The New Virtuoso Pianist: Selections from Parts 1 and 2",
+		"title-short": "Hanon-Faber",
+		"author": [
+			{
+				"family": "Faber",
+				"given": "Randall"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2017",
+					2,
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/RGL5DTKI",
+		"type": "book",
+		"abstract": "The most widely used piano technique book ever written, The Virtuoso Pianist was designed to develop agility and strength in all the fingers as well as flexibility of the wrists. Exercises are sequenced so that in each successive exercise, the fingers are rested from the fatigue caused by the previous one. Translated from the original French, this Masterwork edition includes the complete Exercises 1-60 and is clearly engraved for easy reading. Hanon&#39;s original introduction is included. He recommends that a student have at least one year of experience before starting this book. A General MIDI disk is available separately (Item #5715). The disk contains varied styles of accompaniments including pop, classical and jazz for Exercises 1-20.",
+		"ISBN": "978-1-4574-4290-2",
+		"language": "en",
+		"note": "Google-Books-ID: kwmEsGKNI6MC",
+		"number-of-pages": "132",
+		"publisher": "Alfred Music",
+		"source": "Google Books",
+		"title": "The Virtuoso Pianist, Complete",
+		"author": [
+			{
+				"family": "Hanon",
+				"given": "Charles-Louis"
+			},
+			{
+				"family": "Small",
+				"given": "Allan"
+			}
+		]
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/6IDPAKVN",
+		"type": "book",
+		"abstract": "A most impressive 220-page edition of the first volume of &quot;The Well-Tempered Clavier,&quot; these 24 preludes and 24 fugues were painstakingly researched over a period of 10 years, using the most important original manuscript sources.  Baroque scholar Willard A. Palmer&#39;s thorough introduction discusses fugal construction, articulation and other aspects of performance interpretation.  Volume I of &quot;The Well-Tempered Clavier&quot; has been updated with a new &quot;look&quot; to match Volume II.  This essential masterpiece is a &quot;must-have&quot; for all pianists.",
+		"ISBN": "978-1-4574-1828-0",
+		"language": "en",
+		"note": "Google-Books-ID: yZ95L8Xohs0C",
+		"number-of-pages": "228",
+		"publisher": "Alfred Music",
+		"source": "Google Books",
+		"title": "The Well-Tempered Clavier, Volume I",
+		"author": [
+			{
+				"family": "Bach",
+				"given": "Johann Sebastian"
+			},
+			{
+				"family": "Palmer",
+				"given": "Willard A."
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2005",
+					5,
+					3
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/N75ZZ4Q6",
+		"type": "webpage",
+		"title": "25 Leichte Etüden, Op.160 (Schytte, Ludvig) - IMSLP",
+		"URL": "https://imslp.org/wiki/25_Leichte_Et%C3%BCden%2C_Op.160_(Schytte%2C_Ludvig)",
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					17
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/VIHN48SN",
+		"type": "webpage",
+		"title": "25 Études faciles et progressives, Op.100 (Burgmüller, Friedrich) - IMSLP",
+		"URL": "https://imslp.org/wiki/25_%C3%89tudes_faciles_et_progressives%2C_Op.100_(Burgm%C3%BCller%2C_Friedrich)",
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					17
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/N4EES7WS",
+		"type": "book",
+		"abstract": "(Faber Piano Adventures ). Adult Piano Adventures Classics Book 1 celebrates great masterworks of Western music, including symphony themes, opera gems, and classical favorites. The melodies of Bach, Beethoven, Brahms, and other master composers are arranged at just the right level for adult beginners and for those who are returning to the keyboard. Section 1 features piano arrangements with minimal hand position changes, and many selections include an optional duet part. Section 2 introduces the I, IV, and V7 chords in the key of C major, harmonizing themes such as Sibelius's Finlandia, Schubert's The Trout, and Mendelssohn's Spring Song. Section 3 presents the primary chords in the key of G major, with arrangements of Vivaldi's Autumn (from The Four Seasons), Mozart's theme from The Magic Flute, Lizst's Liebestraum, and more.",
+		"ISBN": "978-1-61677-915-3",
+		"language": "en",
+		"note": "Google-Books-ID: 9yHvDwAAQBAJ",
+		"number-of-pages": "80",
+		"publisher": "Hal Leonard Corporation",
+		"source": "Google Books",
+		"title": "Adult Piano Adventures - Classics, Book 1: Symphony Themes, Opera Gems and Classical Favorites",
+		"title-short": "Adult Piano Adventures - Classics, Book 1",
+		"author": [
+			{
+				"family": "Faber",
+				"given": "Nancy"
+			},
+			{
+				"family": "Faber",
+				"given": "Randall"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2016",
+					3,
+					1
+				]
+			]
+		}
 	}
 ]

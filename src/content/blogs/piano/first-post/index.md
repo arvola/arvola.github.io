@@ -1,7 +1,7 @@
 ---
-title: First Post
+title: Prelude
 date: 2026-12-13
-summary: The beginning.
+summary: On how I started learning to play piano.
 tags: []
 draft: true
 aliases: []
@@ -11,11 +11,11 @@ compositions: []
 
 ## Whence Came Chopin
 
-I had only a vague notion of Chopin, in the way one knows it to be the name of a composer, and knows the name to be important. I don't think I could have recognized any Chopin compositions, even though I knew several well enough to hum them<span data-piano-note="v1:%7B%22text%22%3A%22I've%20watched%20Monty%20Python's%20Flying%20Circus%20more%20times%20than%20I%20can%20count%2C%20which%20includes%20%C3%89tude%20in%20F%20minor%2C%20Op.%2010%2C%20No.%209%20and%20Piano%20Sonata%20No.%202%20in%20B-flat%20minor%2C%20Op.%2035%20(known%20as%20%5C%22Funeral%20March%5C%22)%22%7D"></span>. My musical interests were primarily heavy metal as a teenager, which made way for prog rock, jazz and goa trance in adulthood. To broaden my horizons, I occasionally intentionally listened to select works from composers I felt I should know about. Initially, that was Bach, Beethoven, and Mozart, and I enjoyed them, but only fleetingly.
+I had only a vague notion of Chopin, in the way one knows it to be the name of a composer, and knows the name to be important. I don't think I could have recognized any Chopin compositions, even though I knew several well enough to hum them<span data-piano-note="v1:%7B%22text%22%3A%22I've%20watched%20Monty%20Python's%20Flying%20Circus%20more%20times%20than%20I%20can%20count%2C%20which%20includes%20%C3%89tude%20in%20F%20minor%2C%20Op.%2010%2C%20No.%209%20and%20Piano%20Sonata%20No.%202%20in%20B-flat%20minor%2C%20Op.%2035%20(third%20movement%2C%20known%20as%20%5C%22Funeral%20March%5C%22)%22%7D"></span>. My musical interests were primarily heavy metal as a teenager, which made way for prog rock, jazz and goa trance in adulthood. To broaden my horizons, I occasionally intentionally listened to select works from composers I felt I should know about. Initially, that was Bach, Beethoven, and Mozart, and I enjoyed them, but only fleetingly.
 
 Music is a big part of my life. I have always listened to a lot of music. At school, I had a portable cassette or CD player with me when commuting or on break. When I started working, I worked remotely as a developer, and music was always playing. I played guitar and bass guitar, even wrote songs and recorded them, posting them online<span data-piano-note="v1:%7B%22text%22%3A%22My%20childhood%20and%20early%20adulthood%20friend%2C%20Pauli%2C%20formed%20an%20informal%20band%20with%20me%20that%20we%20called%20Team%20Partly%20Skulk%2C%20and%20it%20was%20under%20this%20name%20that%20we%20posted%20songs%2C%20both%20collaborative%20and%20solo%20works.%22%7D"></span>.
 
-Chopin was on my list of composers to listen to, and so one day I searched the internet for recommended recordings, and picked one: "Nocturnes" by Ivan Moravec<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22custom%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FDY34XPQZ%22%2C%22suffix%22%3A%22%22%7D"></span>. It's hard to overstate how profound an impact listening to it had on me. I enjoyed it like no other music, and it opened me up to appreciating music in new ways. It was so brilliant and beautiful, so sublime, even transcendent, that it rewrote my preconceptions of what music can be.
+Chopin was on my list of composers to listen to, and so one day I searched the internet for recommended recordings, and picked one: "Nocturnes" by Ivan Moravec<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22custom%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FDY34XPQZ%22%2C%22suffix%22%3A%22%22%7D"></span>. It's hard to overstate how profound an impact listening to it had on me. I enjoyed it like no other music, and it opened me up to appreciating music in new ways. It was so brilliant and beautiful, so sublime, even transcendent, that it rewrote my understanding of what music can be.
 
 It also made me want to connect with music more strongly again.
 
@@ -25,7 +25,7 @@ After working for corporations and startups as a contractor for a long time, my 
 
 After a period of adjustment to a new kind of working environment, I felt liberated. With the stress and chaos gone, I had capacity again to start thinking about playing an instrument. Guitar and bass were the obvious candidates, as I already had both, and I had already played them well enough to be recorded.
 
-It occurred to me then: why should I limit myself to those? What would I really want to play? By this time I had listened to more and more Chopin, so the answer was clear. The piano.
+It occurred to me then: why should I limit myself to those? What would I really want to play? By this time, I had listened to more and more Chopin, so the answer was clear. The piano.
 
 After I decided on the piano, I also decided to be ambitious. Here's what I set out as my goal - part plan, part aspiration:
 
@@ -39,4 +39,34 @@ After I decided on the piano, I also decided to be ambitious. Here's what I set 
 
 The first hurdle when deciding to learn to play piano is getting a piano. That meant solving some logistical issues. First and foremost, where do I buy it? A new piano is expensive, and I didn't have the knowledge to evaluate a used one. Even if the cost of the instrument is low, it costs to move it and get it tuned. It is also a large thing in your house that doesn't really move.
 
-I decided to start with a cheaper option. I found a used full upright 1915 Emerson with a price tag of $300. It was in much better shape than the free ones. I had my future piano teacher come with me to check it out, and it passed the initial inspection.
+I decided to start with a cheaper option. I found a used full upright 1915 Emerson with a price tag of $300. There were plenty of free ones for just picking up, but this looked like it was in much better shape than most. I had my future piano teacher come with me to check it out, and it passed the initial inspection. I bought the piano at the end of 2024. I hired [The Piano Shop](https://www.thepianoshopcu.com/) to move it, and they also recommended a tuner and tech, [Daniel Maxson](https://www.maxintune.com/), who fixed it up for me. On January 3rd, 2025, I had my first lesson at the [Champaign School of Music](https://champaignschoolofmusic.com/).
+
+<figure>
+
+![A tall upright piano with striking dark wood grain, bright keys, and a book with sheet music open against its built-in music stand.](PXL_20250319_010334916.LONG_EXPOSURE-01.COVER~2.webp)
+
+<figcaption>The 1915 Emerson upright.</figcaption>
+</figure>
+
+After nine months, I was certain I had the drive and passion to pursue piano seriously, and with sustained ambition to match my goals. Accordingly, on September 9th, 2025, I bought a 1911 Steinway O Grand from [The Piano Shop](https://www.thepianoshopcu.com/).
+
+I had the opportunity to play a few grand pianos in the summer of 2025. The difference in the feel of the keys and the sound was large enough that I felt I should upgrade to a grand as soon as possible. I consider it a stroke of luck that I happened to find the Steinway O on sale. It had a refinished exterior, and the soundboard, pin block and harp were all flawless. The action was still original, so over 100 years old, and the strings looked quite old as well, but those are relatively easy to replace.
+
+<figure>
+
+![A mahogany grand piano with both its lid and its fallboard open.](PXL_20250909_191306590~2.webp)
+
+<figcaption>The 1911 Steinway O grand at The Piano Shop.</figcaption>
+</figure>
+
+## Curriculum
+
+Though my goal was and is Chopin, just playing Chopin isn't how you become a good pianist. My teacher selected Faber's _Adult Piano Adventures_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22volume%22%2C%22locator%22%3A%221%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FIJY67547%22%2C%22suffix%22%3A%22%22%7D"></span> as the core material to follow, and for the first few months that, combined with major scales, was what I did every day in January and February. In March, I started learning my first Chopin piece, which I will write about in another post.
+
+Beyond the Adult Piano Adventures and Chopin, other works that have been part of my learning include:
+
+- Faber's version of _Hanon_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FRGL5DTKI%22%2C%22suffix%22%3A%22%22%7D"></span>, called _Hanon-Faber_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2F4BQPVMMJ%22%2C%22suffix%22%3A%22%22%7D"></span>
+- _Adult Piano Adventures - Classics_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FN4EES7WS%22%2C%22suffix%22%3A%22%22%7D"></span>
+- _The Well-Tempered Clavier_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2F6IDPAKVN%22%2C%22suffix%22%3A%22%22%7D"></span>
+- _25 Leichte Etüden, Op.160_ by Ludvig Schytte<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FN75ZZ4Q6%22%2C%22suffix%22%3A%22%22%7D"></span>
+- _25 Études faciles et progressives, Op.100_ by Friedrich Burgmüller<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FVIHN48SN%22%2C%22suffix%22%3A%22%22%7D"></span>
