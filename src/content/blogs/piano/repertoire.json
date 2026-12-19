@@ -4,7 +4,7 @@
       "title": "Rondo in C minor",
       "catalogue": "op. 1",
       "tags": [],
-      "notes": "",
+      "notes": "First edition was published without an opus number.",
       "status": "listed",
       "id": "chopin-op1"
     },
@@ -19,10 +19,10 @@
       "id": "chopin-op2"
     },
     {
-      "title": "Introduction and Polonaise brillante in C major for cello and piano",
+      "title": "Polonaise in C major",
       "catalogue": "op. 3",
       "tags": [
-        "Chamber music"
+        "Piano and cello"
       ],
       "notes": "",
       "status": "listed",
@@ -42,7 +42,7 @@
       "title": "Rondo à la mazur in F major",
       "catalogue": "op. 5",
       "tags": [],
-      "notes": "",
+      "notes": "First edition was published without an opus number.",
       "status": "listed",
       "id": "chopin-op5"
     },
@@ -395,10 +395,10 @@
       "id": "chopin-op22"
     },
     {
-      "title": "Ballade No. 1 in G minor",
+      "title": "Ballade in G minor",
       "catalogue": "op. 23",
       "tags": [],
-      "notes": "",
+      "notes": "Often referred to as Ballade No. 1.",
       "status": "listed",
       "id": "chopin-op23"
     },
@@ -907,10 +907,10 @@
       "id": "chopin-op37-2"
     },
     {
-      "title": "Ballade No. 2 in F major",
+      "title": "Ballade in F major",
       "catalogue": "op. 38",
       "tags": [],
-      "notes": "",
+      "notes": "Often referred to as Ballade No. 2.",
       "status": "listed",
       "id": "chopin-op38"
     },
@@ -1011,10 +1011,10 @@
       "id": "chopin-op46"
     },
     {
-      "title": "Ballade No. 3 in A-flat major",
+      "title": "Ballade in A-flat major",
       "catalogue": "op. 47",
       "tags": [],
-      "notes": "",
+      "notes": "Often referred to as Ballade No. 3.",
       "status": "listed",
       "id": "chopin-op47"
     },
@@ -1075,10 +1075,10 @@
       "id": "chopin-op51"
     },
     {
-      "title": "Ballade No. 4 in F minor",
+      "title": "Ballade in F minor",
       "catalogue": "op. 52",
       "tags": [],
-      "notes": "",
+      "notes": "Often referred to as Ballade No. 4.",
       "status": "listed",
       "id": "chopin-op52"
     },
@@ -2162,6 +2162,7 @@
         "Alternate version"
       ],
       "notes": "Earlier working version of the two-piano Rondo; printed in the National Edition addendum.",
+      "status": "listed",
       "id": "chopin-b26-solo"
     },
     {
@@ -2174,6 +2175,7 @@
         "Reconstruction"
       ],
       "notes": "Abandoned sketch for Op. 28; playable realization by Jeffrey Kallberg.",
+      "status": "listed",
       "id": "chopin-prelude-devils-trill"
     },
     {
@@ -2184,6 +2186,7 @@
         "Disputed"
       ],
       "notes": "Both versions survive only through Oskar Kolberg’s sources; editorial intervention is possible.",
+      "status": "listed",
       "id": "chopin-b31"
     },
     {
@@ -2195,6 +2198,7 @@
         "Alternate version"
       ],
       "notes": "Later version of the D-major Mazurka B. 31; same source concerns.",
+      "status": "listed",
       "id": "chopin-b71"
     },
     {
@@ -2206,6 +2210,7 @@
         "Partial authorship"
       ],
       "notes": "National Edition considers some material Chopin’s; authorship of the entire piece is doubtful.",
+      "status": "listed",
       "id": "chopin-b82"
     },
     {
@@ -2217,6 +2222,7 @@
         "Fragment"
       ],
       "notes": "Harmonization of the refrain of the Polish anthem; only eight bars are preserved.",
+      "status": "listed",
       "id": "chopin-kk-ve-4"
     },
     {
@@ -2227,6 +2233,7 @@
         "Harmonization"
       ],
       "notes": "Harmonization of a Polish folk tune.",
+      "status": "listed",
       "id": "chopin-kk-viib-7"
     },
     {
@@ -2237,6 +2244,7 @@
         "Harmonization"
       ],
       "notes": "Harmonization of a Polish folk tune.",
+      "status": "listed",
       "id": "chopin-kk-viib-8"
     },
     {
@@ -2247,6 +2255,7 @@
         "Disputed"
       ],
       "notes": "Disputed juvenile composition; separate from B. 31 and B. 71.",
+      "status": "listed",
       "id": "chopin-b4"
     },
     {
@@ -2257,6 +2266,7 @@
         "Partial authorship"
       ],
       "notes": "Long form attributed to Mayer; may contain authentic Chopin material. Existing WN 36 is a reconstruction of the probable Chopin portions.",
+      "status": "listed",
       "id": "chopin-kk-anh-ii-1"
     },
     {
@@ -2269,6 +2279,7 @@
         "Reconstruction"
       ],
       "notes": "Bellini accompaniment sketch for voice and piano; a solo-piano realization has been made. Tags describe the reconstructed solo version.",
+      "status": "listed",
       "id": "chopin-kk-viia-1"
     },
     {
@@ -2282,6 +2293,7 @@
         "Collaborative"
       ],
       "notes": "Four-hand transcription attributed to Chopin and Franchomme; National Edition calls authorship possible, not established.",
+      "status": "listed",
       "id": "chopin-b70-four-hands"
     },
     {
@@ -2292,6 +2304,7 @@
         "Arrangement"
       ],
       "notes": "Derived from Cherubini, not the independent Fugue B. 144. Posthumous publication details not verified.",
+      "status": "listed",
       "id": "chopin-kk-viia-2-a-minor"
     },
     {
@@ -2302,6 +2315,7 @@
         "Arrangement"
       ],
       "notes": "Derived from Cherubini; posthumous publication details not verified.",
+      "status": "listed",
       "id": "chopin-kk-viia-2-f-major"
     },
     {
@@ -2314,6 +2328,7 @@
         "Fragment"
       ],
       "notes": "Incomplete study derived from Cherubini; posthumous publication details not verified.",
+      "status": "listed",
       "id": "chopin-kk-viia-2-d-minor"
     }
   ]
