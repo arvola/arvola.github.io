@@ -50,7 +50,7 @@ As my first piano, I found a used full upright 1915 Emerson with a price tag of 
 <figcaption>The 1915 Emerson upright.</figcaption>
 </figure>
 
-My in-person lessons were with a digital Yamaha piano, so I had some idea of how that was to play. Right away, I felt that the acoustic piano was the right choice. The sound and feel are both much more pleasing to me, and the myriad quirks of the physical mechanism gives me a sensation of being in the same space with the instrument that I don't get from a digital one.
+My in-person lessons were on a digital Yamaha piano, so I was learning on both an acoustic and a digital one. the difference between a digital and an acoustic piano. Right away, I felt that the acoustic piano was the right choice. The sound and feel are both much more pleasing to me, and the myriad quirks of the physical mechanism give me a sensation of being in the same space with the instrument that I don't get from a digital one.
 
 After nine months, I was certain I had the drive and passion to pursue piano seriously, and with sustained ambition to match my goals. Accordingly, on September 9th, 2025, I bought a 1911 Steinway O Grand from [The Piano Shop](https://www.thepianoshopcu.com/).
 
