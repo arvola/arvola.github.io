@@ -316,5 +316,84 @@
 				]
 			]
 		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/FRMDLIRP",
+		"type": "webpage",
+		"abstract": "**Open Music Theory** is an open-source, interactive, online",
+		"container-title": "Open Music Theory",
+		"language": "en",
+		"title": "Open Music Theory",
+		"URL": "https://openmusictheory.github.io/",
+		"author": [
+			{
+				"family": "Shaffer",
+				"given": "Kris"
+			},
+			{
+				"family": "Hughes",
+				"given": "Bryn"
+			},
+			{
+				"family": "Moseley",
+				"given": ""
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					18
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/LSEFP7JH",
+		"type": "book",
+		"language": "en-US",
+		"source": "musictheory.pugetsound.edu",
+		"title": "Music Theory for the 21st-Century Classroom",
+		"URL": "https://musictheory.pugetsound.edu/mt21c/MusicTheory.html",
+		"author": [
+			{
+				"family": "Hutchinson",
+				"given": "Robert"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					18
+				]
+			]
+		}
+	},
+	{
+		"id": "http://zotero.org/users/local/Vml7Luwd/items/5SYJTPFJ",
+		"type": "webpage",
+		"abstract": "Learn music theory: 1) Lessons 1-27 = first semester Music Theory I course 2) Lessons 28-47 = second semester Music Theory II course 3) Ask Dr. B About Music...",
+		"container-title": "YouTube",
+		"language": "en",
+		"title": "Dr. B Music Theory",
+		"URL": "http://www.youtube.com/playlist?list=PLw9t0oA3fHkxx1PgYpiXrMUPXaOiwh6KU",
+		"author": [
+			{
+				"family": "Brellochs",
+				"given": "Christopher"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					18
+				]
+			]
+		}
 	}
 ]
