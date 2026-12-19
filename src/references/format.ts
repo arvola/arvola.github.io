@@ -46,6 +46,17 @@ export function formatNotes(
                 {
                     retrieveLocale: () => locale,
                     retrieveItem: (id) => structuredClone(library.get(String(id))!),
+                    variableWrapper({ itemData, variableNames }, before, html, after) {
+                        if (variableNames.some(name => name === "title" || name === "title-short")) {
+                            const { DOI, URL: url } = itemData;
+                            const target = typeof DOI === "string" && DOI ? `https://doi.org/${DOI}` : url;
+                            if (typeof target === "string" && /^https?:\/\//i.test(target) && URL.canParse(target)) {
+                                const href = new URL(target).href.replaceAll("&", "&amp;");
+                                html = `<a href="${href}">${html}</a>`;
+                            }
+                        }
+                        return before + html + after;
+                    },
                 },
                 style,
                 "en-US",

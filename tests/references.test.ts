@@ -30,6 +30,18 @@ const prose = (text: string) => marker("note", { text });
 const render = (body: string) => renderReferences(body, library, "demo");
 
 describe("piano references", () => {
+    it("links authorless web titles in notes and the bibliography", () => {
+        const sources = readLibrary([{ id: "web", type: "webpage", title: "Piano Studies", URL: "https://example.org/studies" }]);
+        const html = renderReferences(cite({ source: "web" }), sources, "demo");
+        expect(html.match(/<a href="https:\/\/example.org\/studies">“Piano Studies.”<\/a>/g)).toHaveLength(2);
+    });
+    it("links titles in full notes, shortened notes and the bibliography", () => {
+        const sources = readLibrary([{ ...book, URL: "https://example.org/book" }]);
+        const html = renderReferences(cite({ source: "bio" }).repeat(2), sources, "demo");
+        expect(html.match(/<a href="https:\/\/example.org\/book">(?:<i>)?A Biography(?:<\/i>)?<\/a>/g)).toHaveLength(3);
+        expect(html.match(/example.org/g)).toHaveLength(3);
+    });
+
     it("configures post dialogs and round trips Unicode, punctuation and nested data", () => {
         for (const blog of BLOGS) {
             const body = blogCollection(blog).fields?.find((field) => field.name === "body");

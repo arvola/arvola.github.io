@@ -514,7 +514,15 @@
           </else-if>
         </choose>
         <text macro="author-title-substitute-container"/>
-        <text macro="author-title-substitute-bib"/>
+        <!-- Let the normal title field render linked titles. Inside a names
+             substitute citeproc loses the title variable used for linking. -->
+        <choose>
+          <if variable="title URL"/>
+          <else-if variable="title DOI"/>
+          <else>
+            <text macro="author-title-substitute-bib"/>
+          </else>
+        </choose>
         <choose>
           <if match="any" variable="container-title event-date event-place event-title genre title publisher publisher-place"/>
           <else-if type="manuscript">
@@ -729,7 +737,13 @@
         <text macro="legal-title"/>
       </if>
       <else>
-        <text macro="author-bib"/>
+        <!-- Keep title sorting for entries without a named contributor. -->
+        <names variable="composer">
+          <substitute>
+            <text macro="author-bib"/>
+            <text macro="author-title-substitute-bib"/>
+          </substitute>
+        </names>
       </else>
     </choose>
   </macro>
@@ -5481,7 +5495,6 @@
           </group>
         </else-if>
       </choose>
-      <text macro="source-DOI-URL"/>
     </group>
   </macro>
   <macro name="source-date-accessed-DOI-URL-note">
@@ -5496,19 +5509,9 @@
           </group>
         </else-if>
       </choose>
-      <text macro="source-DOI-URL"/>
     </group>
   </macro>
-  <macro name="source-DOI-URL">
-    <choose>
-      <if variable="DOI">
-        <text prefix="https://doi.org/" variable="DOI"/>
-      </if>
-      <else-if variable="URL">
-        <text variable="URL"/>
-      </else-if>
-    </choose>
-  </macro>
+  <!-- The web renderer links titles to the DOI or URL. -->
   <!-- 5. Notes -->
   <!-- TODO: add variables for distributor and exhibitions if available in CSL -->
   <!-- 6. Legal references: Bluebook style (shared with APA) -->
