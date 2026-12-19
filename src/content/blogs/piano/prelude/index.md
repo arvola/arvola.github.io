@@ -50,6 +50,8 @@ As my first piano, I found a used full upright 1915 Emerson with a price tag of 
 <figcaption>The 1915 Emerson upright.</figcaption>
 </figure>
 
+My in-person lessons were with a digital Yamaha piano, so I had some idea of how that was to play. Right away, I felt that the acoustic piano was the right choice. The sound and feel are both much more pleasing to me, and the myriad quirks of the physical mechanism gives me a sensation of being in the same space with the instrument that I don't get from a digital one.
+
 After nine months, I was certain I had the drive and passion to pursue piano seriously, and with sustained ambition to match my goals. Accordingly, on September 9th, 2025, I bought a 1911 Steinway O Grand from [The Piano Shop](https://www.thepianoshopcu.com/).
 
 I had the opportunity to play a few grand pianos in the summer of 2025. The difference in the feel of the keys and the sound was large enough that I felt I should upgrade to a grand as soon as possible. I consider it a stroke of luck that I happened to find the Steinway O on sale. It had a refinished exterior, and the soundboard, pin block and harp were all flawless. The action was still original, so over 100 years old, and the strings looked quite old as well, but those are relatively easy to replace.
@@ -63,25 +65,19 @@ I had the opportunity to play a few grand pianos in the summer of 2025. The diff
 
 ## Curriculum
 
-Though my goal was and is Chopin, just playing Chopin isn't how you become a good pianist. My teacher selected Faber's _Adult Piano Adventures_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22volume%22%2C%22locator%22%3A%221%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FIJY67547%22%2C%22suffix%22%3A%22%22%7D"></span> as the core material to follow, and for the first few months that, combined with major scales, was what I did every day in January and February. In March, I started learning my first Chopin piece, which I will write about in another post.
+Though my goal was and is Chopin, just playing Chopin isn't how you become a good pianist. My teacher selected Faber's _Adult Piano Adventures_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22volume%22%2C%22locator%22%3A%221%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FIJY67547%22%2C%22suffix%22%3A%22%22%7D"></span> as the core material to follow, and for the first few months that, combined with major scales, was what I did every day. In March, I started learning my first Chopin piece, which I will write about in another post.
 
-Beyond the Adult Piano Adventures, other works that have been part of my learning include:
+Beyond the Adult Piano Adventures, other works that have been an important part of my learning include:
 
 - _Adult Piano Adventures - Classics_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FN4EES7WS%22%2C%22suffix%22%3A%22%22%7D"></span>
 - _The Well-Tempered Clavier_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2F6IDPAKVN%22%2C%22suffix%22%3A%22%22%7D"></span>
 - _25 Leichte Etüden, Op.160_ by Ludvig Schytte<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FN75ZZ4Q6%22%2C%22suffix%22%3A%22%22%7D"></span>
 - _25 Études faciles et progressives, Op.100_ by Friedrich Burgmüller<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FVIHN48SN%22%2C%22suffix%22%3A%22%22%7D"></span>
 
-I have incorporated additional music theory from the following sources:
-
-- _Music Theory for the 21st-Century Classroom_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FLSEFP7JH%22%2C%22suffix%22%3A%22%22%7D"></span>
-- _Open Music Theory_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FFRMDLIRP%22%2C%22suffix%22%3A%22%22%7D"></span>
-- _Dr. B Music Theory_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2F5SYJTPFJ%22%2C%22suffix%22%3A%22%22%7D"></span>
-
 And, of course, Chopin. Based on my teacher's recommendation and my own aspirations, I have decided not to work on more than one Chopin piece at a time, and indeed, not to work on less than one Chopin piece at a time. Put more plainly: I am always working on one Chopin piece.
 
 ## This Blog
 
-As I write this first post for my piano journey blog, the second anniversary of my piano journey is a few weeks away. There is something more profound about sustaining it for two years compared to one, like it has gone beyond something temporary. My drive to practice and play is only getting stronger, and it is possibly the thing I have put the most focused effort to in my life, save for my job.
+As I write this first post for my piano journey blog, the second anniversary of my piano journey is a few weeks away. There is something more profound about sustaining it for two years compared to one, like it has gone beyond something temporary. My drive to practice and play is only getting stronger. I believe it is the most focused effort I have put into any single endeavor in my life, save for my job.
 
 At the same time, two years is only the very beginning. To mark that, I wanted to start writing about the journey, and about Chopin. I hope it will be useful to you, my future self, and informative to any other reader that may find it.
