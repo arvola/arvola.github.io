@@ -323,6 +323,8 @@
 
 .blog :is(.post-body, :where(.repertoire) :is(.notes, .references)) {
     .note-ref {
+        font-family: var(--font-ui);
+        font-variant-numeric: lining-nums;
         font-size: 0.75em;
         line-height: 0;
         margin-inline-start: 0.08em;

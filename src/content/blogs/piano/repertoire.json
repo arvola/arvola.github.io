@@ -9,12 +9,12 @@
       "id": "chopin-op1"
     },
     {
-      "title": "Variations on “Là ci darem la mano” in B-flat major",
+      "title": "Variations in B flat major",
       "catalogue": "op. 2",
       "tags": [
         "Piano and orchestra"
       ],
-      "notes": "",
+      "notes": "Known as _Variations in B flat major on a theme from Mozart's_ Don Giovanni _('Là ci darem la mano')_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2222%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>_._",
       "status": "listed",
       "id": "chopin-op2"
     },
@@ -29,7 +29,7 @@
       "id": "chopin-op3"
     },
     {
-      "title": "Piano Sonata No. 1 in C minor",
+      "title": "Sonata in C minor",
       "catalogue": "op. 4",
       "tags": [
         "Posthumous"
@@ -47,7 +47,7 @@
       "id": "chopin-op5"
     },
     {
-      "title": "Mazurka in F-sharp minor",
+      "title": "Mazurka in F sharp minor",
       "catalogue": "op. 6, no. 1",
       "tags": [],
       "notes": "",
@@ -55,7 +55,7 @@
       "id": "chopin-op6-1"
     },
     {
-      "title": "Mazurka in C-sharp minor",
+      "title": "Mazurka in C sharp minor",
       "catalogue": "op. 6, no. 2",
       "tags": [],
       "notes": "",
@@ -71,7 +71,7 @@
       "id": "chopin-op6-3"
     },
     {
-      "title": "Mazurka in E-flat minor",
+      "title": "Mazurka in E flat minor",
       "catalogue": "op. 6, no. 4",
       "tags": [],
       "notes": "",
@@ -87,7 +87,7 @@
       "id": "chopin-op7-5"
     },
     {
-      "title": "Mazurka in B-flat major",
+      "title": "Mazurka in B flat major",
       "catalogue": "op. 7, no. 1",
       "tags": [],
       "notes": "",
@@ -111,7 +111,7 @@
       "id": "chopin-op7-3"
     },
     {
-      "title": "Mazurka in A-flat major",
+      "title": "Mazurka in A flat major",
       "catalogue": "op. 7, no. 4",
       "tags": [],
       "notes": "",
@@ -129,7 +129,7 @@
       "id": "chopin-op8"
     },
     {
-      "title": "Nocturne in B-flat minor",
+      "title": "Nocturne in B flat minor",
       "catalogue": "op. 9, no. 1",
       "tags": [],
       "notes": "",
@@ -137,7 +137,7 @@
       "id": "chopin-op9-1"
     },
     {
-      "title": "Nocturne in E-flat major",
+      "title": "Nocturne in E flat major",
       "catalogue": "op. 9, no. 2",
       "tags": [],
       "notes": "",
@@ -177,7 +177,7 @@
       "id": "chopin-op10-3"
     },
     {
-      "title": "Étude in C-sharp minor",
+      "title": "Étude in C sharp minor",
       "catalogue": "op. 10, no. 4",
       "tags": [],
       "notes": "",
@@ -185,7 +185,7 @@
       "id": "chopin-op10-4"
     },
     {
-      "title": "Étude in G-flat major",
+      "title": "Étude in G flat major",
       "catalogue": "op. 10, no. 5",
       "tags": [],
       "notes": "",
@@ -193,7 +193,7 @@
       "id": "chopin-op10-5"
     },
     {
-      "title": "Étude in E-flat minor",
+      "title": "Étude in E flat minor",
       "catalogue": "op. 10, no. 6",
       "tags": [],
       "notes": "",
@@ -225,7 +225,7 @@
       "id": "chopin-op10-9"
     },
     {
-      "title": "Étude in A-flat major",
+      "title": "Étude in A flat major",
       "catalogue": "op. 10, no. 10",
       "tags": [],
       "notes": "",
@@ -233,7 +233,7 @@
       "id": "chopin-op10-10"
     },
     {
-      "title": "Étude in E-flat major",
+      "title": "Étude in E flat major",
       "catalogue": "op. 10, no. 11",
       "tags": [],
       "notes": "",
@@ -295,7 +295,7 @@
       "id": "chopin-op15-1"
     },
     {
-      "title": "Nocturne in F-sharp major",
+      "title": "Nocturne in F sharp major",
       "catalogue": "op. 15, no. 2",
       "tags": [],
       "notes": "",
@@ -311,7 +311,7 @@
       "id": "chopin-op15-3"
     },
     {
-      "title": "Rondo in E-flat major",
+      "title": "Rondo in E flat major",
       "catalogue": "op. 16",
       "tags": [],
       "notes": "",
@@ -319,7 +319,7 @@
       "id": "chopin-op16"
     },
     {
-      "title": "Mazurka in B-flat major",
+      "title": "Mazurka in B flat major",
       "catalogue": "op. 17, no. 1",
       "tags": [],
       "notes": "",
@@ -335,7 +335,7 @@
       "id": "chopin-op17-2"
     },
     {
-      "title": "Mazurka in A-flat major",
+      "title": "Mazurka in A flat major",
       "catalogue": "op. 17, no. 3",
       "tags": [],
       "notes": "",
@@ -354,7 +354,7 @@
       "title": "Waltz in E flat major",
       "catalogue": "op. 18",
       "tags": [],
-      "notes": "Chopin's autograph bears the title Valse brillante<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22chopinValseBrillante%22%2C%22suffix%22%3A%22%22%7D\"></span>, while the first French edition bears the title Grande valse brillante<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22chopinGrandeValseBrillante1834%22%2C%22suffix%22%3A%22%22%7D\"></span>. The word Grande was probably added by the publisher<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%224%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged1999%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
+      "notes": "Chopin's autograph manuscript bears the title Valse brillante<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22chopinValseBrillante%22%2C%22suffix%22%3A%22%22%7D\"></span>, while the first French edition bears the title Grande valse brillante<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22chopinGrandeValseBrillante1834%22%2C%22suffix%22%3A%22%22%7D\"></span>. The word Grande was probably added by the publisher<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%224%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged1999%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op18"
     },
@@ -367,30 +367,30 @@
       "id": "chopin-op19"
     },
     {
-      "title": "Scherzo No. 1 in B minor",
+      "title": "Scherzo in B minor",
       "catalogue": "op. 20",
       "tags": [],
-      "notes": "",
+      "notes": "Often referred to as Scherzo No. 1<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2271%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op20"
     },
     {
-      "title": "Piano Concerto No. 2 in F minor",
+      "title": "Concerto in F minor",
       "catalogue": "op. 21",
       "tags": [
         "Piano and orchestra"
       ],
-      "notes": "",
+      "notes": "There are multiple versions of the _Concerto in F minor_, including for a solo piano, for two pianos, with a string quarter, and with an orchestra<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%221%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged2002a%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op21"
     },
     {
-      "title": "Andante spianato and Grande polonaise brillante in E-flat major",
+      "title": "Polonaise in E flat major",
       "catalogue": "op. 22",
       "tags": [
         "Piano and orchestra"
       ],
-      "notes": "The Andante is for solo piano; the Polonaise is for piano and orchestra. A solo piano version is also available.",
+      "notes": "Also known as _Grand Polonaise in E flat major_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2263%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>, _Andante spianato and Grande Polonaise Brillante in E flat major_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22nifc-op22%22%2C%22suffix%22%3A%22%22%7D\"></span>_._",
       "status": "listed",
       "id": "chopin-op22"
     },
@@ -419,7 +419,7 @@
       "id": "chopin-op24-2"
     },
     {
-      "title": "Mazurka in A-flat major",
+      "title": "Mazurka in A flat major",
       "catalogue": "op. 24, no. 3",
       "tags": [],
       "notes": "",
@@ -427,7 +427,7 @@
       "id": "chopin-op24-3"
     },
     {
-      "title": "Mazurka in B-flat minor",
+      "title": "Mazurka in B flat minor",
       "catalogue": "op. 24, no. 4",
       "tags": [],
       "notes": "",
@@ -435,7 +435,7 @@
       "id": "chopin-op24-4"
     },
     {
-      "title": "Étude in A-flat major",
+      "title": "Étude in A flat major",
       "catalogue": "op. 25, no. 1",
       "tags": [],
       "notes": "",
@@ -475,7 +475,7 @@
       "id": "chopin-op25-5"
     },
     {
-      "title": "Étude in G-sharp minor",
+      "title": "Étude in G sharp minor",
       "catalogue": "op. 25, no. 6",
       "tags": [],
       "notes": "",
@@ -483,7 +483,7 @@
       "id": "chopin-op25-6"
     },
     {
-      "title": "Étude in C-sharp minor",
+      "title": "Étude in C sharp minor",
       "catalogue": "op. 25, no. 7",
       "tags": [],
       "notes": "",
@@ -491,7 +491,7 @@
       "id": "chopin-op25-7"
     },
     {
-      "title": "Étude in D-flat major",
+      "title": "Étude in D flat major",
       "catalogue": "op. 25, no. 8",
       "tags": [],
       "notes": "",
@@ -499,7 +499,7 @@
       "id": "chopin-op25-8"
     },
     {
-      "title": "Étude in G-flat major",
+      "title": "Étude in G flat major",
       "catalogue": "op. 25, no. 9",
       "tags": [],
       "notes": "",
@@ -531,7 +531,7 @@
       "id": "chopin-op25-12"
     },
     {
-      "title": "Polonaise in C-sharp minor",
+      "title": "Polonaise in C sharp minor",
       "catalogue": "op. 26, no. 1",
       "tags": [],
       "notes": "",
@@ -539,7 +539,7 @@
       "id": "chopin-op26-1"
     },
     {
-      "title": "Polonaise in E-flat minor",
+      "title": "Polonaise in E flat minor",
       "catalogue": "op. 26, no. 2",
       "tags": [],
       "notes": "",
@@ -547,7 +547,7 @@
       "id": "chopin-op26-2"
     },
     {
-      "title": "Nocturne in C-sharp minor",
+      "title": "Nocturne in C sharp minor",
       "catalogue": "op. 27, no. 1",
       "tags": [],
       "notes": "",
@@ -555,7 +555,7 @@
       "id": "chopin-op27-1"
     },
     {
-      "title": "Nocturne in D-flat major",
+      "title": "Nocturne in D flat major",
       "catalogue": "op. 27, no. 2",
       "tags": [],
       "notes": "",
@@ -619,7 +619,7 @@
       "id": "chopin-op28-7"
     },
     {
-      "title": "Prelude in F-sharp minor",
+      "title": "Prelude in F sharp minor",
       "catalogue": "op. 28, no. 8",
       "tags": [],
       "notes": "",
@@ -635,7 +635,7 @@
       "id": "chopin-op28-9"
     },
     {
-      "title": "Prelude in C-sharp minor",
+      "title": "Prelude in C sharp minor",
       "catalogue": "op. 28, no. 10",
       "tags": [],
       "notes": "",
@@ -651,7 +651,7 @@
       "id": "chopin-op28-11"
     },
     {
-      "title": "Prelude in G-sharp minor",
+      "title": "Prelude in G sharp minor",
       "catalogue": "op. 28, no. 12",
       "tags": [],
       "notes": "",
@@ -659,7 +659,7 @@
       "id": "chopin-op28-12"
     },
     {
-      "title": "Prelude in F-sharp major",
+      "title": "Prelude in F sharp major",
       "catalogue": "op. 28, no. 13",
       "tags": [],
       "notes": "",
@@ -667,7 +667,7 @@
       "id": "chopin-op28-13"
     },
     {
-      "title": "Prelude in E-flat minor",
+      "title": "Prelude in E flat minor",
       "catalogue": "op. 28, no. 14",
       "tags": [],
       "notes": "",
@@ -675,7 +675,7 @@
       "id": "chopin-op28-14"
     },
     {
-      "title": "Prelude in D-flat major",
+      "title": "Prelude in D flat major",
       "catalogue": "op. 28, no. 15",
       "tags": [],
       "notes": "",
@@ -683,7 +683,7 @@
       "id": "chopin-op28-15"
     },
     {
-      "title": "Prelude in B-flat minor",
+      "title": "Prelude in B flat minor",
       "catalogue": "op. 28, no. 16",
       "tags": [],
       "notes": "",
@@ -691,7 +691,7 @@
       "id": "chopin-op28-16"
     },
     {
-      "title": "Prelude in A-flat major",
+      "title": "Prelude in A flat major",
       "catalogue": "op. 28, no. 17",
       "tags": [],
       "notes": "",
@@ -707,7 +707,7 @@
       "id": "chopin-op28-18"
     },
     {
-      "title": "Prelude in E-flat major",
+      "title": "Prelude in E flat major",
       "catalogue": "op. 28, no. 19",
       "tags": [],
       "notes": "",
@@ -723,7 +723,7 @@
       "id": "chopin-op28-20"
     },
     {
-      "title": "Prelude in B-flat major",
+      "title": "Prelude in B flat major",
       "catalogue": "op. 28, no. 21",
       "tags": [],
       "notes": "",
@@ -755,7 +755,7 @@
       "id": "chopin-op28-24"
     },
     {
-      "title": "Impromptu No. 1 in A-flat major",
+      "title": "Impromptu No. 1 in A flat major",
       "catalogue": "op. 29",
       "tags": [],
       "notes": "",
@@ -779,7 +779,7 @@
       "id": "chopin-op30-2"
     },
     {
-      "title": "Mazurka in D-flat major",
+      "title": "Mazurka in D flat major",
       "catalogue": "op. 30, no. 3",
       "tags": [],
       "notes": "",
@@ -787,7 +787,7 @@
       "id": "chopin-op30-3"
     },
     {
-      "title": "Mazurka in C-sharp minor",
+      "title": "Mazurka in C sharp minor",
       "catalogue": "op. 30, no. 4",
       "tags": [],
       "notes": "",
@@ -795,7 +795,7 @@
       "id": "chopin-op30-4"
     },
     {
-      "title": "Scherzo No. 2 in B-flat minor",
+      "title": "Scherzo No. 2 in B flat minor",
       "catalogue": "op. 31",
       "tags": [],
       "notes": "",
@@ -811,7 +811,7 @@
       "id": "chopin-op32-1"
     },
     {
-      "title": "Nocturne in A-flat major",
+      "title": "Nocturne in A flat major",
       "catalogue": "op. 32, no. 2",
       "tags": [],
       "notes": "",
@@ -819,7 +819,7 @@
       "id": "chopin-op32-2"
     },
     {
-      "title": "Mazurka in G-sharp minor",
+      "title": "Mazurka in G sharp minor",
       "catalogue": "op. 33, no. 1",
       "tags": [],
       "notes": "",
@@ -851,7 +851,7 @@
       "id": "chopin-op33-4"
     },
     {
-      "title": "Waltz in A-flat major",
+      "title": "Waltz in A flat major",
       "catalogue": "op. 34, no. 1",
       "tags": [],
       "notes": "",
@@ -875,7 +875,7 @@
       "id": "chopin-op34-3"
     },
     {
-      "title": "Piano Sonata No. 2 in B-flat minor",
+      "title": "Piano Sonata No. 2 in B flat minor",
       "catalogue": "op. 35",
       "tags": [],
       "notes": "",
@@ -883,7 +883,7 @@
       "id": "chopin-op35"
     },
     {
-      "title": "Impromptu No. 2 in F-sharp major",
+      "title": "Impromptu No. 2 in F sharp major",
       "catalogue": "op. 36",
       "tags": [],
       "notes": "",
@@ -915,7 +915,7 @@
       "id": "chopin-op38"
     },
     {
-      "title": "Scherzo No. 3 in C-sharp minor",
+      "title": "Scherzo No. 3 in C sharp minor",
       "catalogue": "op. 39",
       "tags": [],
       "notes": "",
@@ -939,7 +939,7 @@
       "id": "chopin-op40-2"
     },
     {
-      "title": "Mazurka in C-sharp minor",
+      "title": "Mazurka in C sharp minor",
       "catalogue": "op. 41, no. 1",
       "tags": [],
       "notes": "",
@@ -963,7 +963,7 @@
       "id": "chopin-op41-3"
     },
     {
-      "title": "Mazurka in A-flat major",
+      "title": "Mazurka in A flat major",
       "catalogue": "op. 41, no. 4",
       "tags": [],
       "notes": "",
@@ -971,7 +971,7 @@
       "id": "chopin-op41-4"
     },
     {
-      "title": "Waltz in A-flat major",
+      "title": "Waltz in A flat major",
       "catalogue": "op. 42",
       "tags": [],
       "notes": "",
@@ -979,7 +979,7 @@
       "id": "chopin-op42"
     },
     {
-      "title": "Tarantella in A-flat major",
+      "title": "Tarantella in A flat major",
       "catalogue": "op. 43",
       "tags": [],
       "notes": "",
@@ -987,7 +987,7 @@
       "id": "chopin-op43"
     },
     {
-      "title": "Polonaise in F-sharp minor",
+      "title": "Polonaise in F sharp minor",
       "catalogue": "op. 44",
       "tags": [],
       "notes": "",
@@ -995,7 +995,7 @@
       "id": "chopin-op44"
     },
     {
-      "title": "Prelude in C-sharp minor",
+      "title": "Prelude in C sharp minor",
       "catalogue": "op. 45",
       "tags": [],
       "notes": "",
@@ -1011,7 +1011,7 @@
       "id": "chopin-op46"
     },
     {
-      "title": "Ballade in A-flat major",
+      "title": "Ballade in A flat major",
       "catalogue": "op. 47",
       "tags": [],
       "notes": "Often referred to as Ballade No. 3.",
@@ -1027,7 +1027,7 @@
       "id": "chopin-op48-1"
     },
     {
-      "title": "Nocturne in F-sharp minor",
+      "title": "Nocturne in F sharp minor",
       "catalogue": "op. 48, no. 2",
       "tags": [],
       "notes": "",
@@ -1051,7 +1051,7 @@
       "id": "chopin-op50-1"
     },
     {
-      "title": "Mazurka in A-flat major",
+      "title": "Mazurka in A flat major",
       "catalogue": "op. 50, no. 2",
       "tags": [],
       "notes": "",
@@ -1059,7 +1059,7 @@
       "id": "chopin-op50-2"
     },
     {
-      "title": "Mazurka in C-sharp minor",
+      "title": "Mazurka in C sharp minor",
       "catalogue": "op. 50, no. 3",
       "tags": [],
       "notes": "",
@@ -1067,7 +1067,7 @@
       "id": "chopin-op50-3"
     },
     {
-      "title": "Impromptu No. 3 in G-flat major",
+      "title": "Impromptu No. 3 in G flat major",
       "catalogue": "op. 51",
       "tags": [],
       "notes": "",
@@ -1083,7 +1083,7 @@
       "id": "chopin-op52"
     },
     {
-      "title": "Polonaise in A-flat major",
+      "title": "Polonaise in A flat major",
       "catalogue": "op. 53",
       "tags": [],
       "notes": "",
@@ -1107,7 +1107,7 @@
       "id": "chopin-op55-1"
     },
     {
-      "title": "Nocturne in E-flat major",
+      "title": "Nocturne in E flat major",
       "catalogue": "op. 55, no. 2",
       "tags": [],
       "notes": "",
@@ -1139,7 +1139,7 @@
       "id": "chopin-op56-3"
     },
     {
-      "title": "Berceuse in D-flat major",
+      "title": "Berceuse in D flat major",
       "catalogue": "op. 57",
       "tags": [],
       "notes": "",
@@ -1163,7 +1163,7 @@
       "id": "chopin-op59-1"
     },
     {
-      "title": "Mazurka in A-flat major",
+      "title": "Mazurka in A flat major",
       "catalogue": "op. 59, no. 2",
       "tags": [],
       "notes": "",
@@ -1171,7 +1171,7 @@
       "id": "chopin-op59-2"
     },
     {
-      "title": "Mazurka in F-sharp minor",
+      "title": "Mazurka in F sharp minor",
       "catalogue": "op. 59, no. 3",
       "tags": [],
       "notes": "",
@@ -1179,7 +1179,7 @@
       "id": "chopin-op59-3"
     },
     {
-      "title": "Barcarolle in F-sharp major",
+      "title": "Barcarolle in F sharp major",
       "catalogue": "op. 60",
       "tags": [],
       "notes": "",
@@ -1187,7 +1187,7 @@
       "id": "chopin-op60"
     },
     {
-      "title": "Polonaise-Fantaisie in A-flat major",
+      "title": "Polonaise-Fantaisie in A flat major",
       "catalogue": "op. 61",
       "tags": [],
       "notes": "",
@@ -1227,7 +1227,7 @@
       "id": "chopin-op63-2"
     },
     {
-      "title": "Mazurka in C-sharp minor",
+      "title": "Mazurka in C sharp minor",
       "catalogue": "op. 63, no. 3",
       "tags": [],
       "notes": "",
@@ -1235,7 +1235,7 @@
       "id": "chopin-op63-3"
     },
     {
-      "title": "Waltz in D-flat major",
+      "title": "Waltz in D flat major",
       "catalogue": "op. 64, no. 1",
       "tags": [],
       "notes": "",
@@ -1243,7 +1243,7 @@
       "id": "chopin-op64-1"
     },
     {
-      "title": "Waltz in C-sharp minor",
+      "title": "Waltz in C sharp minor",
       "catalogue": "op. 64, no. 2",
       "tags": [],
       "notes": "",
@@ -1251,7 +1251,7 @@
       "id": "chopin-op64-2"
     },
     {
-      "title": "Waltz in A-flat major",
+      "title": "Waltz in A flat major",
       "catalogue": "op. 64, no. 3",
       "tags": [],
       "notes": "",
@@ -1269,7 +1269,7 @@
       "id": "chopin-op65"
     },
     {
-      "title": "Fantaisie-Impromptu in C-sharp minor",
+      "title": "Fantaisie-Impromptu in C sharp minor",
       "catalogue": "op. 66 · WN 46",
       "tags": [
         "Posthumous"
@@ -1360,7 +1360,7 @@
       "id": "chopin-op68-4"
     },
     {
-      "title": "Waltz in A-flat major",
+      "title": "Waltz in A flat major",
       "catalogue": "op. 69, no. 1 · WN 47",
       "tags": [
         "Posthumous"
@@ -1380,7 +1380,7 @@
       "id": "chopin-op69-2"
     },
     {
-      "title": "Waltz in G-flat major",
+      "title": "Waltz in G flat major",
       "catalogue": "op. 70, no. 1 · WN 42",
       "tags": [
         "Posthumous"
@@ -1400,7 +1400,7 @@
       "id": "chopin-op70-2"
     },
     {
-      "title": "Waltz in D-flat major",
+      "title": "Waltz in D flat major",
       "catalogue": "op. 70, no. 3 · WN 20",
       "tags": [
         "Posthumous"
@@ -1420,7 +1420,7 @@
       "id": "chopin-op71-1"
     },
     {
-      "title": "Polonaise in B-flat major",
+      "title": "Polonaise in B flat major",
       "catalogue": "op. 71, no. 2 · WN 17",
       "tags": [
         "Posthumous"
@@ -1480,7 +1480,7 @@
       "id": "chopin-op72-3-2"
     },
     {
-      "title": "Écossaise in D-flat major",
+      "title": "Écossaise in D flat major",
       "catalogue": "op. 72, no. 3/3 · WN 13",
       "tags": [
         "Posthumous"
@@ -1691,7 +1691,7 @@
       "id": "chopin-op74-17"
     },
     {
-      "title": "Polonaise in B-flat major",
+      "title": "Polonaise in B flat major",
       "catalogue": "WN 1",
       "tags": [
         "Posthumous"
@@ -1711,7 +1711,7 @@
       "id": "chopin-wn2"
     },
     {
-      "title": "Polonaise in A-flat major",
+      "title": "Polonaise in A flat major",
       "catalogue": "WN 3",
       "tags": [
         "Posthumous"
@@ -1721,7 +1721,7 @@
       "id": "chopin-wn3"
     },
     {
-      "title": "Polonaise in G-sharp minor",
+      "title": "Polonaise in G sharp minor",
       "catalogue": "WN 4",
       "tags": [
         "Posthumous"
@@ -1753,7 +1753,7 @@
       "id": "chopin-wn6"
     },
     {
-      "title": "Mazurka in B-flat major",
+      "title": "Mazurka in B flat major",
       "catalogue": "WN 7",
       "tags": [
         "Posthumous"
@@ -1773,7 +1773,7 @@
       "id": "chopin-wn8"
     },
     {
-      "title": "Polonaise in B-flat minor",
+      "title": "Polonaise in B flat minor",
       "catalogue": "WN 10",
       "tags": [
         "Posthumous"
@@ -1814,7 +1814,7 @@
       "id": "chopin-wn18"
     },
     {
-      "title": "Contredanse in G-flat major (attributed)",
+      "title": "Contredanse in G flat major (attributed)",
       "catalogue": "WN 27",
       "tags": [
         "Posthumous",
@@ -1825,7 +1825,7 @@
       "id": "chopin-wn27"
     },
     {
-      "title": "Waltz in A-flat major",
+      "title": "Waltz in A flat major",
       "catalogue": "WN 28",
       "tags": [
         "Posthumous"
@@ -1856,7 +1856,7 @@
       "id": "chopin-wn31"
     },
     {
-      "title": "Polonaise in G-flat major",
+      "title": "Polonaise in G flat major",
       "catalogue": "WN 35",
       "tags": [
         "Posthumous"
@@ -1866,7 +1866,7 @@
       "id": "chopin-wn35"
     },
     {
-      "title": "Allegretto in F-sharp major (reconstruction)",
+      "title": "Allegretto in F sharp major (reconstruction)",
       "catalogue": "WN 36",
       "tags": [
         "Posthumous",
@@ -1878,7 +1878,7 @@
       "id": "chopin-wn36"
     },
     {
-      "title": "Nocturne in C-sharp minor",
+      "title": "Nocturne in C sharp minor",
       "catalogue": "WN 37 · B. 49",
       "tags": [
         "Posthumous"
@@ -1888,7 +1888,7 @@
       "id": "chopin-wn37"
     },
     {
-      "title": "Mazurka in B-flat major",
+      "title": "Mazurka in B flat major",
       "catalogue": "WN 41",
       "tags": [
         "Posthumous"
@@ -1898,7 +1898,7 @@
       "id": "chopin-wn41"
     },
     {
-      "title": "Cantabile in B-flat major",
+      "title": "Cantabile in B flat major",
       "catalogue": "WN 43",
       "tags": [
         "Posthumous"
@@ -1908,7 +1908,7 @@
       "id": "chopin-wn43"
     },
     {
-      "title": "Prelude in A-flat major",
+      "title": "Prelude in A flat major",
       "catalogue": "WN 44",
       "tags": [
         "Posthumous"
@@ -1918,7 +1918,7 @@
       "id": "chopin-wn44"
     },
     {
-      "title": "Mazurka in A-flat major",
+      "title": "Mazurka in A flat major",
       "catalogue": "WN 45",
       "tags": [
         "Posthumous"
@@ -1939,7 +1939,7 @@
       "id": "chopin-wn52a"
     },
     {
-      "title": "Sostenuto in E-flat major",
+      "title": "Sostenuto in E flat major",
       "catalogue": "WN 53 · B. 133",
       "tags": [
         "Posthumous"
@@ -1959,7 +1959,7 @@
       "id": "chopin-wn56"
     },
     {
-      "title": "Galop Marquis in A-flat major",
+      "title": "Galop Marquis in A flat major",
       "catalogue": "WN 59",
       "tags": [
         "Posthumous",
@@ -2004,7 +2004,7 @@
       "id": "chopin-b9"
     },
     {
-      "title": "Waltz in E-flat major",
+      "title": "Waltz in E flat major",
       "catalogue": "B. 46",
       "tags": [
         "Posthumous",
@@ -2026,7 +2026,7 @@
       "id": "chopin-b70"
     },
     {
-      "title": "Largo in E-flat major",
+      "title": "Largo in E flat major",
       "catalogue": "B. 109",
       "tags": [
         "Posthumous",
@@ -2107,7 +2107,7 @@
       "id": "chopin-b130-1"
     },
     {
-      "title": "Trois nouvelles études, no. 2 in A-flat major",
+      "title": "Trois nouvelles études, no. 2 in A flat major",
       "catalogue": "B. 130, no. 2",
       "tags": [],
       "notes": "",
@@ -2115,7 +2115,7 @@
       "id": "chopin-b130-2"
     },
     {
-      "title": "Trois nouvelles études, no. 3 in D-flat major",
+      "title": "Trois nouvelles études, no. 3 in D flat major",
       "catalogue": "B. 130, no. 3",
       "tags": [],
       "notes": "",
@@ -2166,7 +2166,7 @@
       "id": "chopin-b26-solo"
     },
     {
-      "title": "Prelude in E-flat minor (Devil’s Trill)",
+      "title": "Prelude in E flat minor (Devil’s Trill)",
       "catalogue": "Unnumbered",
       "tags": [
         "Posthumous",
@@ -2214,7 +2214,7 @@
       "id": "chopin-b82"
     },
     {
-      "title": "Mazurek Dąbrowskiego in B-flat major",
+      "title": "Mazurek Dąbrowskiego in B flat major",
       "catalogue": "KK Ve/4",
       "tags": [
         "Posthumous",
@@ -2259,7 +2259,7 @@
       "id": "chopin-b4"
     },
     {
-      "title": "Mazurka in F-sharp major (Charles Mayer, Op. 112)",
+      "title": "Mazurka in F sharp major (Charles Mayer, Op. 112)",
       "catalogue": "KK Anh. II/1",
       "tags": [
         "Disputed",

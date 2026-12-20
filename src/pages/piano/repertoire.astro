@@ -24,6 +24,12 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
     <div class="blog-listing repertoire">
         <header class="piano-intro">
             <h1>Chopin repertoire</h1>
+            <section class="catalogue-intro">
+                <h2>About this catalogue</h2>
+                <p>I’m basing this catalogue primarily on the National Edition (<i lang="pl">Wydanie Narodowe Dzieł Fryderyka Chopina</i>, abbreviated WN). I’m putting it together for my own use as a pianist, and I’d like to play some works that aren’t in the National Edition. For those I’ll draw on other sources.</p>
+                <p>I use the short titles given in the WN source commentaries. For example, I list <a href="#chopin-op18">op. 18</a> as “Waltz in E flat major” because that’s what the commentary calls it, even though both Chopin’s autograph manuscript and the WN score bear the title <i lang="fr">Valse brillante</i>. In the notes I give some of the more familiar alternative titles and cite their sources.</p>
+                <p>I list works with opus numbers first, in opus order, followed by the remaining works with WN numbers, in WN order. I haven’t yet decided how to arrange the rest.</p>
+            </section>
             {working.length > 0 && (
                 <p>Currently learning {working.map((work, index) => (
                     <Fragment>{index > 0 && " · "}<a href={`#${work.id}`}>{compositionName(work)}</a></Fragment>
@@ -138,6 +144,20 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
 <style>
     .repertoire {
         max-inline-size: var(--figure-width);
+    }
+
+    .catalogue-intro {
+        margin-block: 1.5rem;
+
+        h2 {
+            margin: 0;
+            font: 400 1.375rem/1.3 var(--font-editorial);
+        }
+
+        p {
+            text-align: start;
+            font-style: normal;
+        }
     }
 
     fieldset {
