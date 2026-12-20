@@ -34,7 +34,7 @@
       "tags": [
         "Posthumous"
       ],
-      "notes": "Published in 1851; opus number probably assigned by publisher.",
+      "notes": "Published posthumously. Opus number is not by Chopin, probably assigned by publisher.",
       "status": "listed",
       "id": "chopin-op4"
     },
@@ -79,6 +79,14 @@
       "id": "chopin-op6-4"
     },
     {
+      "title": "Mazurka in C major",
+      "catalogue": "op. 6, no. 5",
+      "tags": [],
+      "notes": "",
+      "status": "listed",
+      "id": "chopin-op7-5"
+    },
+    {
       "title": "Mazurka in B-flat major",
       "catalogue": "op. 7, no. 1",
       "tags": [],
@@ -109,14 +117,6 @@
       "notes": "",
       "status": "listed",
       "id": "chopin-op7-4"
-    },
-    {
-      "title": "Mazurka in C major",
-      "catalogue": "op. 7, no. 5",
-      "tags": [],
-      "notes": "",
-      "status": "listed",
-      "id": "chopin-op7-5"
     },
     {
       "title": "Piano Trio in G minor",
