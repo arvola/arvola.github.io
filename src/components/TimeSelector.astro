@@ -67,6 +67,7 @@ const { label } = Astro.props;
         }
 
         function selectTime(time) {
+            root.dataset.manualTime = "";
             root.dataset.time = time;
             try {
                 localStorage.setItem("arvola-time", time);
@@ -77,6 +78,7 @@ const { label } = Astro.props;
 
         syncSelection();
         window.addEventListener("pageshow", syncSelection);
+        window.addEventListener("arvola-time-change", syncSelection);
         selector.addEventListener("change", ({ target }) => selectTime(target.value));
         selector.addEventListener("click", ({ target }) => {
             // A click on the current radio is an explicit choice, even without a change event.

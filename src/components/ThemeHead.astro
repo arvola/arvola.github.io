@@ -1,22 +1,44 @@
 <script is:inline>
     (() => {
         const root = document.documentElement;
+        const dark = window.matchMedia?.("(prefers-color-scheme: dark)");
+        const light = window.matchMedia?.("(prefers-color-scheme: light)");
+
+        function automaticTime() {
+            if (dark?.matches) return "evening";
+            if (light?.matches) return "day";
+
+            // Fall back to Central Standard Time.
+            const hour = (new Date().getUTCHours() + 18) % 24;
+            return hour < 9 || hour >= 21 ? "night" : hour < 18 ? "day" : "evening";
+        }
 
         function restoreTime() {
             try {
                 const stored = localStorage.getItem("arvola-time");
                 if (stored === "day" || stored === "evening" || stored === "night") {
                     root.dataset.time = stored;
+                    root.dataset.manualTime = "";
+                    return;
                 }
+                delete root.dataset.manualTime;
             } catch {
-                // Keep the current time when storage is unavailable.
+                // Preserve a manual choice made while storage was unavailable.
             }
+            if (!root.hasAttribute("data-manual-time")) root.dataset.time = automaticTime();
         }
 
-        // Match Home's initial scene, which uses Central Standard Time.
-        const hour = (new Date().getUTCHours() + 18) % 24;
-        root.dataset.time = hour < 9 || hour >= 21 ? "night" : hour < 18 ? "day" : "evening";
+        function followPreference() {
+            if (root.hasAttribute("data-manual-time")) return;
+            const time = automaticTime();
+            if (time === root.dataset.time) return;
+            root.dataset.time = time;
+            window.dispatchEvent(new Event("arvola-time-change"));
+        }
+
         restoreTime();
+        dark?.addEventListener?.("change", followPreference);
+        light?.addEventListener?.("change", followPreference);
         window.addEventListener("pageshow", (event) => {
             if (event.persisted) restoreTime();
         });

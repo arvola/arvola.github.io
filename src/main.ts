@@ -47,6 +47,7 @@ window.addEventListener("load", () => {
     }
 
     document.getElementById("time-select")?.addEventListener("change", updateScene);
+    window.addEventListener("arvola-time-change", updateScene);
     weather.addEventListener("change", () => {
         try {
             localStorage.setItem("arvola-weather", weather.value);

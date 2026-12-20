@@ -1,4 +1,5 @@
-// Icons from MingCute (https://www.mingcute.com/) — Apache 2.0 License
+// Icon path data adapted from MingCute (https://www.mingcute.com/)
+// Modified; licensed under Apache 2.0 (see licenses/APACHE-2.0.txt)
 
 export type IconColor =
     | "red"
