@@ -4,7 +4,7 @@
       "title": "Rondo in C minor",
       "catalogue": "op. 1",
       "tags": [],
-      "notes": "First edition was published without an opus number.",
+      "notes": "First edition was published without an opus number<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%224%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged2005%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op1"
     },
@@ -22,9 +22,9 @@
       "title": "Polonaise in C major",
       "catalogue": "op. 3",
       "tags": [
-        "Piano and cello"
+        "Chamber music"
       ],
-      "notes": "",
+      "notes": "Piano and cello.\n\nAlso known as _Introduction and Polonaise for Piano and Cello_<span data-piano-citation=\"v1:%7B%22source%22%3A%22WorksCFEOChopin%22%7D\"></span>, _Introduction et polonaise brillante_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22IntroductionPolonaiseBrillante%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op3"
     },
@@ -34,7 +34,7 @@
       "tags": [
         "Posthumous"
       ],
-      "notes": "Published posthumously. Opus number is not by Chopin, probably assigned by publisher.",
+      "notes": "Published posthumously. Opus number is not by Chopin, probably assigned by publisher<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%227%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged2010f%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op4"
     },
@@ -42,7 +42,7 @@
       "title": "Rondo à la mazur in F major",
       "catalogue": "op. 5",
       "tags": [],
-      "notes": "First edition was published without an opus number.",
+      "notes": "First edition was published without an opus number<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%224%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged2005%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op5"
     },
@@ -82,7 +82,7 @@
       "title": "Mazurka in C major",
       "catalogue": "op. 6, no. 5",
       "tags": [],
-      "notes": "",
+      "notes": "WN places this in opus 6<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2210%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged1998%22%2C%22suffix%22%3A%22%22%7D\"></span>, but sometimes it is in opus 7<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2260%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op7-5"
     },
@@ -249,20 +249,20 @@
       "id": "chopin-op10-12"
     },
     {
-      "title": "Piano Concerto No. 1 in E minor",
+      "title": "Concerto in E minor",
       "catalogue": "op. 11",
       "tags": [
         "Piano and orchestra"
       ],
-      "notes": "",
+      "notes": "There are multiple versions of the _Concerto in E minor_, including for a solo piano, for two pianos, with a string quarter, and with an orchestra<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%221%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged2001a%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op11"
     },
     {
-      "title": "Variations brillantes in B-flat major",
+      "title": "Variations in B flat major",
       "catalogue": "op. 12",
       "tags": [],
-      "notes": "",
+      "notes": "Also known as _Introduction and Variations in B flat major, in the 'Ronde' theme from Herold's Ludovic_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2285%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op12"
     },
@@ -272,17 +272,17 @@
       "tags": [
         "Piano and orchestra"
       ],
-      "notes": "",
+      "notes": "There are multiple versions of the _Fantasia on Polish Airs in A major_, including for a solo piano, for two pianos, with a string quarter, and with an orchestra<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged2010%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op13"
     },
     {
-      "title": "Krakowiak in F major",
+      "title": "Krakowiak in F",
       "catalogue": "op. 14",
       "tags": [
         "Piano and orchestra"
       ],
-      "notes": "",
+      "notes": "There are multiple versions of the _Karkowiak in F_, including for a solo piano, for two pianos, with a string quarter, and with an orchestra<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged2010%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op14"
     },
@@ -351,10 +351,10 @@
       "id": "chopin-op17-4"
     },
     {
-      "title": "Grande valse brillante in E-flat major",
+      "title": "Waltz in E flat major",
       "catalogue": "op. 18",
       "tags": [],
-      "notes": "",
+      "notes": "Chopin's autograph bears the title Valse brillante<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22chopinValseBrillante%22%2C%22suffix%22%3A%22%22%7D\"></span>, while the first French edition bears the title Grande valse brillante<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22chopinGrandeValseBrillante1834%22%2C%22suffix%22%3A%22%22%7D\"></span>. The word Grande was probably added by the publisher<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%224%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged1999%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op18"
     },
@@ -1944,7 +1944,7 @@
       "tags": [
         "Posthumous"
       ],
-      "notes": "The title Waltz, given in some editions, is certainly inauthentic, as it\r\ndoes not appear in any kind of source<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2215%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FVml7Luwd%2Fitems%2FMPBM8VJV%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
+      "notes": "The title Waltz, given in some editions, is certainly inauthentic, as it\r\ndoes not appear in any kind of source<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2215%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged2006%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "learned",
       "id": "chopin-wn53"
     },

@@ -188,7 +188,7 @@ export function buildCmsConfig(): CmsConfig {
                     media_folder: "sources",
                     public_folder: "sources",
                     fields: [{
-                        name: "file", label: "Zotero CSL JSON export", widget: "file", accept: ".json",
+                        name: "file", label: "Zotero Better CSL JSON export", widget: "file", accept: ".json",
                         choose_url: false,
                         hint: "Upload the complete public collection, including previously cited sources. Save, wait for deployment, then reload the editor.",
                     }],

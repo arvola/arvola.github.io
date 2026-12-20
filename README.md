@@ -56,16 +56,16 @@ Mazurka numbering differs between editions, particularly opp. 6–7, 33 and 41. 
 
 ## Piano references
 
-1. Export the shared collection from Zotero as **CSL JSON**. Include all previously cited items.
-   Keep each item's exported `id` stable across updates. If using citation keys, pin them before
-   citing and avoid regenerating them. Check for private metadata before uploading to the public repository.
+1. Export the shared collection from Zotero as **Better CSL JSON** using Better BibTeX.
+   Include all previously cited items and keep their exported citation keys stable across updates.
+   Check for private metadata before uploading to the public repository.
 2. Open **Piano settings → Reference library**. Upload the JSON file, select it and save.
    Wait for deployment and reload the editor. Each new export replaces the active collection.
 3. In **Piano blog**, place the cursor after punctuation and use **Insert → Citation**.
    Choose a source by author, title or year. Enter the locator without a page or measure label
    (e.g. `17–24`), or choose **custom** and supply the full locator. Use **Additional sources**
    for more works in the same note. Use **Insert → Note** for prose with inline formatting.
-4. Open **Preview** to check the notes and bibliography. A missing ID will prevent deployment.
+4. Open **Preview** to check the notes and bibliography. A missing citation key will prevent deployment.
    Restore the source in the export or correct its citation in the affected article.
 
 The initial export is `src/content/blogs/piano/sources/library.json`. Uploading a replacement sets the active

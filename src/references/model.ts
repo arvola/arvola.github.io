@@ -7,6 +7,7 @@ const author = z.looseObject({
 });
 const item = z.looseObject({
     id: z.union([z.string().trim().min(1), z.number()]).transform(String),
+    "citation-key": z.string().trim().min(1).optional(),
     type: z.string().trim().min(1),
     title: z.string().optional(),
     author: z.array(author).optional(),
@@ -18,8 +19,9 @@ export type Library = Map<string, z.infer<typeof item>>;
 export function readLibrary(data: unknown): Library {
     const library: Library = new Map();
     for (const source of z.array(item).parse(data)) {
-        if (library.has(source.id)) throw new Error(`Duplicate Zotero source ID "${source.id}".`);
-        library.set(source.id, source);
+        const id = source["citation-key"] ?? source.id;
+        if (library.has(id)) throw new Error(`Duplicate Zotero source ID "${id}".`);
+        library.set(id, { ...source, id });
     }
     return library;
 }
@@ -30,7 +32,9 @@ export function sourceOptions(library: Library) {
             (a) => a.literal || [a.family, a.given].filter(Boolean).join(", "),
         );
         const year = source.issued?.["date-parts"]?.[0]?.[0];
-        const label = [names.join("; "), source.title, year, source.id].filter(Boolean).join(" · ");
+        const container = source["container-title"];
+        const containerTitle = typeof container === "string" ? container.trim() : "";
+        const label = [names.join("; "), source.title, containerTitle, year, source.id].filter(Boolean).join(" · ");
         return { label, value: source.id };
     }).sort((a, b) => a.label.localeCompare(b.label, "en"));
 }

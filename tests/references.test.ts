@@ -30,6 +30,18 @@ const prose = (text: string) => marker("note", { text });
 const render = (body: string) => renderReferences(body, library, "demo");
 
 describe("piano references", () => {
+    it("uses Better CSL JSON citation keys in the picker and rendered notes", () => {
+        const exported = { ...book, id: 42, "citation-key": "zimmerBiography1985" };
+        const sources = readLibrary([exported]);
+        expect(sourceOptions(sources)).toEqual([
+            { label: "Zimmer, Anna · A Biography · 1985 · zimmerBiography1985", value: "zimmerBiography1985" },
+        ]);
+        expect(renderReferences(cite({ source: "zimmerBiography1985" }), sources, "demo")).toContain(
+            "Anna Zimmer, <i>A Biography</i> (1985)",
+        );
+        expect(() => readLibrary([exported, { ...exported, id: 43 }])).toThrow(/Duplicate.*zimmerBiography1985/);
+    });
+
     it("links authorless web titles in notes and the bibliography", () => {
         const sources = readLibrary([{ id: "web", type: "webpage", title: "Piano Studies", URL: "https://example.org/studies" }]);
         const html = renderReferences(cite({ source: "web" }), sources, "demo");
@@ -57,9 +69,11 @@ describe("piano references", () => {
             const markup = editor.toBlock(data);
             expect(editor.fromBlock!(editor.pattern.exec("Here." + markup + " Next.")!)).toEqual(data);
         }
-        expect(sourceOptions(library).find((o) => o.value === "bio")?.label).toContain(
+        const options = sourceOptions(library);
+        expect(options.find((o) => o.value === "bio")?.label).toContain(
             "Zimmer, Anna · A Biography · 1985",
         );
+        expect(options.find((o) => o.value === "paper")?.label).toBe("Trills · Piano Journal · paper");
     });
 
     it("shares numbered notes and a deduplicated bibliography across repertoire entries", () => {

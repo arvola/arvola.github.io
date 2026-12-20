@@ -40,7 +40,7 @@ export function formatNotes(
             const sources = [note, ...note.additional];
             for (const { source } of sources) {
                 if (!library.has(source))
-                    throw new Error(`Unknown Zotero source "${source}". Check the shared CSL JSON export.`);
+                    throw new Error(`Unknown Zotero source "${source}". Check the shared Better CSL JSON export.`);
             }
             engine ??= new CSL.Engine(
                 {

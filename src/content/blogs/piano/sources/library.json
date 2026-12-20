@@ -1,399 +1,58 @@
 [
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/CERR4965",
-		"type": "webpage",
-		"container-title": "Piano Library",
-		"title": "Works by difficulty: Frédéric Chopin",
-		"URL": "https://www.pianolibrary.org/difficulty/chopin/",
-		"accessed": {
-			"date-parts": [
-				[
-					"2026",
-					12,
-					13
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/3W4QVYXY",
-		"type": "book",
-		"edition": "Partitur",
-		"ISBN": "978-0-7390-4753-8",
-		"language": "zxx",
-		"number-of-pages": "1",
-		"publisher": "Alfred",
-		"publisher-place": "Van Nuys",
-		"source": "K10plus ISBN",
-		"title": "14 of his easiest piano selections: a practical performing edition",
-		"title-short": "14 of his easiest piano selections",
-		"author": [
-			{
-				"family": "Chopin",
-				"given": "Frédéric"
-			}
-		],
-		"issued": {
-			"date-parts": [
-				[
-					"1995"
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/39PXU8Z7",
-		"type": "book",
-		"ISBN": "978-1-4950-0073-7",
-		"language": "eng",
-		"note": "OCLC: 1465750607",
-		"publisher": "Editions Salabert",
-		"source": "Open WorldCat",
-		"title": "Complete Preludes and Waltzes for Piano: Ed. Alfred Cortot",
-		"title-short": "Complete Preludes and Waltzes for Piano",
-		"author": [
-			{
-				"family": "Chopin",
-				"given": "Frédéric"
-			},
-			{
-				"family": "Cortot",
-				"given": "Alfred"
-			}
-		],
-		"issued": {
-			"date-parts": [
-				[
-					"2014"
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/DY34XPQZ",
-		"type": "song",
-		"event-place": "Hong Kong",
-		"language": "eng",
-		"note": "Book Title: CHOPIN, F.: Nocturnes (Moravec)\ncollection-title: Naxos Music Library",
-		"publisher": "Naxos Digital Services US Inc.",
-		"source": "i-share-uiu.primo.exlibrisgroup.com",
-		"title": "CHOPIN, F.: Nocturnes (Moravec)",
-		"title-short": "CHOPIN, F.",
-		"author": [
-			{
-				"family": "Chopin",
-				"given": "Fryderyk"
-			},
-			{
-				"literal": "Naxos Digital Services US"
-			}
-		],
-		"issued": {
-			"date-parts": [
-				[
-					"2005"
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/MPBM8VJV",
-		"type": "chapter",
-		"collection-number": "V",
-		"collection-title": "National Edition of the Works of Fryderyk Chopin, Series B",
-		"container-title": "Various Compositions: Nocturnes, Ecossaises, Impromptu in C-sharp Minor, and Others",
-		"edition": "2",
-		"language": "en",
-		"page": "4-18",
-		"publisher": "Foundation for the National Edition and PWM Edition",
-		"publisher-place": "Warsaw",
-		"title": "Source Commentary (Abridged)",
-		"title-short": "Source Commentary to Various Compositions",
-		"URL": "https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/comment.-Various-compositions_2022.pdf",
-		"author": [
-			{
-				"family": "Ekier",
-				"given": "Jan"
-			},
-			{
-				"family": "Kamiński",
-				"given": "Paweł"
-			}
-		],
-		"editor": [
-			{
-				"family": "Ekier",
-				"given": "Jan"
-			},
-			{
-				"family": "Kamiński",
-				"given": "Paweł"
-			},
-			{
-				"family": "Szmyd-Dormus",
-				"given": "Maria"
-			}
-		],
-		"issued": {
-			"date-parts": [
-				[
-					"2006"
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/IJY67547",
-		"type": "book",
-		"abstract": "Adult Piano Adventures is a comprehensive course in reading, playing, and listening to music. With its logical and effective approach to note-reading, Book One gives you the basic skills to play hundreds of melodies by the completion of the book. The enjoyment of familiar songs is a hallmark of Piano Adventures. You will find world-famous classic and popular melodies, as well as folk songs from around the world, jazz and blues favorites, and beloved spirituals. You will learn to play chords and gain an understanding of basic harmony while developing reading skills. -- Publisher.",
-		"call-number": "MT222 .F22A3 2022",
-		"edition": "Enhanced edition",
-		"ISBN": "978-1-61677-302-1",
-		"language": "eng",
-		"publisher": "Faber Piano Adventures",
-		"publisher-place": "Ann Arbor, MI",
-		"source": "i-share-uiu.primo.exlibrisgroup.com",
-		"title": "Adult piano adventures: all-in-one piano course",
-		"title-short": "Adult piano adventures",
-		"author": [
-			{
-				"family": "Faber",
-				"given": "Nancy"
-			}
-		],
-		"contributor": [
-			{
-				"family": "Faber",
-				"given": "Randall"
-			}
-		],
-		"issued": {
-			"date-parts": [
-				[
-					"2022"
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/4BQPVMMJ",
-		"type": "book",
-		"abstract": "(Piano Adventures Supplementary). While nearly every pianist's training includes the renowned exercises of Charles-Louis Hanon, the power and weight of the modern grand requires an updated approach. This unique edition introduces vital pianistic warm-ups and routines that ensure correct gesture and relaxation. The pedagogical sequence omits inefficient and potentially damaging exercises and presents a long-needed pathway for dexterity and gesture that newly advances the virtuoso pianist. * Includes selected exercises from Hanon's The Virtuoso Pianist, Parts 1 and 2 * New transformative warm-ups develop gesture, dexterity, and virtuosity * For students in Levels 3A, 3B, and above",
-		"ISBN": "978-1-61677-738-8",
-		"language": "en",
-		"number-of-pages": "64",
-		"publisher": "Hal Leonard Corporation",
-		"source": "Google Books",
-		"title": "Hanon-Faber: The New Virtuoso Pianist: Selections from Parts 1 and 2",
-		"title-short": "Hanon-Faber",
-		"author": [
-			{
-				"family": "Faber",
-				"given": "Randall"
-			}
-		],
-		"issued": {
-			"date-parts": [
-				[
-					"2017",
-					2,
-					1
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/RGL5DTKI",
-		"type": "book",
-		"abstract": "The most widely used piano technique book ever written, The Virtuoso Pianist was designed to develop agility and strength in all the fingers as well as flexibility of the wrists. Exercises are sequenced so that in each successive exercise, the fingers are rested from the fatigue caused by the previous one. Translated from the original French, this Masterwork edition includes the complete Exercises 1-60 and is clearly engraved for easy reading. Hanon&#39;s original introduction is included. He recommends that a student have at least one year of experience before starting this book. A General MIDI disk is available separately (Item #5715). The disk contains varied styles of accompaniments including pop, classical and jazz for Exercises 1-20.",
-		"ISBN": "978-1-4574-4290-2",
-		"language": "en",
-		"note": "Google-Books-ID: kwmEsGKNI6MC",
-		"number-of-pages": "132",
-		"publisher": "Alfred Music",
-		"source": "Google Books",
-		"title": "The Virtuoso Pianist, Complete",
-		"author": [
-			{
-				"family": "Hanon",
-				"given": "Charles-Louis"
-			},
-			{
-				"family": "Small",
-				"given": "Allan"
-			}
-		]
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/6IDPAKVN",
-		"type": "book",
-		"abstract": "A most impressive 220-page edition of the first volume of &quot;The Well-Tempered Clavier,&quot; these 24 preludes and 24 fugues were painstakingly researched over a period of 10 years, using the most important original manuscript sources.  Baroque scholar Willard A. Palmer&#39;s thorough introduction discusses fugal construction, articulation and other aspects of performance interpretation.  Volume I of &quot;The Well-Tempered Clavier&quot; has been updated with a new &quot;look&quot; to match Volume II.  This essential masterpiece is a &quot;must-have&quot; for all pianists.",
-		"ISBN": "978-1-4574-1828-0",
-		"language": "en",
-		"note": "Google-Books-ID: yZ95L8Xohs0C",
-		"number-of-pages": "228",
-		"publisher": "Alfred Music",
-		"source": "Google Books",
-		"title": "The Well-Tempered Clavier, Volume I",
-		"author": [
-			{
-				"family": "Bach",
-				"given": "Johann Sebastian"
-			},
-			{
-				"family": "Palmer",
-				"given": "Willard A."
-			}
-		],
-		"issued": {
-			"date-parts": [
-				[
-					"2005",
-					5,
-					3
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/N75ZZ4Q6",
-		"type": "webpage",
-		"title": "25 Leichte Etüden, Op.160 (Schytte, Ludvig) - IMSLP",
-		"URL": "https://imslp.org/wiki/25_Leichte_Et%C3%BCden%2C_Op.160_(Schytte%2C_Ludvig)",
-		"accessed": {
-			"date-parts": [
-				[
-					"2026",
-					12,
-					17
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/VIHN48SN",
-		"type": "webpage",
-		"title": "25 Études faciles et progressives, Op.100 (Burgmüller, Friedrich) - IMSLP",
-		"URL": "https://imslp.org/wiki/25_%C3%89tudes_faciles_et_progressives%2C_Op.100_(Burgm%C3%BCller%2C_Friedrich)",
-		"accessed": {
-			"date-parts": [
-				[
-					"2026",
-					12,
-					17
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/N4EES7WS",
-		"type": "book",
-		"abstract": "(Faber Piano Adventures ). Adult Piano Adventures Classics Book 1 celebrates great masterworks of Western music, including symphony themes, opera gems, and classical favorites. The melodies of Bach, Beethoven, Brahms, and other master composers are arranged at just the right level for adult beginners and for those who are returning to the keyboard. Section 1 features piano arrangements with minimal hand position changes, and many selections include an optional duet part. Section 2 introduces the I, IV, and V7 chords in the key of C major, harmonizing themes such as Sibelius's Finlandia, Schubert's The Trout, and Mendelssohn's Spring Song. Section 3 presents the primary chords in the key of G major, with arrangements of Vivaldi's Autumn (from The Four Seasons), Mozart's theme from The Magic Flute, Lizst's Liebestraum, and more.",
-		"ISBN": "978-1-61677-915-3",
-		"language": "en",
-		"note": "Google-Books-ID: 9yHvDwAAQBAJ",
-		"number-of-pages": "80",
-		"publisher": "Hal Leonard Corporation",
-		"source": "Google Books",
-		"title": "Adult Piano Adventures - Classics, Book 1: Symphony Themes, Opera Gems and Classical Favorites",
-		"title-short": "Adult Piano Adventures - Classics, Book 1",
-		"author": [
-			{
-				"family": "Faber",
-				"given": "Nancy"
-			},
-			{
-				"family": "Faber",
-				"given": "Randall"
-			}
-		],
-		"issued": {
-			"date-parts": [
-				[
-					"2016",
-					3,
-					1
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/FRMDLIRP",
-		"type": "webpage",
-		"abstract": "**Open Music Theory** is an open-source, interactive, online",
-		"container-title": "Open Music Theory",
-		"language": "en",
-		"title": "Open Music Theory",
-		"URL": "https://openmusictheory.github.io/",
-		"author": [
-			{
-				"family": "Shaffer",
-				"given": "Kris"
-			},
-			{
-				"family": "Hughes",
-				"given": "Bryn"
-			},
-			{
-				"family": "Moseley",
-				"given": ""
-			}
-		],
-		"accessed": {
-			"date-parts": [
-				[
-					"2026",
-					12,
-					18
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/LSEFP7JH",
-		"type": "book",
-		"language": "en-US",
-		"source": "musictheory.pugetsound.edu",
-		"title": "Music Theory for the 21st-Century Classroom",
-		"URL": "https://musictheory.pugetsound.edu/mt21c/MusicTheory.html",
-		"author": [
-			{
-				"family": "Hutchinson",
-				"given": "Robert"
-			}
-		],
-		"accessed": {
-			"date-parts": [
-				[
-					"2026",
-					12,
-					18
-				]
-			]
-		}
-	},
-	{
-		"id": "http://zotero.org/users/local/Vml7Luwd/items/5SYJTPFJ",
-		"type": "webpage",
-		"abstract": "Learn music theory: 1) Lessons 1-27 = first semester Music Theory I course 2) Lessons 28-47 = second semester Music Theory II course 3) Ask Dr. B About Music...",
-		"container-title": "YouTube",
-		"language": "en",
-		"title": "Dr. B Music Theory",
-		"URL": "http://www.youtube.com/playlist?list=PLw9t0oA3fHkxx1PgYpiXrMUPXaOiwh6KU",
-		"author": [
-			{
-				"family": "Brellochs",
-				"given": "Christopher"
-			}
-		],
-		"accessed": {
-			"date-parts": [
-				[
-					"2026",
-					12,
-					18
-				]
-			]
-		}
-	}
+  {"id":"25EtudesFaciles","accessed":{"date-parts":[["2026",12,18]]},"citation-key":"25EtudesFaciles","title":"25 Études faciles et progressives, Op.100 (Burgmüller, Friedrich) - IMSLP","type":"webpage","URL":"https://imslp.org/wiki/25_%C3%89tudes_faciles_et_progressives%2C_Op.100_(Burgm%C3%BCller%2C_Friedrich)"},
+  {"id":"25LeichteEtuden","accessed":{"date-parts":[["2026",12,18]]},"citation-key":"25LeichteEtuden","title":"25 Leichte Etüden, Op.160 (Schytte, Ludvig) - IMSLP","type":"webpage","URL":"https://imslp.org/wiki/25_Leichte_Et%C3%BCden%2C_Op.160_(Schytte%2C_Ludvig)"},
+  {"id":"bachWellTemperedClavierVolume2005","abstract":"A most impressive 220-page edition of the first volume of &quot;The Well-Tempered Clavier,&quot; these 24 preludes and 24 fugues were painstakingly researched over a period of 10 years, using the most important original manuscript sources.  Baroque scholar Willard A. Palmer&#39;s thorough introduction discusses fugal construction, articulation and other aspects of performance interpretation.  Volume I of &quot;The Well-Tempered Clavier&quot; has been updated with a new &quot;look&quot; to match Volume II.  This essential masterpiece is a &quot;must-have&quot; for all pianists.","author":[{"family":"Bach","given":"Johann Sebastian"},{"family":"Palmer","given":"Willard A."}],"citation-key":"bachWellTemperedClavierVolume2005","ISBN":"978-1-4574-1828-0","issued":{"date-parts":[["2005",5,3]]},"language":"en","number-of-pages":"228","publisher":"Alfred Music","source":"Google Books","title":"The Well-Tempered Clavier, Volume I","type":"book"},
+  {"id":"brellochsDrMusicTheory","abstract":"Learn music theory: 1) Lessons 1-27 = first semester Music Theory I course 2) Lessons 28-47 = second semester Music Theory II course 3) Ask Dr. B About Music...","accessed":{"date-parts":[["2026",12,19]]},"author":[{"family":"Brellochs","given":"Christopher"}],"citation-key":"brellochsDrMusicTheory","container-title":"YouTube","language":"en","title":"Dr. B Music Theory","type":"webpage","URL":"http://www.youtube.com/playlist?list=PLw9t0oA3fHkxx1PgYpiXrMUPXaOiwh6KU"},
+  {"id":"brownChopinIndexHis1972","author":[{"family":"Brown","given":"Maurice J. E."}],"call-number":"ML134.C54 B761972","citation-key":"brownChopinIndexHis1972","edition":"2d, rev. ed.","ISBN":"978-0-306-70500-7","issued":{"date-parts":[["1972"]]},"language":"en","publisher":"Da Capo Press","publisher-place":"New York","source":"i-share-uiu.primo.exlibrisgroup.com","title":"Chopin: an index of his works in chronological order","title-short":"Chopin","type":"book"},
+  {"id":"chopin14HisEasiest1995","author":[{"family":"Chopin","given":"Frédéric"}],"citation-key":"chopin14HisEasiest1995","edition":"Partitur","ISBN":"978-0-7390-4753-8","issued":{"date-parts":[["1995"]]},"language":"zxx","number-of-pages":"1","publisher":"Alfred","publisher-place":"Van Nuys","source":"K10plus ISBN","title":"14 of his easiest piano selections: a practical performing edition","title-short":"14 of his easiest piano selections","type":"book"},
+  {"id":"chopinCHOPINNocturnesMoravec2005","author":[{"family":"Chopin","given":"Fryderyk"},{"literal":"Naxos Digital Services US"}],"citation-key":"chopinCHOPINNocturnesMoravec2005","collection-title":"Naxos Music Library","event-place":"Hong Kong","issued":{"date-parts":[["2005"]]},"language":"en","publisher":"Naxos Digital Services US Inc.","source":"i-share-uiu.primo.exlibrisgroup.com","title":"CHOPIN, F.: Nocturnes (Moravec)","title-short":"CHOPIN, F.","type":"song"},
+  {"id":"chopinCompletePreludesWaltzes2014","author":[{"family":"Chopin","given":"Frédéric"},{"family":"Cortot","given":"Alfred"}],"citation-key":"chopinCompletePreludesWaltzes2014","ISBN":"978-1-4950-0073-7","issued":{"date-parts":[["2014"]]},"language":"en","note":"OCLC: 1465750607","publisher":"Editions Salabert","source":"Open WorldCat","title":"Complete Preludes and Waltzes for Piano: Ed. Alfred Cortot","title-short":"Complete Preludes and Waltzes for Piano","type":"book"},
+  {"id":"chopinGrandeValseBrillante1834","author":[{"family":"Chopin","given":"Frédéric"}],"citation-key":"chopinGrandeValseBrillante1834","edition":"First French edition","issued":{"date-parts":[["1834",6]]},"language":"fr","note":"Plate M.S. 1599","publisher":"Maurice Schlesinger","publisher-place":"Paris","title":"Grande valse brillante pour le piano, op. 18","title-short":"Grande valse brillante, Op. 18","type":"book","URL":"https://gallica.bnf.fr/ark:/12148/btv1b525004214"},
+  {"id":"chopinValseBrillante","archive":"Musée royal de Mariemont","archive_location":"Aut. 1093/4c","author":[{"family":"Chopin","given":"Frédéric"}],"citation-key":"chopinValseBrillante","genre":"Autograph manuscript, Op. 18","language":"fr","title":"Valse brillante","title-short":"Valse brillante, Op. 18","type":"manuscript","URL":"https://chopinonline.ac.uk/ocve/browse/pageview/77898/"},
+  {"id":"ekierSourceCommentary2001","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentary2001","collection-number":"X","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Sonatas","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2001"]]},"language":"en","page":"5–12","publisher":"PWM Edition","title":"Source Commentary","title-short":"Source Commentary to Sonatas","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/sonatas_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged1998","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged1998","collection-number":"IV","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Mazurkas","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["1998"]]},"language":"en","page":"10–28","publisher":"PWM Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Mazurkas (Series A)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2015/03/mazurkas-commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged1999","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged1999","collection-number":"XI","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Waltzes","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["1999"]]},"language":"en","page":"4–12","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Waltzes (Series A)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/waltzes_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2000","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2000","collection-number":"I","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Ballades","edition":"4","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2000"]]},"language":"en","page":"5–12","publisher":"PWM Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Ballades","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/ballades_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2000a","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2000a","collection-number":"II","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Études","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2000"]]},"language":"en","page":"8–24","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Études","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/etudes_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2000b","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2000b","collection-number":"V","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Nocturnes","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2000"]]},"language":"en","page":"8–19","publisher":"PWM Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Nocturnes","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2017/05/nocturnes_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2000c","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2000c","collection-number":"VII","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Preludes","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2000"]]},"language":"en","page":"6–15","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Preludes","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2023/05/preludes_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2000d","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2000d","collection-number":"IX","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Scherzos","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2000"]]},"language":"en","page":"6–12","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Scherzos","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2024/05/comment-Scherzos_11-2023.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2001","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2001","collection-number":"VI","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Polonaises","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2001"]]},"language":"en","page":"6–15","publisher":"PWM Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Polonaises (Series A)","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/polonaises_A_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2001a","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2001a","collection-number":"XIIIa","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Concerto in E minor Op. 11 (for one piano)","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2001"]]},"language":"en","page":"6–15","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concerto in E minor Op. 11 (for one piano)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/07/conc_e_1_piano_commentaries_2021.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2001b","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2001b","collection-number":"XIVb","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Grande Polonaise Op. 22 (version for one piano)","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2001"]]},"language":"en","page":"3–4","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Grande Polonaise Op. 22 (version for one piano)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/Polonaise-op.22_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2001c","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2001c","collection-number":"VIa","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Concerto in E minor Op. 11 (with second piano)","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2001"]]},"language":"en","page":"6–15","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concerto in E minor Op. 11 (with second piano)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2024/05/conc_e_2pianos_commentaries_I_2024.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2002","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2002","collection-number":"XII","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Various Works","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2002"]]},"language":"en","page":"6–20","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Various Works (Series A)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2019/11/various-works_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2002a","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2002a","collection-number":"XIIIb","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Concerto in F minor Op. 21 (for one piano)","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2002"]]},"language":"en","page":"4–15","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concerto in F minor Op. 21 (for one piano)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/07/conc-f-minor_1-piano_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2002b","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2002b","collection-number":"VIb","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Concerto in F minor Op. 21 (with second piano)","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2002"]]},"language":"en","page":"5–15","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concerto in F minor Op. 21 (with second piano)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/07/Conc-f-minor_2-pianos_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2003","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2003","collection-number":"III","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Impromptus","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2003"]]},"language":"en","page":"5–11","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Impromptus","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/Impromptus_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2005","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"},{"family":"Raczkiewicz","given":"Witalis"}],"citation-key":"ekierSourceCommentaryAbridged2005","collection-number":"VIII","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Rondos","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2005"]]},"language":"en","page":"4–12","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Rondos","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/07/rondos_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2005a","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2005a","collection-number":"XVb","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Concerto in E minor Op. 11 Score (historical version)","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2005"]]},"language":"en","page":"6–11","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concerto in E minor Op. 11 Score (historical version)","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/conc_e_historical_score.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2005b","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2005b","collection-number":"XVe","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Concerto in F minor Op. 21 Score (historical version)","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2005"]]},"language":"en","page":"6–9","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concerto in F minor Op. 21 Score (historical version)","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/conc.-f_historical_score.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2005c","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2005c","collection-number":"VIIIa","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Concerto in E minor Op. 11 Score (concert version)","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2005"]]},"language":"en","page":"6–14","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concerto in E minor Op. 11 Score (concert version)","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/conc_e_concertscore_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2005d","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2005d","collection-number":"VIIIb","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Concerto in F minor Op. 21 Score (concert version)","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2005"]]},"language":"en","page":"6–13","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concerto in F minor Op. 21 Score (concert version)","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/conc_f_concertscore_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2006","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2006","collection-number":"V","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Various Compositions: Nocturnes, Ecossaises, Impromptu in C-sharp Minor, and Others","edition":"2","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"},{"family":"Szmyd-Dormus","given":"Maria"}],"issued":{"date-parts":[["2006"]]},"language":"en","page":"4–18","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Various Compositions","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/comment.-Various-compositions_2022.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2006a","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2006a","collection-number":"II","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Polonaises","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2006"]]},"language":"en","page":"6–19","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Polonaises (Series B)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/Polonaises-B_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2007","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2007","collection-number":"I","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Mazurkas","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2007"]]},"language":"en","page":"4–11","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Mazurkas (Series B)","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/mazurkas_B_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2007a","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2007a","collection-number":"III","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Waltzes","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2007"]]},"language":"en","page":"4–19","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Waltzes (Series B)","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/waltzes-B_commentaries_poprawka2020.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2008","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2008","collection-number":"X","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Songs","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2008"]]},"language":"en","page":"6–23","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Songs","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2016/10/songs_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2009","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2009","collection-number":"XVf","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Grande Polonaise Op. 22 Score","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2009"]]},"language":"en","page":"2–3","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Grande Polonaise Op. 22 Score","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/polonaise_op.22_score_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010","collection-number":"XIVa","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Concert Works Opp. 2, 13, 14 (version for one piano)","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"8–22","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concert Works Opp. 2, 13, 14 (version for one piano)","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/conc.works_1_piano_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010a","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010a","collection-number":"XVa","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Variations from Don Giovanni Op. 2. Score","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"2–6","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Variations from Don Giovanni Op. 2. Score","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/variations_op.-2_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010b","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010b","collection-number":"XVc","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Fantasia Op. 13 on Polish Airs. Score","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"2–3","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Fantasia Op. 13 on Polish Airs. Score","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/fantasia_op.13_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010c","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010c","collection-number":"XVd","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Krakowiak Op. 14. Score","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"2–5","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Krakowiak Op. 14. Score","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/krakowiak_op.14_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010d","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010d","collection-number":"XVI","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Works for Piano and Cello","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"5–20","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Works for Piano and Cello","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/Commentaries-cello.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010e","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010e","collection-number":"XVII","collection-title":"National Edition of the Works of Fryderyk Chopin, Series A","container-title":"Piano Trio Op. 8","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"5–11","publisher":"Foundation for the National Edition and PWM Edition","publisher-place":"Warsaw","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Piano Trio Op. 8","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/Trio_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010f","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010f","collection-number":"IV","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Various Works","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"5–10","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Various Works (Series B)","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/various-works_B_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010g","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010g","collection-number":"VII","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Concert Works Opp. 2, 13, 14, 22 (with second piano)","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"9–23","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Concert Works Opp. 2, 13, 14, 22 (with second piano)","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/Conc.Works_2pianos_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010h","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010h","collection-number":"IX","collection-title":"National Edition of the Works of Fryderyk Chopin, Series B","container-title":"Variations in C major for Four Hands, WN 5, and Rondo in C major for Two Pianos, WN 15","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"4–12","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Variations in C major for Four Hands, WN 5, and Rondo in C major for Two Pianos, WN 15","type":"chapter","URL":"https://serwer1374796.home.pl/wp-content/uploads/2013/05/rondo_varations_commentaries.pdf"},
+  {"id":"ekierSourceCommentaryAbridged2010i","author":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"citation-key":"ekierSourceCommentaryAbridged2010i","collection-title":"National Edition of the Works of Fryderyk Chopin","container-title":"Supplement","edition":"1","editor":[{"family":"Ekier","given":"Jan"},{"family":"Kamiński","given":"Paweł"}],"issued":{"date-parts":[["2010"]]},"language":"en","page":"3–12","publisher":"Foundation for the National Edition","title":"Source Commentary (Abridged)","title-short":"Source Commentary to Supplement","type":"chapter","URL":"https://www.chopin-nationaledition.com/wp-content/uploads/2022/07/suplement_commentaries.pdf"},
+  {"id":"faberAdultPianoAdventures2016","abstract":"(Faber Piano Adventures ). Adult Piano Adventures Classics Book 1 celebrates great masterworks of Western music, including symphony themes, opera gems, and classical favorites. The melodies of Bach, Beethoven, Brahms, and other master composers are arranged at just the right level for adult beginners and for those who are returning to the keyboard. Section 1 features piano arrangements with minimal hand position changes, and many selections include an optional duet part. Section 2 introduces the I, IV, and V7 chords in the key of C major, harmonizing themes such as Sibelius's Finlandia, Schubert's The Trout, and Mendelssohn's Spring Song. Section 3 presents the primary chords in the key of G major, with arrangements of Vivaldi's Autumn (from The Four Seasons), Mozart's theme from The Magic Flute, Lizst's Liebestraum, and more.","author":[{"family":"Faber","given":"Nancy"},{"family":"Faber","given":"Randall"}],"citation-key":"faberAdultPianoAdventures2016","ISBN":"978-1-61677-915-3","issued":{"date-parts":[["2016",3,1]]},"language":"en","number-of-pages":"80","publisher":"Hal Leonard Corporation","source":"Google Books","title":"Adult Piano Adventures - Classics, Book 1: Symphony Themes, Opera Gems and Classical Favorites","title-short":"Adult Piano Adventures - Classics, Book 1","type":"book"},
+  {"id":"faberAdultPianoAdventures2022","abstract":"Adult Piano Adventures is a comprehensive course in reading, playing, and listening to music. With its logical and effective approach to note-reading, Book One gives you the basic skills to play hundreds of melodies by the completion of the book. The enjoyment of familiar songs is a hallmark of Piano Adventures. You will find world-famous classic and popular melodies, as well as folk songs from around the world, jazz and blues favorites, and beloved spirituals. You will learn to play chords and gain an understanding of basic harmony while developing reading skills. -- Publisher.","author":[{"family":"Faber","given":"Nancy"}],"call-number":"MT222 .F22A3 2022","citation-key":"faberAdultPianoAdventures2022","contributor":[{"family":"Faber","given":"Randall"}],"edition":"Enhanced edition","ISBN":"978-1-61677-302-1","issued":{"date-parts":[["2022"]]},"language":"en","publisher":"Faber Piano Adventures","publisher-place":"Ann Arbor, MI","source":"i-share-uiu.primo.exlibrisgroup.com","title":"Adult piano adventures: all-in-one piano course","title-short":"Adult piano adventures","type":"book"},
+  {"id":"faberHanonFaberNewVirtuoso2017","abstract":"(Piano Adventures Supplementary). While nearly every pianist's training includes the renowned exercises of Charles-Louis Hanon, the power and weight of the modern grand requires an updated approach. This unique edition introduces vital pianistic warm-ups and routines that ensure correct gesture and relaxation. The pedagogical sequence omits inefficient and potentially damaging exercises and presents a long-needed pathway for dexterity and gesture that newly advances the virtuoso pianist. * Includes selected exercises from Hanon's The Virtuoso Pianist, Parts 1 and 2 * New transformative warm-ups develop gesture, dexterity, and virtuosity * For students in Levels 3A, 3B, and above","author":[{"family":"Faber","given":"Randall"}],"citation-key":"faberHanonFaberNewVirtuoso2017","ISBN":"978-1-61677-738-8","issued":{"date-parts":[["2017",2,1]]},"language":"en","number-of-pages":"64","publisher":"Hal Leonard Corporation","source":"Google Books","title":"Hanon-Faber: The New Virtuoso Pianist: Selections from Parts 1 and 2","title-short":"Hanon-Faber","type":"book"},
+  {"id":"hanonVirtuosoPianistComplete","abstract":"The most widely used piano technique book ever written, The Virtuoso Pianist was designed to develop agility and strength in all the fingers as well as flexibility of the wrists. Exercises are sequenced so that in each successive exercise, the fingers are rested from the fatigue caused by the previous one. Translated from the original French, this Masterwork edition includes the complete Exercises 1-60 and is clearly engraved for easy reading. Hanon&#39;s original introduction is included. He recommends that a student have at least one year of experience before starting this book. A General MIDI disk is available separately (Item #5715). The disk contains varied styles of accompaniments including pop, classical and jazz for Exercises 1-20.","author":[{"family":"Hanon","given":"Charles-Louis"},{"family":"Small","given":"Allan"}],"citation-key":"hanonVirtuosoPianistComplete","ISBN":"978-1-4574-4290-2","language":"en","number-of-pages":"132","publisher":"Alfred Music","source":"Google Books","title":"The Virtuoso Pianist, Complete","type":"book"},
+  {"id":"hutchinsonMusicTheory21stCentury","accessed":{"date-parts":[["2026",12,19]]},"author":[{"family":"Hutchinson","given":"Robert"}],"citation-key":"hutchinsonMusicTheory21stCentury","language":"en-US","source":"musictheory.pugetsound.edu","title":"Music Theory for the 21st-Century Classroom","type":"book","URL":"https://musictheory.pugetsound.edu/mt21c/MusicTheory.html"},
+  {"id":"IntroductionPolonaiseBrillante","accessed":{"date-parts":[["2026",12,20]]},"citation-key":"IntroductionPolonaiseBrillante","title":"Introduction et polonaise brillante, Op.3 (Chopin, Frédéric) - IMSLP","type":"webpage","URL":"https://imslp.org/wiki/Introduction_et_polonaise_brillante,_Op.3_(Chopin,_Fr%C3%A9d%C3%A9ric)"},
+  {"id":"shafferOpenMusicTheory","abstract":"**Open Music Theory** is an open-source, interactive, online","accessed":{"date-parts":[["2026",12,19]]},"author":[{"family":"Shaffer","given":"Kris"},{"family":"Hughes","given":"Bryn"},{"family":"Moseley","given":""}],"citation-key":"shafferOpenMusicTheory","container-title":"Open Music Theory","language":"en","title":"Open Music Theory","type":"webpage","URL":"https://openmusictheory.github.io/"},
+  {"id":"WorksCFEOChopin","accessed":{"date-parts":[["2026",12,20]]},"citation-key":"WorksCFEOChopin","title":"Introduction and Polonaise for Piano and Cello Op. 3 | Chopin Online","type":"webpage","URL":"https://chopinonline.ac.uk/cfeo/browse/source/18209/"},
+  {"id":"WorksDifficultyFrederic","accessed":{"date-parts":[["2026",12,13]]},"citation-key":"WorksDifficultyFrederic","container-title":"Piano Library","title":"Works by difficulty: Frédéric Chopin","type":"webpage","URL":"https://www.pianolibrary.org/difficulty/chopin/"}
 ]
