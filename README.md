@@ -1,6 +1,6 @@
 # Arvola Home
 
-This is a simple homepage for [arvola.com](https://arvola.com), with links to some stuff.
+This is both a homepage and two blogs.
 
 It is largely written from scratch:
 
@@ -17,83 +17,18 @@ It is largely written from scratch:
 
 The site is built with [Astro](https://astro.build/). The links live in
 [`src/content/home/links.yml`](./src/content/home/links.yml) as categories with their links, and they are rendered
-into the page at build time. The build fails with a description of the problem if the file doesn't match the schema
-in [`src/lib/links.ts`](./src/lib/links.ts).
-
-I wanted it to be simple for my wife to edit the links as well, so the file is set up to be edited with
+into the page at build time. The file is set up to be edited with
 [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
-
-## Editing the site
-
-Open [the site editor](https://arvola.com/admin/) and choose **Sign in with GitHub**. Each editor uses their own GitHub account and authorizes the app on first sign-in.
-
-- Choose **Home page → Links** to add, rename or reorder categories and links.
-- Choose **Woodworking blog** to write a post. Use **Figure** for a single photo or **Gallery** for a group. Keep **Draft** checked to keep a saved post off the public blog.
-
-Saving a change in the live CMS commits it directly to `main`. GitHub Actions tests and builds the site, then deploys it to Pages. Check the [deployment workflow](https://github.com/arvola/arvola.github.io/actions/workflows/gh-pages.yaml) to see when the change is live.
-
-## Piano repertoire
-
-Open **Piano settings → Repertoire** to add, reorder or update compositions. Each piece has a
-permanent ID, title with key, optional catalogue number and progress setting. Choose **Catalogue only**
-for a piece you want to list without marking it as **Working on** or **Learned**.
-
-In a piano post, use **Insert → Composition** to search for a work. Choose **Full**, **Short**,
-**Catalogue only** or **Custom** wording. The title is used if the catalogue number or custom wording
-is blank. Turn off **Link to repertoire** for plain text, for example on repeat mentions.
-Each mentioned piece automatically appears once in the post header and links back to the post from
-the repertoire, even when the inline link is off. Use the post's **Compositions** field for additional
-pieces or to put selected works first. Keep IDs unchanged when renaming a work.
-
-The starting catalogue covers op. 1–74, the WN sequence through 65, and further unnumbered works.
-Sets have individual entries, while movements and alternative editions share their parent work.
-The catalogue excludes lost works and does not attempt to list every sketch or disputed attribution.
-Cross-checks include the [Chopin catalogue](https://www.chopin.pl/alphabetic_list_of_works.en.html),
-[National Edition numbering](https://en.wikipedia.org/wiki/Chopin_National_Edition#Catalogue_(WN)),
-[work and edition concordances](https://en.wikipedia.org/wiki/List_of_compositions_by_Fr%C3%A9d%C3%A9ric_Chopin)
-and [the Morgan manuscript](https://www.themorgan.org/press/2024/chopin-manuscript).
-Mazurka numbering differs between editions, particularly opp. 6–7, 33 and 41. Check the key too.
 
 ## Piano references
 
 1. Export the shared collection from Zotero as **Better CSL JSON** using Better BibTeX.
    Include all previously cited items and keep their exported citation keys stable across updates.
    Check for private metadata before uploading to the public repository.
-2. Open **Piano settings → Reference library**. Upload the JSON file, select it and save.
+2. Open **Piano settings -> Reference library**. Upload the JSON file, select it and save.
    Wait for deployment and reload the editor. Each new export replaces the active collection.
-3. In **Piano blog**, place the cursor after punctuation and use **Insert → Citation**.
-   Choose a source by author, title or year. Enter the locator without a page or measure label
-   (e.g. `17–24`), or choose **custom** and supply the full locator. Use **Additional sources**
-   for more works in the same note. Use **Insert → Note** for prose with inline formatting.
-4. Open **Preview** to check the notes and bibliography. A missing citation key will prevent deployment.
-   Restore the source in the export or correct its citation in the affected article.
 
-The initial export is `src/content/blogs/piano/sources/library.json`. Uploading a replacement sets the active
-filename in `src/content/blogs/piano/reference-settings.json`. Astro and the preview
+Astro and the preview
 use citeproc-js with local copies of [Chicago 18th edition, notes and bibliography](https://github.com/citation-style-language/styles/blob/master/chicago-notes-bibliography.csl)
 and the [US English locale](https://github.com/citation-style-language/locales/blob/master/locales-en-US.xml).
 Both files retain their contributor credits and [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) license.
-
-## Setting up GitHub sign-in
-
-The site owner configures authentication once for both editors.
-
-1. Follow **Deploy to Cloudflare** in the [Sveltia CMS Authenticator repository](https://github.com/sveltia/sveltia-cms-auth). Open the deployed Worker in Cloudflare and copy its HTTPS origin, such as `https://sveltia-cms-auth.<your-subdomain>.workers.dev`.
-2. [Register a GitHub OAuth App](https://github.com/settings/applications/new). Give it a recognizable name such as **Arvola site editor**, set the homepage URL to `https://arvola.com`, and set the authorization callback URL to the Worker origin followed by `/callback`. Register the app, copy its Client ID and generate a client secret.
-3. In the Worker's **Settings → Variables and Secrets**, set `GITHUB_CLIENT_ID` to the Client ID, store `GITHUB_CLIENT_SECRET` as a secret, and set `ALLOWED_DOMAINS` to `arvola.com`. Save and deploy the Worker.
-4. In the site repository, open **Settings → Secrets and variables → Actions → Variables**. Create the repository variable `PUBLIC_CMS_AUTH_URL` with the Worker origin alone (omit `/callback`). The Pages build uses this public value for `backend.base_url` in [the CMS config](./src/admin/config.ts). Run **Deploy static content to Pages** from the Actions tab to rebuild with the new value.
-5. Under **Settings → Collaborators**, invite the second editor by GitHub username. Have them accept the invitation so their account has write access to the repository. Both accounts need permission to commit content directly to `main`.
-
-## Editing a local checkout
-
-With Node.js 26 installed, run `npm ci` and `npm run dev` from the repository root. Open `/admin/` on the local URL printed by Astro in desktop Chrome or Edge. Choose **Work with Local Repository**, select the repository root and allow read/write access. This mode saves edits into the checkout without GitHub sign-in. Preview them on the local site, then commit and push when ready to publish.
-
-## Graphic
-
-The landscape with the kitty is drawn with canvas, and I would like to add more dynamic elements to it:
-
-- Show the weather, such as animated rain or snow.
-- Add flowers appropriate for the season that we grow in our yard.
-- Christmas? Eclipses? Comets? Meteor showers?
-
-If I have the time and inspiration, incorporating some kind of game would also be fun.
