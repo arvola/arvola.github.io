@@ -61,6 +61,24 @@
 </html>
 
 <style is:global>
+    /* Give Sveltia's 24px drag target and pane swap button their own space
+       so neither overlaps the scrollbar in the first pane. */
+    .content-area:has(> .swap-button) {
+        --sui-resizable-handle-size: 24px;
+    }
+
+    /* Sveltia keeps visited rows mounted. Skip offscreen rendering when menus
+       open, retaining measured heights so the scroll position stays stable. */
+    [data-key-path="works"] .item-wrapper > .item {
+        content-visibility: auto;
+        contain-intrinsic-block-size: auto 60px;
+    }
+
+    [data-key-path="works"] [data-lazy-key-path] > .subsection {
+        content-visibility: auto;
+        contain-intrinsic-block-size: auto 400px;
+    }
+
     .alternative-sign-in {
         padding: 8px;
         background: transparent;

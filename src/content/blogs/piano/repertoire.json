@@ -370,7 +370,7 @@
       "title": "Scherzo in B minor",
       "catalogue": "op. 20",
       "tags": [],
-      "notes": "Often referred to as Scherzo No. 1<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2271%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
+      "notes": "Also known as Scherzo No. 1<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2271%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op20"
     },
@@ -398,7 +398,7 @@
       "title": "Ballade in G minor",
       "catalogue": "op. 23",
       "tags": [],
-      "notes": "Often referred to as Ballade No. 1.",
+      "notes": "Also known as Ballade No. 1.",
       "status": "listed",
       "id": "chopin-op23"
     },
@@ -755,10 +755,10 @@
       "id": "chopin-op28-24"
     },
     {
-      "title": "Impromptu No. 1 in A flat major",
+      "title": "Impromptu in A flat major",
       "catalogue": "op. 29",
       "tags": [],
-      "notes": "",
+      "notes": "Also known as _Impromptu No. 1_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22115%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>_._",
       "status": "listed",
       "id": "chopin-op29"
     },
@@ -795,10 +795,10 @@
       "id": "chopin-op30-4"
     },
     {
-      "title": "Scherzo No. 2 in B flat minor",
+      "title": "Scherzo in B flat minor",
       "catalogue": "op. 31",
       "tags": [],
-      "notes": "",
+      "notes": "Also known as _Scherzo No. 2_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22116%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op31"
     },
@@ -827,20 +827,20 @@
       "id": "chopin-op33-1"
     },
     {
-      "title": "Mazurka in D major",
+      "title": "Mazurka in C major",
       "catalogue": "op. 33, no. 2",
       "tags": [],
-      "notes": "",
-      "status": "listed",
-      "id": "chopin-op33-2"
-    },
-    {
-      "title": "Mazurka in C major",
-      "catalogue": "op. 33, no. 3",
-      "tags": [],
-      "notes": "",
+      "notes": "The manuscript order places this Mazurka in C major as no. 2, thought the first German edition had it as no. 3<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2216%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged1998%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op33-3"
+    },
+    {
+      "title": "Mazurka in D major",
+      "catalogue": "op. 33, no. 3",
+      "tags": [],
+      "notes": "The manuscript order places this Mazurka in D major as no. 3, thought the first German edition had it as no. 2<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%2216%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22ekierSourceCommentaryAbridged1998%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
+      "status": "listed",
+      "id": "chopin-op33-2"
     },
     {
       "title": "Mazurka in B minor",
@@ -883,10 +883,10 @@
       "id": "chopin-op35"
     },
     {
-      "title": "Impromptu No. 2 in F sharp major",
+      "title": "Impromptu in F sharp major",
       "catalogue": "op. 36",
       "tags": [],
-      "notes": "",
+      "notes": "Also known as _Impromptu No. 2_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22131%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op36"
     },
@@ -910,15 +910,15 @@
       "title": "Ballade in F major",
       "catalogue": "op. 38",
       "tags": [],
-      "notes": "Often referred to as Ballade No. 2.",
+      "notes": "Also known as Ballade No. 2<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22104%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op38"
     },
     {
-      "title": "Scherzo No. 3 in C sharp minor",
+      "title": "Scherzo in C sharp minor",
       "catalogue": "op. 39",
       "tags": [],
-      "notes": "",
+      "notes": "Unlike the other scherzos, Brown gives no number<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22128%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>. Published in the French first edition as _3ᵐᵉ Scherzo pour le piano_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22chopin3meScherzoPour1840%22%2C%22suffix%22%3A%22%22%7D\"></span> (Scherzo No. 3 for piano).",
       "status": "listed",
       "id": "chopin-op39"
     },
@@ -1014,7 +1014,7 @@
       "title": "Ballade in A flat major",
       "catalogue": "op. 47",
       "tags": [],
-      "notes": "Often referred to as Ballade No. 3.",
+      "notes": "Also known as _Ballade No. 3_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22139%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op47"
     },
@@ -1147,10 +1147,10 @@
       "id": "chopin-op57"
     },
     {
-      "title": "Piano Sonata No. 3 in B minor",
+      "title": "Sonata in B minor",
       "catalogue": "op. 58",
       "tags": [],
-      "notes": "",
+      "notes": "Also known as _Sonata No. 2_<span data-piano-citation=\"v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22159%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22brownChopinIndexHis1972%22%2C%22suffix%22%3A%22%22%7D\"></span>.",
       "status": "listed",
       "id": "chopin-op58"
     },
@@ -1259,12 +1259,12 @@
       "id": "chopin-op64-3"
     },
     {
-      "title": "Cello Sonata in G minor",
+      "title": "Sonata in G minor",
       "catalogue": "op. 65",
       "tags": [
         "Chamber music"
       ],
-      "notes": "",
+      "notes": "Piano and cello.",
       "status": "listed",
       "id": "chopin-op65"
     },
@@ -1355,7 +1355,7 @@
         "Posthumous",
         "Reconstruction"
       ],
-      "notes": "Survives as a difficult working sketch; the National Edition prints an editorial reconstruction.",
+      "notes": "",
       "status": "listed",
       "id": "chopin-op68-4"
     },
