@@ -23,7 +23,7 @@ interface Props {
 const { blog, post } = Astro.props;
 const { Content } = await render(post);
 ---
-<BlogLayout blog={blog} section="latest" title={post.data.title} description={post.data.summary}>
+<BlogLayout blog={blog} section="latest" title={post.data.title} description={post.data.summary} type="article">
     <article class="post">
         <header class="post-header">
             <h1>{post.data.title}</h1>

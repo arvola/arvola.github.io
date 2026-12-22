@@ -16,8 +16,11 @@ import { citationComponent, noteComponent } from "./components/references";
 import { compositionComponent } from "./components/composition";
 import { buildCmsConfig } from "./config.ts";
 import { trackCitationDialog } from "./citation-focus.ts";
+import { revealListItemField } from "./list-reveal.ts";
 
 document.addEventListener("focusin", trackCitationDialog);
+// Registered before Sveltia's own listener, which it adds once the editor mounts
+window.addEventListener("message", revealListItemField);
 CMS.registerEditorComponent(figureComponent);
 CMS.registerEditorComponent(galleryComponent);
 CMS.registerEditorComponent(citationComponent);

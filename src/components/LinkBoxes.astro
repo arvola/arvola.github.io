@@ -12,7 +12,7 @@ const categories = loadLinks();
                 <span class="category-icon" aria-hidden="true"><Fragment set:html={categoryIcon(cat.icon)} /></span>
                 <h3 id={`cat-${catIndex}`}>{cat.title}</h3>
             </header>
-            <ul class="bookmark-list">
+            <ul class="bookmark-list" role="list">
                 {cat.links.map((link) => (
                     <li>
                         <a class="bookmark-row" href={link.url}>

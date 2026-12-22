@@ -6,7 +6,8 @@
     "scripts": {
         "dev": "astro dev",
         "host-dev": "astro dev --host",
-        "build": "astro sync && tsc && astro build",
+        "check": "astro check",
+        "build": "npm run check && astro build",
         "preview": "npm run build && astro preview",
         "test": "vitest run"
     },
@@ -17,12 +18,13 @@
         "simplex-noise": "^4.0.3"
     },
     "devDependencies": {
+        "@astrojs/check": "^0.9.12",
         "@types/node": "^26.6.11",
         "astro": "^7.4.14",
         "postcss-nested": "^9.0.1",
         "prettier": "^3.10.2",
         "satteri": "^0.11.7",
-        "typescript": "^7.0.2",
+        "typescript": "^6.0.3",
         "vitest": "^5.1.2",
         "yaml": "^2.9.1"
     }

@@ -117,8 +117,8 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
         count.value = query ? String(matches) : "";
         empty.hidden = matches > 0;
     }
-    function revealTarget() {
-        const target = document.getElementById(location.hash.slice(1));
+    function revealTarget(hash: string) {
+        const target = document.getElementById(hash.slice(1));
         if (!target?.closest(".works > li[hidden]")) return;
         filters.querySelector<HTMLInputElement>('[value="all"]')!.checked = true;
         search.value = "";
@@ -128,11 +128,18 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
     search.parentElement!.hidden = false;
     filters.addEventListener("change", filter);
     search.addEventListener("input", filter);
-    window.addEventListener("hashchange", revealTarget);
-    root.querySelector(".piano-intro")?.addEventListener("click", revealTarget);
+    window.addEventListener("hashchange", () => revealTarget(location.hash));
+    root.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const link = event.target instanceof Element
+            ? event.target.closest<HTMLAnchorElement>('a[href^="#"]')
+            : null;
+        if (link) revealTarget(link.hash);
+    });
     window.addEventListener("pageshow", () => {
         filter();
-        revealTarget();
+        revealTarget(location.hash);
     });
     filter();
 </script>
