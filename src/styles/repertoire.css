@@ -1,0 +1,115 @@
+.repertoire {
+    .works {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .works > li {
+        border-block-start: 1px solid var(--border);
+        padding-block: 1.25rem;
+    }
+
+    .piece {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) fit-content(40%);
+        align-items: baseline;
+        gap: 0.25rem 1rem;
+    }
+
+    .piece h2 {
+        margin: 0;
+        font: 400 1.375rem/1.3 var(--font-editorial);
+        overflow-wrap: anywhere;
+    }
+
+    .details {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-block-start: 8px;
+    }
+
+    .number {
+        text-align: end;
+        overflow-wrap: anywhere;
+        color: var(--text-muted);
+        font: 400 18px/1.4 var(--font-editorial);
+    }
+
+    .progress {
+        flex: none;
+        margin-inline-start: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font: 600 16px/1.25 var(--font-ui);
+        background: var(--status-bg);
+        color: var(--status-fg);
+    }
+
+    [data-status="learned"] {
+        --status-bg: #DFEDE0;
+        --status-fg: #315B43;
+    }
+
+    [data-status="working"] {
+        --status-bg: #EDDDE7;
+        --status-fg: #713A63;
+    }
+
+    [data-time="evening"] & [data-status="learned"] {
+        --status-bg: #34483E;
+        --status-fg: #B9D9BE;
+    }
+
+    [data-time="evening"] & [data-status="working"] {
+        --status-bg: #594253;
+        --status-fg: #E4B4C5;
+    }
+
+    [data-time="night"] & [data-status="learned"] {
+        --status-bg: #283F3B;
+        --status-fg: #A8D6C4;
+    }
+
+    [data-time="night"] & [data-status="working"] {
+        --status-bg: #353C59;
+        --status-fg: #C5CFF2;
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+        color: var(--text-muted);
+        font: 400 0.8125rem/1.5 var(--font-ui);
+    }
+
+    .tags li {
+        border: 1px solid var(--border);
+        border-radius: 0.25rem;
+        padding-inline: 0.4rem;
+    }
+
+    .notes {
+        margin-block-start: 0.6rem;
+        font: 400 1rem/1.5 var(--font-editorial);
+        overflow-wrap: anywhere;
+    }
+
+    .notes > :first-child {
+        margin-block-start: 0;
+    }
+
+    .notes > :last-child {
+        margin-block-end: 0;
+    }
+}

@@ -7,6 +7,9 @@ import previewStyles from "./blog-preview.css?inline";
 import { blogPreview } from "./blog-preview.ts";
 import linksPreviewStyles from "./links-preview.css?inline";
 import { linksPreview } from "./links-preview.ts";
+import repertoireStyles from "../styles/repertoire.css?inline";
+import repertoirePreviewStyles from "./repertoire-preview.css?inline";
+import { repertoirePreview } from "./repertoire-preview.ts";
 import { figureComponent } from "./components/figure.ts";
 import { galleryComponent } from "./components/gallery.ts";
 import { citationComponent, noteComponent } from "./components/references";
@@ -33,4 +36,10 @@ CMS.registerPreviewStyle([themeStyles, linksPreviewStyles].join("\n"), {
     file: "links",
 });
 CMS.registerPreviewTemplate("links", linksPreview);
+CMS.registerPreviewStyle([themeStyles, blogStyles, repertoireStyles, previewStyles, repertoirePreviewStyles].join("\n"), {
+    raw: true,
+    collection: "piano-settings",
+    file: "repertoire",
+});
+CMS.registerPreviewTemplate("repertoire", repertoirePreview);
 await CMS.init({ config: buildCmsConfig() });
