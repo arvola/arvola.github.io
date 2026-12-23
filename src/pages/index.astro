@@ -1,113 +1,108 @@
 ---
-import ThemeHead from "../components/ThemeHead.astro";
 import PageMetadata from "../components/PageMetadata.astro";
 import TimeSelector from "../components/TimeSelector.astro";
 import Wordmark from "../components/Wordmark.astro";
-import BlogNav from "../components/BlogNav.astro";
+import BlogDirectory from "../components/BlogDirectory.astro";
 import LinkBoxes from "../components/LinkBoxes.astro";
 import kitty from "../img/kitty.svg";
 ---
+
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8"/>
-    <ThemeHead/>
-    <link rel="manifest" href="/site.webmanifest"/>
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"/>
-    <meta name="msapplication-TileColor" content="#00aba9"/>
-    <meta name="theme-color" content="#ffffff"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <PageMetadata
-        title="Arvola Home"
-        description="Mikael Arvola’s home page, with journals on woodworking and learning Chopin, and a collection of bookmarks."
-    />
-</head>
-<body>
-<header>
-    <div id="header-wrap">
-        <div class="landscape-frame">
-            <figure class="landscape-figure">
-                <div id="header">
-                    <canvas id="header-canvas" role="img" aria-label="Whimsical landscape in storybook style"></canvas>
-                    <canvas id="ground-canvas" aria-hidden="true"></canvas>
-                    <canvas id="sprites" aria-hidden="true"></canvas>
-                    <canvas id="overlay-canvas" aria-hidden="true"></canvas>
-                </div>
-                <figcaption id="scene-caption"></figcaption>
-            </figure>
-            <div id="header-controls">
-                <TimeSelector label="Time of day for the landscape illustration"/>
-                <div class="weather-wrap control-box">
-                    <label for="weather-select" id="weather-label">
-                        <svg id="weather-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                             viewBox="0 0 24 24" aria-hidden="true">
-                            <g id="clouds_fill" fill="none" fill-rule="evenodd">
-                                <path d="M24 0v24H0V0h24ZM12.594 23.258l-.012.002-.071.035-.02.004-.014-.004-.071-.036c-.01-.003-.019 0-.024.006l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.016-.018Zm.264-.113-.014.002-.184.093-.01.01-.003.011.018.43.005.012.008.008.201.092c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.003-.011.018-.43-.003-.012-.01-.01-.184-.092Z"/>
-                                <path fill="currentColor"
-                                      d="M7.91 6.91a5.501 5.501 0 0 1 10.267.23 5.001 5.001 0 0 1 .525 9.562A5.001 5.001 0 0 1 14 20H6.36a4.36 4.36 0 0 1-1.852-8.308A5.502 5.502 0 0 1 7.911 6.91Zm2.615-.385a5.504 5.504 0 0 1 4.652 3.614 5.005 5.005 0 0 1 3.772 4.142 3 3 0 0 0-1.653-5.267 1 1 0 0 1-.88-.778 3.502 3.502 0 0 0-5.89-1.711Z"/>
-                            </g>
-                        </svg>
-                        <span class="sr-only">Weather</span>
-                    </label>
-                    <select name="weather" id="weather-select">
-                        <option value="clear">Clear</option>
-                        <option value="cloudy">Cloudy</option>
-                        <option value="overcast">Overcast</option>
-                        <option value="rain">Rain</option>
-                    </select>
+    <head>
+        <PageMetadata
+            themeColor="#ffffff"
+            title="Arvola Home"
+            description="Mikael Arvola’s home page, with journals on woodworking and learning Chopin, and a collection of bookmarks."
+        />
+    </head>
+    <body>
+        <header>
+            <div id="header-wrap">
+                <div class="landscape-frame">
+                    <figure class="landscape-figure">
+                        <div id="header">
+                            <canvas
+                                id="header-canvas"
+                                role="img"
+                                aria-label="Whimsical landscape in storybook style"
+                            ></canvas>
+                            <canvas id="ground-canvas" aria-hidden="true"></canvas>
+                            <canvas id="sprites" aria-hidden="true"></canvas>
+                            <canvas id="overlay-canvas" aria-hidden="true"></canvas>
+                        </div>
+                        <figcaption id="scene-caption"></figcaption>
+                    </figure>
+                    <div id="header-controls">
+                        <TimeSelector label="Time of day for the landscape illustration" />
+                        <div class="weather-wrap control-box">
+                            <label for="weather-select" id="weather-label">
+                                <svg
+                                    id="weather-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <g id="clouds_fill" fill="none" fill-rule="evenodd">
+                                        <path d="M24 0v24H0V0h24ZM12.594 23.258l-.012.002-.071.035-.02.004-.014-.004-.071-.036c-.01-.003-.019 0-.024.006l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.016-.018Zm.264-.113-.014.002-.184.093-.01.01-.003.011.018.43.005.012.008.008.201.092c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.003-.011.018-.43-.003-.012-.01-.01-.184-.092Z" />
+                                        <path
+                                            fill="currentColor"
+                                            d="M7.91 6.91a5.501 5.501 0 0 1 10.267.23 5.001 5.001 0 0 1 .525 9.562A5.001 5.001 0 0 1 14 20H6.36a4.36 4.36 0 0 1-1.852-8.308A5.502 5.502 0 0 1 7.911 6.91Zm2.615-.385a5.504 5.504 0 0 1 4.652 3.614 5.005 5.005 0 0 1 3.772 4.142 3 3 0 0 0-1.653-5.267 1 1 0 0 1-.88-.778 3.502 3.502 0 0 0-5.89-1.711Z"
+                                        />
+                                    </g>
+                                </svg>
+                                <span class="sr-only">Weather</span>
+                            </label>
+                            <select name="weather" id="weather-select">
+                                <option value="clear">Clear</option>
+                                <option value="cloudy">Cloudy</option>
+                                <option value="overcast">Overcast</option>
+                                <option value="rain">Rain</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </div>
+            <button type="button" id="kitty" aria-pressed="false" aria-describedby="kitty-instructions">
+                <img src={kitty.src} alt="Hand-drawn cat floating in the weather scene" draggable="false" />
+            </button>
+            <span id="kitty-instructions" class="sr-only">
+                Use arrow keys to move, Home to reset, or activate to pick up and place.
+            </span>
+            <span id="kitty-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+        </header>
+
+        <div id="app">
+            <h1 class="wordmark">
+                <Wordmark subtitle="HOME" />
+            </h1>
+
+            <BlogDirectory />
+            <main>
+                <LinkBoxes />
+            </main>
         </div>
-    </div>
-    <button
-        type="button"
-        id="kitty"
-        aria-pressed="false"
-        aria-describedby="kitty-instructions"
-    >
-        <img src={kitty.src} alt="Hand-drawn cat floating in the weather scene" draggable="false"/>
-    </button>
-    <span id="kitty-instructions" class="sr-only">
-        Use arrow keys to move, Home to reset, or activate to pick up and place.
-    </span>
-    <span id="kitty-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
-</header>
+        <footer id="footer">
+            <p>
+                &#169; 2026 Mikael Arvola. All graphics crafted by Mikael Arvola, except the icons by
+                <a href="https://www.mingcute.com/">MingCute</a>.
+            </p>
+            <p>
+                <a href="https://github.com/arvola/arvola.github.io">Source Code</a>. The only production library used
+                is
+                <a href="https://www.npmjs.com/package/simplex-noise">simplex-noise</a>. The site is built with
+                <a href="https://astro.build/">Astro</a>, and the content is edited with
+                <a href="https://github.com/sveltia/sveltia-cms">Sveltia CMS</a>.
+            </p>
+            <p>
+                <a href="/admin/">Admin</a>
+            </p>
+        </footer>
 
-<div id="app">
-    <h1 class="wordmark">
-        <Wordmark subtitle="HOME"/>
-    </h1>
-
-    <BlogNav/>
-    <main>
-        <LinkBoxes/>
-    </main>
-</div>
-<footer id="footer">
-    <p>
-        &#169; 2026 Mikael Arvola. All graphics crafted by Mikael
-        Arvola, except the icons by
-        <a href="https://www.mingcute.com/">MingCute</a>.
-    </p>
-    <p>
-        <a
-                href="https://github.com/arvola/arvola.github.io"
-        >Source Code</a
-        >. The only production library used is
-        <a
-                href="https://www.npmjs.com/package/simplex-noise"
-        >simplex-noise</a
-        >. The site is built with
-        <a href="https://astro.build/">Astro</a>, and the content is edited with
-        <a href="https://github.com/sveltia/sveltia-cms">Sveltia CMS</a>.
-    </p>
-    <p>
-        <a href="/admin/">Admin</a>
-    </p>
-</footer>
-
-<script>
-    import "../main.ts";
-</script>
-</body>
+        <script>
+            import "../main.ts";
+        </script>
+    </body>
 </html>

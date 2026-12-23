@@ -1,6 +1,6 @@
-import { LayerSpec, SpecDrawingFunc } from "./base.ts";
+import type { LayerSpec, SpecDrawingFunc } from "./base.ts";
 import { noise } from "../../graphics.ts";
-import { addColorStops, ColorSpec } from "../color.ts";
+import { addColorStops, type ColorSpec } from "../color.ts";
 
 export interface RainSpec extends LayerSpec {
     type: "rain";
@@ -9,10 +9,7 @@ export interface RainSpec extends LayerSpec {
     threshold?: number;
 }
 
-export const drawRain: SpecDrawingFunc<RainSpec> = async (
-    spec,
-    { ctx, c, width, height },
-) => {
+export const drawRain: SpecDrawingFunc<RainSpec> = async (spec, { ctx, c, width, height }) => {
     const gradient = ctx.createLinearGradient(0, 0, 0, 10);
     addColorStops(gradient, spec.colors, c);
 
@@ -24,11 +21,11 @@ export const drawRain: SpecDrawingFunc<RainSpec> = async (
     const threshold = spec.threshold || 0.71;
     const negativeThreshold = threshold * -1;
 
-    for (let x = 1; x < width; ) {
-        for (let y = 1; y < height - 20; ) {
+    for (let x = 1; x < width;) {
+        for (let y = 1; y < height - 20;) {
             // Combining two layers of noise makes the stars look more realistic
             let val = noise(x * 4, y * 3);
-            let val2 = noise(x, y);
+            const val2 = noise(x, y);
 
             // Adding a high and low filter turns the continuous noise into individual dots,
             // and then the values are normalized to a continuous alpha spread

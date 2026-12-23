@@ -1,6 +1,6 @@
 import type { EditorComponentDefinition, Field } from "@sveltia/cms";
-import { library } from "../../references/library";
-import { labels, marker, sourceOptions } from "../../references/model";
+import { library } from "../../references/library.ts";
+import { labels, marker, sourceOptions } from "../../references/model.ts";
 
 const options = sourceOptions(library);
 const fields: Field[] = [

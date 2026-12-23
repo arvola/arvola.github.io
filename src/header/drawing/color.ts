@@ -88,12 +88,11 @@ export function opacity(color: string, opacity: number | string) {
     }
 
     if (val.length >= 6) {
-        let ret = "#" + val.slice(0, 6) + op;
+        const ret = "#" + val.slice(0, 6) + op;
         return ret;
     }
     if (val.length === 3) {
-        let ret =
-            "#" + val[0] + val[0] + val[1] + val[1] + val[2] + val[2] + op;
+        const ret = "#" + val[0] + val[0] + val[1] + val[1] + val[2] + val[2] + op;
         return ret;
     }
 
@@ -105,15 +104,11 @@ export function zeroOpacity(color: string) {
     return opacity(color, 0);
 }
 
-export function addColorStops(
-    gradient: CanvasGradient,
-    colors: ColorSpec[],
-    c: ColorMap,
-) {
-    let offsetAdd = 1 / (colors.length - 1);
+export function addColorStops(gradient: CanvasGradient, colors: ColorSpec[], c: ColorMap) {
+    const offsetAdd = 1 / (colors.length - 1);
     let offset = 0;
     let i = 0;
-    for (let it of colors) {
+    for (const it of colors) {
         ++i;
         if (i === colors.length) {
             offset = 1;
@@ -123,23 +118,16 @@ export function addColorStops(
     }
 }
 
-export function widthColorStops(
-    gradient: CanvasGradient,
-    stops: GradienStop[],
-    c: ColorMap,
-) {
-    let radius = stops.reduce((acc, val) => acc + val.width, 0);
+export function widthColorStops(gradient: CanvasGradient, stops: GradienStop[], c: ColorMap) {
+    const radius = stops.reduce((acc, val) => acc + val.width, 0);
     let offset = 0;
     let i = 0;
-    for (let it of stops) {
+    for (const it of stops) {
         ++i;
         if (i === stops.length) {
             offset = 1;
         }
-        gradient.addColorStop(
-            offset,
-            it.color ? colorFromSpec(it.color, c) : "#00000000",
-        );
+        gradient.addColorStop(offset, it.color ? colorFromSpec(it.color, c) : "#00000000");
         offset += it.width / radius;
     }
 
@@ -153,8 +141,8 @@ export function widthColorStops(
  * @param amount Amount as a range of 0 - 1.
  */
 export function darken(color: string, amount: number): string {
-    let [r, g, b, a] = hexToRgb(color);
-    let [h, s, l] = rgbToHsl(r, g, b);
+    const [r, g, b, a] = hexToRgb(color);
+    const [h, s, l] = rgbToHsl(r, g, b);
 
     return rgbToHex(...hslToRgb(h, s, (1 - amount) * l), a);
 }
@@ -166,16 +154,16 @@ export function darken(color: string, amount: number): string {
  * @param amount Amount as a range of 0 - 1.
  */
 export function lighten(color: string, amount: number): string {
-    let [r, g, b, a] = hexToRgb(color);
-    let [h, s, l] = rgbToHsl(r, g, b);
+    const [r, g, b, a] = hexToRgb(color);
+    const [h, s, l] = rgbToHsl(r, g, b);
 
     return rgbToHex(...hslToRgb(h, s, Math.min(1 + amount * l, 1)), a);
 }
 
 function rgbToHex(r: number, g: number, b: number, a: number): string {
     let hex = "#";
-    for (let it of [r, g, b, Math.ceil(a * 255)]) {
-        let str = it.toString(16);
+    for (const it of [r, g, b, Math.ceil(a * 255)]) {
+        const str = it.toString(16);
         if (str.length === 1) {
             hex += "0" + str;
         } else if (str.length === 2) {
@@ -221,23 +209,23 @@ function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
     r /= 255;
     g /= 255;
     b /= 255;
-    let max = Math.max(r, g, b);
-    let min = Math.min(r, g, b);
-    let d = max - min;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const d = max - min;
     let h = 0;
     if (d === 0) h = 0;
     else if (max === r) h = ((((g - b) / d) % 6) + 6) % 6;
     else if (max === g) h = (b - r) / d + 2;
     else if (max === b) h = (r - g) / d + 4;
-    let l = (min + max) / 2;
-    let s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    const l = (min + max) / 2;
+    const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
     return [h * 60, s, l];
 }
 
 function hslToRgb(h: number, s: number, l: number): [number, number, number] {
-    let c = (1 - Math.abs(2 * l - 1)) * s;
-    let hp = h / 60.0;
-    let x = c * (1 - Math.abs((hp % 2) - 1));
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const hp = h / 60.0;
+    const x = c * (1 - Math.abs((hp % 2) - 1));
     let rgb1: [number, number, number] = [0, 0, 0];
     if (isNaN(h)) rgb1 = [0, 0, 0];
     else if (hp <= 1) rgb1 = [c, x, 0];
@@ -246,10 +234,6 @@ function hslToRgb(h: number, s: number, l: number): [number, number, number] {
     else if (hp <= 4) rgb1 = [0, x, c];
     else if (hp <= 5) rgb1 = [x, 0, c];
     else if (hp <= 6) rgb1 = [c, 0, x];
-    let m = l - c * 0.5;
-    return [
-        Math.round(255 * (rgb1[0] + m)),
-        Math.round(255 * (rgb1[1] + m)),
-        Math.round(255 * (rgb1[2] + m)),
-    ];
+    const m = l - c * 0.5;
+    return [Math.round(255 * (rgb1[0] + m)), Math.round(255 * (rgb1[1] + m)), Math.round(255 * (rgb1[2] + m))];
 }

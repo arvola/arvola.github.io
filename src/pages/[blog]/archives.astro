@@ -1,29 +1,26 @@
 ---
-import type { GetStaticPaths } from "astro";
-import { BLOGS, type BlogDef, blogSegment, postUrl } from "../../blogs.ts";
-import { ICONS } from "../../icons.ts";
+import { blogPaths, type BlogPageProps as Props, postUrl } from "../../lib/blogs/routes.ts";
+import Icon from "../../components/Icon.astro";
 import BlogLayout from "../../layouts/BlogLayout.astro";
-import CompositionLinks from "../../components/CompositionLinks.astro";
-import { getPublishedPosts } from "../../lib/blog-content.ts";
-import { formatPostDate } from "../../lib/post-date.ts";
+import CompositionLinks from "../../components/blog/CompositionLinks.astro";
+import { getPublishedPosts } from "../../lib/blogs/content.ts";
+import PostDate from "../../components/blog/PostDate.astro";
 
-export const getStaticPaths = (() =>
-    BLOGS.map((blog) => ({ params: { blog: blogSegment(blog) }, props: { blog } }))) satisfies GetStaticPaths;
-
-interface Props {
-    blog: BlogDef;
-}
+export const getStaticPaths = () => blogPaths("archives");
 
 const { blog } = Astro.props;
 const title = "Archives";
 const posts = await getPublishedPosts(blog);
 const postsByYear = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear());
 ---
+
 <BlogLayout blog={blog} section="archives" title={title}>
     <div class="blog-listing blog-archives">
         <h1 class="blog-listing-heading">
             {blog.id === "piano" && (
-                <span class="blog-ornament" aria-hidden="true"><Fragment set:html={ICONS["link-2-line"]}/></span>
+                <span class="blog-ornament" aria-hidden="true">
+                    <Icon name="link-2-line" />
+                </span>
             )}
             {title}
         </h1>
@@ -35,12 +32,12 @@ const postsByYear = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear()
                     {entries.map((post) => (
                         <li>
                             <div>
-                                <h3><a href={postUrl(blog, post.id)}>{post.data.title}</a></h3>
-                                {blog.id === "piano" && !!post.data.compositions?.length && (
-                                    <CompositionLinks ids={post.data.compositions}/>
-                                )}
+                                <h3>
+                                    <a href={postUrl(blog, post.id)}>{post.data.title}</a>
+                                </h3>
+                                <CompositionLinks blog={blog} ids={post.data.compositions} />
                             </div>
-                            <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+                            <PostDate class="post-meta" date={post.data.date} />
                         </li>
                     ))}
                 </ul>

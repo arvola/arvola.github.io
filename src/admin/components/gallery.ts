@@ -1,18 +1,8 @@
 import type { EditorComponentDefinition } from "@sveltia/cms";
-import { enhanceGallery } from "../../gallery.ts";
-import { figurePattern, type Photo, photoFields, previewFigure, readFigure, writeFigure } from "./figure.ts";
-
-function galleryBlock(figures: string[]): string {
-    const body = figures.filter(Boolean).join("\n");
-    return body ? '<div class="gallery">\n' + body + "\n</div>" : "";
-}
-
-// Require the whole gallery to consist of editable figures so importing cannot discard other HTML.
-const figureSource = figurePattern.source.slice(1, -1);
-const galleryPattern = new RegExp(
-    '^<div class="gallery">\\r?\\n(' + figureSource + '(?:\\r?\\n' + figureSource + ')*)\\r?\\n</div>$',
-    "m",
-);
+import { enhanceGallery } from "../../lib/photos/enhance-gallery.ts";
+import type { Photo } from "../../lib/photos/figure.ts";
+import { galleryPattern, readGallery, writeGallery } from "../../lib/photos/gallery.ts";
+import { photoFields, previewFigure } from "./figure.ts";
 
 export const galleryComponent = {
     id: "gallery",
@@ -28,10 +18,8 @@ export const galleryComponent = {
         },
     ],
     pattern: galleryPattern,
-    fromBlock: ([, body]) => ({
-        items: Array.from(body.matchAll(new RegExp(figurePattern, "gm")), readFigure),
-    }),
-    toBlock: ({ items = [] }: { items?: Partial<Photo>[] }) => galleryBlock(items.map(writeFigure)),
+    fromBlock: readGallery,
+    toBlock: writeGallery,
     toPreview: ({ items = [] }: { items?: Partial<Photo>[] }, getAsset) => {
         const gallery = document.createElement("div");
         gallery.className = "gallery";

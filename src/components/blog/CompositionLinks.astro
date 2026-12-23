@@ -1,13 +1,28 @@
 ---
-import { repertoire, compositionName } from "../lib/repertoire";
+import type { BlogDef } from "../../lib/blogs/registry.ts";
+import { repertoire } from "../../lib/piano/catalogue.ts";
+import { compositionName, compositionUrl } from "../../lib/piano/repertoire.ts";
 
-interface Props { ids: string[] }
-const { ids } = Astro.props;
+interface Props {
+    blog: BlogDef;
+    ids?: string[];
+}
+const { blog, ids } = Astro.props;
 ---
-<ul class="post-tags" role="list" aria-label="Compositions">
-    {ids.map(id => {
-        const piece = repertoire.get(id);
-        if (!piece) throw new Error(`Unknown composition "${id}" on ${Astro.url.pathname}. Check Piano settings → Repertoire.`);
-        return <li><a href={`/piano/repertoire/#${id}`}>{compositionName(piece)}</a></li>;
-    })}
-</ul>
+
+{blog.sections.includes("repertoire") && ids && ids.length > 0 && (
+    <ul class="post-tags" role="list" aria-label="Compositions">
+        {ids.map((id) => {
+            const piece = repertoire.get(id);
+            if (!piece)
+                throw new Error(
+                    `Unknown composition "${id}" on ${Astro.url.pathname}. Check Piano settings → Repertoire.`,
+                );
+            return (
+                <li>
+                    <a href={compositionUrl(id)}>{compositionName(piece)}</a>
+                </li>
+            );
+        })}
+    </ul>
+)}

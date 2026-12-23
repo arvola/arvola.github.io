@@ -1,7 +1,7 @@
 /**
  * Simple cache to keep images in memory after first load.
  */
-let imgCache: Record<string, HTMLImageElement | HTMLCanvasElement> = {};
+const imgCache: Record<string, HTMLImageElement | HTMLCanvasElement> = {};
 
 /**
  * Load an image from a URL and apply optional transformations.
@@ -13,7 +13,7 @@ export function img(
         rotate?: number;
         mirror?: boolean;
     } | null,
-    cb: (image: HTMLImageElement | HTMLCanvasElement) => void
+    cb: (image: HTMLImageElement | HTMLCanvasElement) => void,
 ) {
     const key = src + JSON.stringify(opt);
 
@@ -25,7 +25,7 @@ export function img(
         return;
     }
 
-    var im = new Image();
+    const im = new Image();
     im.src = src;
     im.addEventListener(
         "load",
@@ -40,7 +40,7 @@ export function img(
 
                 let max = Math.max(w, h);
                 max = Math.sqrt(2 * Math.pow(max, 2));
-                let halfMax = max / 2;
+                const halfMax = max / 2;
                 const can2 = document.createElement("canvas");
                 can2.width = max * devicePixelRatio;
                 can2.height = max * devicePixelRatio;
@@ -57,13 +57,7 @@ export function img(
                     ct.rotate(opt.rotate);
                     ct.translate(-halfMax, -halfMax);
                 }
-                ct.drawImage(
-                    im,
-                    opt.mirror ? -w / 2 - halfMax : halfMax - w / 2,
-                    halfMax - h / 2,
-                    w,
-                    h
-                );
+                ct.drawImage(im, opt.mirror ? -w / 2 - halfMax : halfMax - w / 2, halfMax - h / 2, w, h);
 
                 ct.setTransform(1, 0, 0, 1, 0, 0);
                 imgCache[key] = can2;
@@ -73,6 +67,6 @@ export function img(
                 cb(im);
             }
         },
-        { once: true, capture: false }
+        { once: true, capture: false },
     );
 }

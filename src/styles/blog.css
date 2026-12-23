@@ -1,6 +1,6 @@
 .blog {
-    --reading-bg: #FCFBF7;
-    --reading-link: #3F6632;
+    --reading-bg: #fcfbf7;
+    --reading-link: #3f6632;
     --prose-width: 42rem;
     --figure-width: 48rem;
     --gutter: 1.5rem;
@@ -12,12 +12,12 @@
 }
 
 [data-time="evening"] .blog {
-    --reading-bg: #3D3742;
+    --reading-bg: #3d3742;
     --reading-link: var(--accent);
 }
 
 [data-time="night"] .blog {
-    --reading-bg: #222E36;
+    --reading-bg: #222e36;
     --reading-link: var(--accent);
 }
 
@@ -331,18 +331,21 @@
     }
 
     /* Enlarge the tap area without changing inline spacing. */
-    .note-ref > a, .post-notes a[role="doc-backlink"] {
+    .note-ref > a,
+    .post-notes a[role="doc-backlink"] {
         position: relative;
         padding: 0.125rem 0.25rem;
         margin-inline: -0.25rem;
         outline-offset: 0;
     }
 
-    .note-ref, .post-notes li {
+    .note-ref,
+    .post-notes li {
         scroll-margin-block-start: 2rem;
     }
 
-    .post-notes, .post-bibliography {
+    .post-notes,
+    .post-bibliography {
         font-size: 1rem;
         line-height: 1.6;
         overflow-wrap: anywhere;
@@ -352,7 +355,8 @@
         padding-inline-start: 1.75rem;
     }
 
-    .post-notes li, .csl-entry {
+    .post-notes li,
+    .csl-entry {
         margin-block-end: 0.75rem;
     }
 
@@ -434,7 +438,9 @@
             border-radius: 2px;
             background: rgb(0 0 0 / 80%);
             color: white;
-            font: 600 0.875rem/1.5 system-ui, sans-serif;
+            font:
+                600 0.875rem/1.5 system-ui,
+                sans-serif;
             opacity: 0;
             pointer-events: none;
         }

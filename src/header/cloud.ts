@@ -6,18 +6,18 @@ export function cloud2(
     x: number,
     y: number,
     points: [number, number, number][],
-    tilt = 0
+    tilt = 0,
 ) {
     ctx.beginPath();
 
-    for (let [p1, p2, size] of points) {
+    for (const [p1, p2, size] of points) {
         ctx.moveTo(x + p1, y + p2);
         ctx.arc(x + p1, y + p2, size, 0, Math.PI * 2);
     }
     if (!Array.isArray(color)) {
         ctx.fillStyle = color;
     } else {
-        let grad = ctx.createLinearGradient(tilt, y, 0, y + 70);
+        const grad = ctx.createLinearGradient(tilt, y, 0, y + 70);
         grad.addColorStop(0, color[0]);
         grad.addColorStop(1, color[1]);
 
@@ -47,17 +47,17 @@ export function noiseCloud(
     noiseOffset: number,
     width: number,
     height: number,
-    noiseFunc: (x: number, y: number) => number = (x, y) => noise(x * 4, y * 3)
+    noiseFunc: (x: number, y: number) => number = (x, y) => noise(x * 4, y * 3),
 ) {
     ctx.beginPath();
-    let grad = ctx.createLinearGradient(0, y - 20, 0, y + 40);
+    const grad = ctx.createLinearGradient(0, y - 20, 0, y + 40);
     grad.addColorStop(0, c1);
     grad.addColorStop(1, c2);
 
     ctx.fillStyle = grad;
-    let points: [number, number, number][] = [];
-    for (let xp = 0; xp < width; ) {
-        for (let yp = 0; yp < height; ) {
+    const points: [number, number, number][] = [];
+    for (let xp = 0; xp < width;) {
+        for (let yp = 0; yp < height;) {
             // let val =
             //     (noise(noiseOffset + xp * 4, yp * 3) +
             //         noise(noiseOffset + xp, yp)) /
@@ -66,18 +66,14 @@ export function noiseCloud(
             val *= easer(xp, yp, width, height);
 
             if (val > threshold) {
-                let totalX = x + xp;
-                let totalY = y + yp;
-                let totalSize =
-                    10 +
-                    Math.floor(
-                        ((val - threshold) / (1 - threshold)) * sizeMultiplier,
-                    );
+                const totalX = x + xp;
+                const totalY = y + yp;
+                const totalSize = 10 + Math.floor(((val - threshold) / (1 - threshold)) * sizeMultiplier);
                 ctx.moveTo(totalX, totalY);
                 ctx.arc(totalX, totalY, totalSize, 0, Math.PI * 2);
                 points.push([totalX - x, totalY - y, totalSize]);
             }
-                yp += 2;
+            yp += 2;
         }
         xp += 10;
     }

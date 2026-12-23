@@ -1,10 +1,11 @@
+import { contentFiles } from "../lib/content/files.ts";
 import type { CmsConfig, EntryCollection, Field } from "@sveltia/cms";
-import { BLOGS, type BlogDef, blogContentDir } from "../blogs.ts";
-import { ICON_COLORS } from "../icons.ts";
-import { LINK_URL_MESSAGE, LINK_URL_PATTERN } from "../link-url.ts";
+import { BLOGS, type BlogDef, blogContentDir } from "../lib/blogs/registry.ts";
+import { ICON_COLORS } from "../lib/icons.ts";
+import { LINK_URL_MESSAGE, LINK_URL_PATTERN } from "../lib/home/link-url.ts";
 import { iconField } from "./fields/icon.ts";
-import { compositionId } from "../lib/repertoire";
-import { compositionPicker } from "./components/composition";
+import { compositionId } from "../lib/piano/repertoire.ts";
+import { compositionPicker } from "./components/composition.ts";
 
 const photo = { format: "webp", width: 2560, height: 2560, quality: 90 } as const;
 
@@ -28,16 +29,27 @@ export function blogCollection(blog: BlogDef): EntryCollection {
             { name: "tags", label: "Tags", widget: "list", required: false },
             { name: "draft", label: "Draft", widget: "boolean", default: false },
             { name: "aliases", label: "Aliases", widget: "list", required: false },
-            ...(blog.id === "piano" ? [
-                { name: "category", label: "Editorial category", widget: "string", required: false },
-                {
-                    ...compositionPicker, name: "compositions", label: "Compositions", multiple: true, required: false,
-                    hint: "Inline compositions are included automatically. Add any other pieces here.",
-                },
-            ] satisfies Field[] : []),
+            ...(blog.id === "piano"
+                ? ([
+                      { name: "category", label: "Editorial category", widget: "string", required: false },
+                      {
+                          ...compositionPicker,
+                          name: "compositions",
+                          label: "Compositions",
+                          multiple: true,
+                          required: false,
+                          hint: "Inline compositions are included automatically. Add any other pieces here.",
+                      },
+                  ] satisfies Field[])
+                : []),
             {
-                name: "body", label: "Body", widget: "richtext",
-                editor_components: blog.id === "piano" ? ["figure", "gallery", "citation", "note", "composition"] : ["figure", "gallery"],
+                name: "body",
+                label: "Body",
+                widget: "richtext",
+                editor_components:
+                    blog.id === "piano"
+                        ? ["figure", "gallery", "citation", "note", "composition"]
+                        : ["figure", "gallery"],
             },
         ],
     };
@@ -68,7 +80,7 @@ export function buildCmsConfig(): CmsConfig {
                     {
                         name: "links",
                         label: "Links",
-                        file: "src/content/home/links.yml",
+                        file: contentFiles.links,
                         fields: [
                             {
                                 name: "categories",
@@ -141,58 +153,100 @@ export function buildCmsConfig(): CmsConfig {
             {
                 name: "piano-settings",
                 label: "Piano settings",
-                files: [{
-                    name: "landing",
-                    label: "Landing page",
-                    file: "src/content/blogs/piano/site.yml",
-                    fields: [{ name: "subtitle", label: "Introduction", widget: "text" }],
-                }, {
-                    name: "repertoire",
-                    label: "Repertoire",
-                    file: "src/content/blogs/piano/repertoire.json",
-                    fields: [{
-                        name: "works", label: "Compositions", label_singular: "Composition", widget: "list",
-                        collapsed: true, required: false,
-                        summary: "{{fields.title}} · {{fields.catalogue}} · {{fields.status}}",
+                files: [
+                    {
+                        name: "landing",
+                        label: "Landing page",
+                        file: contentFiles.pianoSite,
+                        fields: [{ name: "subtitle", label: "Introduction", widget: "text" }],
+                    },
+                    {
+                        name: "repertoire",
+                        label: "Repertoire",
+                        file: contentFiles.repertoire,
                         fields: [
-                            { name: "title", label: "Title and key", widget: "string", hint: "Prelude in E minor" },
-                            { name: "catalogue", label: "Catalogue number", widget: "string", required: false, hint: "op. 28, no. 4 or WN 37" },
                             {
-                                name: "tags", label: "Tags", widget: "list", required: false,
-                                hint: "For example, disputed, reconstruction or arrangement.",
-                            },
-                            {
-                                name: "notes", label: "Notes", widget: "richtext", required: false,
-                                format: "markdown", minimal: true, editor_components: ["citation"],
-                                hint: "Add alternate names, sources or other context.",
-                            },
-                            {
-                                name: "status", label: "Progress", widget: "select", default: "listed",
-                                options: [
-                                    { label: "Catalogue only", value: "listed" },
-                                    { label: "Working on", value: "working" },
-                                    { label: "Learned", value: "learned" },
+                                name: "works",
+                                label: "Compositions",
+                                label_singular: "Composition",
+                                widget: "list",
+                                collapsed: true,
+                                required: false,
+                                summary: "{{fields.title}} · {{fields.catalogue}} · {{fields.status}}",
+                                fields: [
+                                    {
+                                        name: "title",
+                                        label: "Title and key",
+                                        widget: "string",
+                                        hint: "Prelude in E minor",
+                                    },
+                                    {
+                                        name: "catalogue",
+                                        label: "Catalogue number",
+                                        widget: "string",
+                                        required: false,
+                                        hint: "op. 28, no. 4 or WN 37",
+                                    },
+                                    {
+                                        name: "tags",
+                                        label: "Tags",
+                                        widget: "list",
+                                        required: false,
+                                        hint: "For example, disputed, reconstruction or arrangement.",
+                                    },
+                                    {
+                                        name: "notes",
+                                        label: "Notes",
+                                        widget: "richtext",
+                                        required: false,
+                                        format: "markdown",
+                                        minimal: true,
+                                        editor_components: ["citation"],
+                                        hint: "Add alternate names, sources or other context.",
+                                    },
+                                    {
+                                        name: "status",
+                                        label: "Progress",
+                                        widget: "select",
+                                        default: "listed",
+                                        options: [
+                                            { label: "Catalogue only", value: "listed" },
+                                            { label: "Working on", value: "working" },
+                                            { label: "Learned", value: "learned" },
+                                        ],
+                                    },
+                                    {
+                                        name: "id",
+                                        label: "Permanent ID",
+                                        widget: "string",
+                                        hint: "For example, chopin-op28-4. Keep this unchanged once linked from a post.",
+                                        pattern: [
+                                            compositionId.source,
+                                            "Use lowercase letters, numbers and single hyphens.",
+                                        ],
+                                    },
                                 ],
                             },
+                        ],
+                    },
+                    {
+                        name: "library",
+                        label: "Reference library",
+                        file: contentFiles.referenceSettings,
+                        media_folder: "sources",
+                        public_folder: "sources",
+                        fields: [
                             {
-                                name: "id", label: "Permanent ID", widget: "string",
-                                hint: "For example, chopin-op28-4. Keep this unchanged once linked from a post.",
-                                pattern: [compositionId.source, "Use lowercase letters, numbers and single hyphens."],
+                                name: "file",
+                                label: "Zotero Better CSL JSON export",
+                                widget: "file",
+                                accept: ".json",
+                                choose_url: false,
+                                hint: "Upload the complete public collection, including previously cited sources. Save, wait for deployment, then reload the editor.",
                             },
                         ],
-                    }],
-                }, {
-                    name: "library",
-                    label: "Reference library",
-                    file: "src/content/blogs/piano/reference-settings.json",
-                    media_folder: "sources",
-                    public_folder: "sources",
-                    fields: [{
-                        name: "file", label: "Zotero Better CSL JSON export", widget: "file", accept: ".json",
-                        choose_url: false,
-                        hint: "Upload the complete public collection, including previously cited sources. Save, wait for deployment, then reload the editor.",
-                    }],
-                }],
+                    },
+                ],
             },
         ],
     };

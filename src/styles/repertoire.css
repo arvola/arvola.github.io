@@ -51,33 +51,33 @@
     }
 
     [data-status="learned"] {
-        --status-bg: #DFEDE0;
-        --status-fg: #315B43;
+        --status-bg: #dfede0;
+        --status-fg: #315b43;
     }
 
     [data-status="working"] {
-        --status-bg: #EDDDE7;
-        --status-fg: #713A63;
+        --status-bg: #eddde7;
+        --status-fg: #713a63;
     }
 
     [data-time="evening"] & [data-status="learned"] {
-        --status-bg: #34483E;
-        --status-fg: #B9D9BE;
+        --status-bg: #34483e;
+        --status-fg: #b9d9be;
     }
 
     [data-time="evening"] & [data-status="working"] {
         --status-bg: #594253;
-        --status-fg: #E4B4C5;
+        --status-fg: #e4b4c5;
     }
 
     [data-time="night"] & [data-status="learned"] {
-        --status-bg: #283F3B;
-        --status-fg: #A8D6C4;
+        --status-bg: #283f3b;
+        --status-fg: #a8d6c4;
     }
 
     [data-time="night"] & [data-status="working"] {
-        --status-bg: #353C59;
-        --status-fg: #C5CFF2;
+        --status-bg: #353c59;
+        --status-fg: #c5cff2;
     }
 
     .tags {

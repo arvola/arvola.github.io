@@ -11,13 +11,14 @@ export function trackCitationDialog(event: FocusEvent) {
     openCitationDialogs.add(dialog);
     dialog.addEventListener("close", restoreCitationCaret, { once: true });
 
-    const source = fields.querySelector(sourceFieldSelector)?.querySelector<HTMLElement>(
-        '[role="combobox"], input[type="text"]',
-    );
+    const source = fields
+        .querySelector(sourceFieldSelector)
+        ?.querySelector<HTMLElement>('[role="combobox"], input[type="text"]');
     if (!source) return;
-    const hasSource = source instanceof HTMLInputElement
-        ? source.value
-        : source.classList.contains("selected") && source.textContent?.trim();
+    const hasSource =
+        source instanceof HTMLInputElement
+            ? source.value
+            : source.classList.contains("selected") && source.textContent?.trim();
     if (hasSource) return;
 
     source.focus();

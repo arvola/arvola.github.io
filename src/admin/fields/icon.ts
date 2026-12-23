@@ -1,5 +1,5 @@
 import type { SelectField } from "@sveltia/cms";
-import { ICONS } from "../../icons.ts";
+import { ICONS } from "../../lib/icons.ts";
 
 type IconFieldOptions = {
     name: string;

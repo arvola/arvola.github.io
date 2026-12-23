@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
-import { BLOGS, blogContentDir, bundleSlug } from "./blogs.ts";
-import { PostSchema } from "./lib/posts.ts";
+import { BLOGS, blogContentDir, bundleSlug } from "./lib/blogs/registry.ts";
+import { PostSchema } from "./lib/blogs/posts.ts";
 
 /**
  * One collection per registered blog, named after the blog id. Posts are page bundles,

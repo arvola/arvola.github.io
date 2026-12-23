@@ -1,5 +1,5 @@
 import CMS, { type CustomPreviewTemplateProps } from "@sveltia/cms";
-import { BLOGS } from "../blogs.ts";
+import { BLOGS } from "../lib/blogs/registry.ts";
 import themeStyles from "../styles/theme.css?inline";
 import blogStyles from "../styles/blog.css?inline";
 import galleryStyles from "../styles/gallery.css?inline";
@@ -12,8 +12,8 @@ import repertoirePreviewStyles from "./repertoire-preview.css?inline";
 import { repertoirePreview } from "./repertoire-preview.ts";
 import { figureComponent } from "./components/figure.ts";
 import { galleryComponent } from "./components/gallery.ts";
-import { citationComponent, noteComponent } from "./components/references";
-import { compositionComponent } from "./components/composition";
+import { citationComponent, noteComponent } from "./components/references.ts";
+import { compositionComponent } from "./components/composition.ts";
 import { buildCmsConfig } from "./config.ts";
 import { trackCitationDialog } from "./citation-focus.ts";
 import { revealListItemField } from "./list-reveal.ts";
@@ -39,10 +39,13 @@ CMS.registerPreviewStyle([themeStyles, linksPreviewStyles].join("\n"), {
     file: "links",
 });
 CMS.registerPreviewTemplate("links", linksPreview);
-CMS.registerPreviewStyle([themeStyles, blogStyles, repertoireStyles, previewStyles, repertoirePreviewStyles].join("\n"), {
-    raw: true,
-    collection: "piano-settings",
-    file: "repertoire",
-});
+CMS.registerPreviewStyle(
+    [themeStyles, blogStyles, repertoireStyles, previewStyles, repertoirePreviewStyles].join("\n"),
+    {
+        raw: true,
+        collection: "piano-settings",
+        file: "repertoire",
+    },
+);
 CMS.registerPreviewTemplate("repertoire", repertoirePreview);
 await CMS.init({ config: buildCmsConfig() });

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { readLibrary, marker, sourceOptions } from "../src/references/model";
-import { renderReferences, renderReferenceSections } from "../src/references/publish";
-import { citationComponent, noteComponent } from "../src/admin/components/references";
-import { blogCollection } from "../src/admin/config";
-import { BLOGS } from "../src/blogs";
-import { renderRepertoireNotes } from "../src/lib/repertoire-notes";
+import { readLibrary, marker, sourceOptions } from "../src/references/model.ts";
+import { renderReferences, renderReferenceSections } from "../src/references/publish.ts";
+import { citationComponent, noteComponent } from "../src/admin/components/references.ts";
+import { blogCollection } from "../src/admin/config.ts";
+import { BLOGS } from "../src/lib/blogs/registry.ts";
+import { renderRepertoireNotes } from "../src/lib/piano/repertoire-notes.ts";
 
 const book = {
     id: "bio",
@@ -43,7 +43,9 @@ describe("piano references", () => {
     });
 
     it("links authorless web titles in notes and the bibliography", () => {
-        const sources = readLibrary([{ id: "web", type: "webpage", title: "Piano Studies", URL: "https://example.org/studies" }]);
+        const sources = readLibrary([
+            { id: "web", type: "webpage", title: "Piano Studies", URL: "https://example.org/studies" },
+        ]);
         const html = renderReferences(cite({ source: "web" }), sources, "demo");
         expect(html.match(/<a href="https:\/\/example.org\/studies">“Piano Studies.”<\/a>/g)).toHaveLength(2);
     });
@@ -59,7 +61,9 @@ describe("piano references", () => {
             const body = blogCollection(blog).fields?.find((field) => field.name === "body");
             expect(body).toMatchObject({
                 editor_components:
-                    blog.id === "piano" ? ["figure", "gallery", "citation", "note", "composition"] : ["figure", "gallery"],
+                    blog.id === "piano"
+                        ? ["figure", "gallery", "citation", "note", "composition"]
+                        : ["figure", "gallery"],
             });
         }
         for (const [editor, data] of [
@@ -70,9 +74,7 @@ describe("piano references", () => {
             expect(editor.fromBlock!(editor.pattern.exec("Here." + markup + " Next.")!)).toEqual(data);
         }
         const options = sourceOptions(library);
-        expect(options.find((o) => o.value === "bio")?.label).toContain(
-            "Zimmer, Anna · A Biography · 1985",
-        );
+        expect(options.find((o) => o.value === "bio")?.label).toContain("Zimmer, Anna · A Biography · 1985");
         expect(options.find((o) => o.value === "paper")?.label).toBe("Trills · Piano Journal · paper");
     });
 
@@ -81,7 +83,9 @@ describe("piano references", () => {
         const notes = "An *alternate title*." + citation + "\n\n" + "`" + citation + "`";
         const { bodies, endnotes } = renderReferenceSections(
             [notes, "", cite({ source: "bio", locator: "45" })].map(renderRepertoireNotes),
-            library, "Piano repertoire", "repertoire",
+            library,
+            "Piano repertoire",
+            "repertoire",
         );
         expect(bodies[0]).toContain("<em>alternate title</em>");
         expect(bodies[1]).toBe("");

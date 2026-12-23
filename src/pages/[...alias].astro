@@ -1,7 +1,8 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getAllPublishedPosts, realRoutes } from "../lib/blog-content.ts";
-import { buildAliasRoutes } from "../lib/posts.ts";
+import { getAllPublishedPosts } from "../lib/blogs/content.ts";
+import { realRoutes } from "../lib/blogs/routes.ts";
+import { buildAliasRoutes } from "../lib/blogs/aliases.ts";
 
 /**
  * Redirect pages for the `aliases` of blog posts (e.g. the old Hugo URLs `/woodwork/post/old/<slug>/`).
@@ -22,16 +23,19 @@ interface Props {
 const { to } = Astro.props;
 const target = new URL(to, Astro.site);
 ---
+
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8"/>
-    <title>Redirecting to {target.href}</title>
-    <link rel="canonical" href={target}/>
-    <meta name="robots" content="noindex"/>
-    <meta http-equiv="refresh" content={`0; url=${to}`}/>
-</head>
-<body>
-<p>This page has moved to <a href={to}>{target.href}</a>.</p>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Redirecting to {target.href}</title>
+        <link rel="canonical" href={target} />
+        <meta name="robots" content="noindex" />
+        <meta http-equiv="refresh" content={`0; url=${to}`} />
+    </head>
+    <body>
+        <p>
+            This page has moved to <a href={to}>{target.href}</a>.
+        </p>
+    </body>
 </html>

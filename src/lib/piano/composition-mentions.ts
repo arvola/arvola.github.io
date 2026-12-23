@@ -1,5 +1,6 @@
 import { z } from "astro/zod";
-import { compositionName, repertoire } from "./repertoire";
+import { repertoire } from "./catalogue.ts";
+import { compositionName, compositionUrl } from "./repertoire.ts";
 
 export const mentionPattern = /<span data-piano-composition="v1:([^"]+)"><\/span>/;
 const mention = z.object({
@@ -19,7 +20,7 @@ export function resolveMention(data: unknown) {
         catalogue: piece.catalogue || piece.title,
         custom: custom || piece.title,
     };
-    return { id: work, text: labels[display], href: link ? `/piano/repertoire/#${work}` : undefined };
+    return { id: work, text: labels[display], href: link ? compositionUrl(work) : undefined };
 }
 
 export function readMention(payload: string) {

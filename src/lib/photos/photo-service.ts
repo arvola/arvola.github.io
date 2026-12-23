@@ -9,7 +9,7 @@ export default {
         if (typeof src !== "string" && options.index != null && src.format !== "gif" && src.format !== "svg") {
             const width = Math.min(src.width, 2048);
             options.width = width;
-            options.height = Math.round(width * src.height / src.width);
+            options.height = Math.round((width * src.height) / src.width);
             options.format = "webp";
             options.quality = 82;
             options.widths = [128, 256, 640, 960, 1440, 2048];

@@ -1,0 +1,10 @@
+---
+import { iconSvg, type IconName } from "../lib/icons.ts";
+interface Props {
+    name: IconName | null;
+    size?: number;
+}
+const { name, size = 24 } = Astro.props;
+---
+
+{name && <Fragment set:html={iconSvg(name, size)} />}

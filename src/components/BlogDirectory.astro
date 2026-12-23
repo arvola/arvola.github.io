@@ -1,32 +1,25 @@
 ---
-import { blogUrl, getBlog } from "../blogs.ts";
-import { iconSvg } from "../icons.ts";
-
-const woodwork = {
-    url: blogUrl(getBlog("woodwork")),
-    title: "Woodwork",
-    description: "Notes from the workshop.",
-    icon: "hammer-fill",
-};
-const piano = {
-    url: blogUrl(getBlog("piano")),
-    title: "Piano",
-    description: "A journey through Chopin.",
-    icon: "music-2-fill",
-};
+import { BLOGS } from "../lib/blogs/registry.ts";
+import { blogUrl } from "../lib/blogs/routes.ts";
+import Icon from "./Icon.astro";
 ---
-<nav class="blog-nav" aria-label="Blogs">
-    {[woodwork, piano].map(({ url, title, description, icon }, index) => (
+
+<nav class="blog-directory" aria-label="Blogs">
+    {BLOGS.map((blog, index) => (
         <Fragment>
             {index > 0 && <span class="blog-divider" aria-hidden="true"></span>}
-            <a class="blog-link" href={url}>
-                <span class="blog-icon" aria-hidden="true"><Fragment set:html={iconSvg(icon)} /></span>
+            <a class="blog-link" href={blogUrl(blog)}>
+                <span class="blog-icon" aria-hidden="true">
+                    <Icon name={blog.directory.icon} />
+                </span>
                 <span class="blog-copy">
                     <span class="blog-title-row">
-                        <span class="blog-title">{title}</span>
-                        <span class="blog-arrow" aria-hidden="true"><Fragment set:html={iconSvg("arrow-right-line")} /></span>
+                        <span class="blog-title">{blog.directory.title}</span>
+                        <span class="blog-arrow" aria-hidden="true">
+                            <Icon name="arrow-right-line" />
+                        </span>
                     </span>
-                    <span class="blog-description">{description}</span>
+                    <span class="blog-description">{blog.directory.description}</span>
                 </span>
             </a>
         </Fragment>
@@ -34,7 +27,7 @@ const piano = {
 </nav>
 
 <style>
-    .blog-nav {
+    .blog-directory {
         display: flex;
         justify-content: center;
         gap: 32px;
@@ -102,7 +95,7 @@ const piano = {
     }
 
     @media (max-width: 490px) {
-        .blog-nav {
+        .blog-directory {
             display: grid;
             justify-items: start;
             gap: 16px;

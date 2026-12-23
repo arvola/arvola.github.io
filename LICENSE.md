@@ -11,7 +11,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 The MIT License above applies to all original code, content, and graphics in
 this repository, and excludes the following third-party assets:
 
-* **MingCute Icons** (`src/icons.ts`):
+* **MingCute Icons** (`src/lib/icons.ts`):
   SVG icon data adapted from [MingCute Design](https://www.mingcute.com/),
   licensed under the [Apache License 2.0](./LICENSES/APACHE-2.0.txt).
 * **Citation Style & Locale** (`src/references/chicago.csl`,

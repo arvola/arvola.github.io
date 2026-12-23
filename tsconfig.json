@@ -2,7 +2,7 @@
     "extends": "astro/tsconfigs/strict",
     "compilerOptions": {
         "useDefineForClassFields": true,
-        "verbatimModuleSyntax": false,
+        "verbatimModuleSyntax": true,
         "lib": ["DOM", "DOM.Iterable", "ESNext"],
         "types": []
     },

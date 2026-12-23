@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { BLOGS, type BlogDef, blogSegment, bundleSlug, postUrl } from "../src/blogs.ts";
-import { buildAliasRoutes, normalizeAlias, PostSchema, type PostEntry, publishedPosts } from "../src/lib/posts.ts";
+import { BLOGS, getBlog, bundleSlug } from "../src/lib/blogs/registry.ts";
+import { blogNavigation, blogPaths, blogSegment, postUrl, realRoutes, feedUrl } from "../src/lib/blogs/routes.ts";
+import { buildAliasRoutes, normalizeAlias } from "../src/lib/blogs/aliases.ts";
+import { PostSchema, type PostEntry, publishedPosts } from "../src/lib/blogs/posts.ts";
 
-const blog: BlogDef = BLOGS[0];
+const blog = getBlog("woodwork");
 
 function post(id: string, data: Record<string, unknown>): PostEntry {
     return { id, data: PostSchema.parse({ title: id, date: "2024-01-01", ...data }) };
@@ -18,6 +20,20 @@ describe("blog registry", () => {
     it("uses single-segment base paths and unique ids", () => {
         for (const def of BLOGS) expect(def.basePath).toMatch(/^\/[a-z0-9-]+$/);
         expect(new Set(BLOGS.map((def) => def.id)).size).toBe(BLOGS.length);
+    });
+
+    it("keeps navigation, static paths and reserved page URLs in sync", () => {
+        const routes = realRoutes([]);
+        expect(new Set(routes).size).toBe(routes.length);
+        for (const def of BLOGS) {
+            expect(feedUrl(def)).toBe(def.basePath + "/index.xml");
+            for (const { section, href } of blogNavigation(def)) {
+                expect(routes).toContain(href);
+                expect(blogPaths(section)).toContainEqual({ params: { blog: blogSegment(def) }, props: { blog: def } });
+            }
+        }
+        expect(blogPaths("repertoire").map((path) => path.props.blog.id)).toEqual(["piano"]);
+        expect(routes).not.toContain("/woodwork/repertoire/");
     });
 
     it("derives the post slug from the bundle folder", () => {

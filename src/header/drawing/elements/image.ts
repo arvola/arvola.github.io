@@ -1,4 +1,4 @@
-import { SpecDrawingFunc } from "./base.ts";
+import type { SpecDrawingFunc } from "./base.ts";
 import { img } from "../../../img.ts";
 
 export interface ImageSpec {
@@ -12,10 +12,7 @@ export interface ImageSpec {
     height: number;
 }
 
-export const drawImage: SpecDrawingFunc<ImageSpec> = async (
-    spec,
-    { ctx},
-) => {
+export const drawImage: SpecDrawingFunc<ImageSpec> = async (spec, { ctx }) => {
     return new Promise((resolve) => {
         img(spec.image, null, (im) => {
             if (spec.alpha) {

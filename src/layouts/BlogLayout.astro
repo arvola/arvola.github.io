@@ -1,9 +1,9 @@
 ---
 import "../styles/theme.css";
 import "../styles/blog.css";
-import { type BlogDef, blogUrl } from "../blogs.ts";
+import type { BlogDef, BlogSection } from "../lib/blogs/registry.ts";
 import PageMetadata from "../components/PageMetadata.astro";
-import ThemeHead from "../components/ThemeHead.astro";
+import { blogNavigation, blogUrl, feedUrl } from "../lib/blogs/routes.ts";
 import TimeSelector from "../components/TimeSelector.astro";
 import Wordmark from "../components/Wordmark.astro";
 
@@ -13,54 +13,55 @@ interface Props {
     title: string;
     description?: string;
     type?: "website" | "article";
-    section: "latest" | "archives" | "about" | "repertoire";
+    section: BlogSection;
 }
 
 const { blog, title, description = blog.description, section, type } = Astro.props;
 const pageTitle = `${title} | ${blog.title}`;
 const latest = blogUrl(blog);
-const feedUrl = `${latest}index.xml`;
-const navigation = [
-    { label: "Home", href: "/" },
-    { label: "Latest", href: latest, section: "latest" },
-    ...(blog.id === "piano" ? [{ label: "Repertoire", href: `${latest}repertoire/`, section: "repertoire" }] : []),
-    { label: "Archives", href: `${latest}archives/`, section: "archives" },
-    { label: "About", href: `${latest}about/`, section: "about" },
-];
+const feed = feedUrl(blog);
+const navigation = blogNavigation(blog);
 ---
+
 <!doctype html>
 <html lang="en" data-blog={blog.id}>
-<head>
-    <meta charset="UTF-8"/>
-    <ThemeHead/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="manifest" href="/site.webmanifest"/>
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"/>
-    <meta name="msapplication-TileColor" content="#00aba9"/>
-    <PageMetadata title={pageTitle} description={description} type={type}/>
-    <link rel="alternate" type="application/rss+xml" title={blog.title} href={feedUrl}/>
-</head>
-<body class="blog">
-<header class="blog-header">
-    <div class="blog-time"><TimeSelector label="Time of day for the blog color theme"/></div>
-    <a class="wordmark" href={latest}>
-        <Wordmark subtitle={blog.title.replace(/^Arvola /, "")}/>
-    </a>
-    <nav class="blog-nav" aria-label="Site">
-        {navigation.map((item) => (
-            <a href={item.href} aria-current={item.section === section
-                ? Astro.url.pathname === item.href ? "page" : "location"
-                : undefined}>{item.label}</a>
-        ))}
-    </nav>
-</header>
-<main class="blog-main">
-    <slot/>
-</main>
-<footer class="blog-footer">
-    <p>&#169; {new Date().getFullYear()} Mikael Arvola.</p>
-    <a href={feedUrl}>RSS</a>
-    <a href="/admin/">Admin</a>
-</footer>
-</body>
+    <head>
+        <PageMetadata title={pageTitle} description={description} type={type} />
+        <link rel="alternate" type="application/rss+xml" title={blog.title} href={feed} />
+    </head>
+    <body class="blog">
+        <header class="blog-header">
+            <div class="blog-time">
+                <TimeSelector label="Time of day for the blog color theme" />
+            </div>
+            <a class="wordmark" href={latest}>
+                <Wordmark subtitle={blog.directory.title} />
+            </a>
+            <nav class="blog-nav" aria-label="Site">
+                <a href="/">Home</a>
+                {navigation.map((item) => (
+                    <a
+                        href={item.href}
+                        aria-current={
+                            item.section === section
+                                ? Astro.url.pathname === item.href
+                                    ? "page"
+                                    : "location"
+                                : undefined
+                        }
+                    >
+                        {item.label}
+                    </a>
+                ))}
+            </nav>
+        </header>
+        <main class="blog-main">
+            <slot />
+        </main>
+        <footer class="blog-footer">
+            <p>&#169; {new Date().getFullYear()} Mikael Arvola.</p>
+            <a href={feed}>RSS</a>
+            <a href="/admin/">Admin</a>
+        </footer>
+    </body>
 </html>

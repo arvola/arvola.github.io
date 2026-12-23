@@ -1,6 +1,6 @@
 import type { EditorComponentDefinition, RelationField } from "@sveltia/cms";
-import { mentionPattern, readMention, resolveMention } from "../../lib/composition-mentions";
-import { marker } from "../../references/model";
+import { mentionPattern, readMention, resolveMention } from "../../lib/piano/composition-mentions.ts";
+import { marker } from "../../references/model.ts";
 
 export const compositionPicker: RelationField = {
     name: "work",

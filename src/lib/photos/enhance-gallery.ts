@@ -61,7 +61,9 @@ export function enhanceGallery(gallery: HTMLElement, label = "Photo gallery") {
 
         if (announce) {
             const caption = photos[index].caption?.textContent?.trim();
-            announcement.textContent = [`Showing photo ${index + 1} of ${photos.length}.`, caption].filter(Boolean).join(" ");
+            announcement.textContent = [`Showing photo ${index + 1} of ${photos.length}.`, caption]
+                .filter(Boolean)
+                .join(" ");
             if (gallery.ownerDocument.activeElement === buttons[index]) {
                 buttons[index].scrollIntoView({ block: "nearest", inline: "nearest" });
             }
@@ -72,7 +74,9 @@ export function enhanceGallery(gallery: HTMLElement, label = "Photo gallery") {
     gallery.setAttribute("aria-roledescription", "carousel");
     gallery.setAttribute("aria-label", label);
     gallery.append(thumbnails, announcement);
-    photos.forEach(({ figure }) => { figure.hidden = true; });
+    photos.forEach(({ figure }) => {
+        figure.hidden = true;
+    });
     selectPhoto(0);
     return thumbnails;
 }

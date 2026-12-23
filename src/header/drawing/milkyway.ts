@@ -1,11 +1,10 @@
-
 /*
 The milkyway is not normally drawn, but instead it has been saved to an image. The process of generating
 the milkyway is too slow to do every time the page is loaded.
  */
 
-import {NoiseParam, octaves} from "../graphics.ts";
-import {Drawing} from "./canvases.ts";
+import { type NoiseParam, octaves } from "../graphics.ts";
+import type { Drawing } from "./canvases.ts";
 
 const milkywayX = 400;
 const milkywayY = 300;
@@ -27,41 +26,25 @@ n2Ctx.scale(devicePixelRatio, devicePixelRatio);
  * The final milkyway image is a collection of several overlaid noise patterns in different colors.
  * See {@link NoiseParam} for details of the parameters.
  */
-function milkyway(
-    color: string,
-    x1: number,
-    x2: number,
-    y1: number,
-    y2: number,
-    param: NoiseParam[],
-) {
-    nCtx.clearRect(
-        0,
-        0,
-        milkywayX * devicePixelRatio,
-        milkywayY * devicePixelRatio,
-    );
+function milkyway(color: string, x1: number, x2: number, y1: number, y2: number, param: NoiseParam[]) {
+    nCtx.clearRect(0, 0, milkywayX * devicePixelRatio, milkywayY * devicePixelRatio);
     nCtx.fillStyle = color;
-    let r = parseInt(color.slice(1, 3), 16);
-    let g = parseInt(color.slice(3, 5), 16);
-    let b = parseInt(color.slice(5, 7), 16);
-    let a = color.length > 7 ? parseInt(color.slice(7, 9), 16) : 255;
+    const r = parseInt(color.slice(1, 3), 16);
+    const g = parseInt(color.slice(3, 5), 16);
+    const b = parseInt(color.slice(5, 7), 16);
+    const a = color.length > 7 ? parseInt(color.slice(7, 9), 16) : 255;
 
     x1 = Math.floor(x1 * devicePixelRatio);
     x2 = Math.floor(x2 * devicePixelRatio);
     y1 = Math.floor(y1 * devicePixelRatio);
     y2 = Math.floor(y2 * devicePixelRatio);
 
-    let data = nCtx.createImageData(nCanv.width, nCanv.height);
-    for (let x = x1; x < x2; ) {
-        for (let y = y1; y < y2; ) {
+    const data = nCtx.createImageData(nCanv.width, nCanv.height);
+    for (let x = x1; x < x2;) {
+        for (let y = y1; y < y2;) {
             // The noise value from octaves will be applied to the alpha
-            let val = octaves(
-                x / devicePixelRatio,
-                y / devicePixelRatio,
-                param,
-            );
-            let index = y * data.width * 4 + x * 4;
+            const val = octaves(x / devicePixelRatio, y / devicePixelRatio, param);
+            const index = y * data.width * 4 + x * 4;
 
             data.data[index] = r;
             data.data[index + 1] = g;
@@ -81,7 +64,7 @@ function milkyway(
  *
  * This is not normally called in production.
  */
-function drawMilkyway(drawing: Drawing) {
+export function drawMilkyway(drawing: Drawing) {
     const { ctx } = drawing;
     milkyway("#0047b588", 0, 440, 0, 350, [
         {

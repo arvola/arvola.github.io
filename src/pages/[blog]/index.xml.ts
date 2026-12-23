@@ -1,13 +1,12 @@
 import rss from "@astrojs/rss";
-import type { APIRoute, GetStaticPaths } from "astro";
-import { BLOGS, type BlogDef, blogSegment, blogUrl, postUrl } from "../../blogs.ts";
-import { getPublishedPosts } from "../../lib/blog-content.ts";
+import type { APIRoute } from "astro";
+import { blogPaths, type BlogPageProps, blogUrl, postUrl } from "../../lib/blogs/routes.ts";
+import { getPublishedPosts } from "../../lib/blogs/content.ts";
 
-export const getStaticPaths = (() =>
-    BLOGS.map((blog) => ({ params: { blog: blogSegment(blog) }, props: { blog } }))) satisfies GetStaticPaths;
+export const getStaticPaths = () => blogPaths();
 
 /** The blog's RSS feed at `<basePath>/index.xml`, the same URL the Hugo site used. */
-export const GET: APIRoute<{ blog: BlogDef }> = async ({ props, site }) => {
+export const GET: APIRoute<BlogPageProps> = async ({ props, site }) => {
     const { blog } = props;
     const posts = await getPublishedPosts(blog);
 

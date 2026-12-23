@@ -1,13 +1,13 @@
 import CSL from "citeproc";
 import style from "./chicago.csl?raw";
 import locale from "./en-US.xml?raw";
-import { decodeNote, type Citation, type Library } from "./model";
+import { decodeNote, type Citation, type Library } from "./model.ts";
 
 export type ReferenceContent = { format: "html" | "markdown"; value: string };
 
 function citationItem({ source, prefix, suffix, locator, label }: Citation) {
     const base = { id: source, prefix: prefix ? prefix + " " : "" };
-    let location = "";
+    let location: string;
     if (label === "measure") location = (/[-–—,]/.test(locator) ? "mm. " : "m. ") + locator;
     else if (label === "movement") location = "mvt. " + locator;
     else if (label === "timestamp" || label === "custom") location = locator;
@@ -47,7 +47,7 @@ export function formatNotes(
                     retrieveLocale: () => locale,
                     retrieveItem: (id) => structuredClone(library.get(String(id))!),
                     variableWrapper({ itemData, variableNames }, before, html, after) {
-                        if (variableNames.some(name => name === "title" || name === "title-short")) {
+                        if (variableNames.some((name) => name === "title" || name === "title-short")) {
                             const { DOI, URL: url } = itemData;
                             const target = typeof DOI === "string" && DOI ? `https://doi.org/${DOI}` : url;
                             if (typeof target === "string" && /^https?:\/\//i.test(target) && URL.canParse(target)) {
@@ -68,7 +68,7 @@ export function formatNotes(
             });
             for (const [position, html] of changes) notes[positions[position]] = { format: "html", value: html };
         } catch (error) {
-            throw new Error(`Note ${index + 1}: ${error instanceof Error ? error.message : error}`);
+            throw new Error(`Note ${index + 1}: ${error instanceof Error ? error.message : error}`, { cause: error });
         }
     }
     const list = notes

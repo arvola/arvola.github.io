@@ -1,5 +1,5 @@
-import { AnySpec } from "./drawing/elements";
-import {bigClouds, mediumClouds, smallClouds} from "./drawing/elements/clouds.ts";
+import type { AnySpec } from "./drawing/elements/index.ts";
+import { bigClouds, mediumClouds, smallClouds } from "./drawing/elements/clouds.ts";
 
 export const daytimeSpec: AnySpec[] = [
     {
@@ -7,14 +7,14 @@ export const daytimeSpec: AnySpec[] = [
         stops: [
             {
                 color: "sky",
-                width: 0
+                width: 0,
             },
             {
                 color: "lightSky",
-                width: 110
-            }
+                width: 110,
+            },
         ],
-        height: 0.4
+        height: 0.4,
     },
     {
         type: "halo",
@@ -41,7 +41,7 @@ export const daytimeSpec: AnySpec[] = [
         stops: [
             {
                 width: 25,
-                color: "#00000000"
+                color: "#00000000",
             },
             {
                 width: 25,
@@ -52,7 +52,7 @@ export const daytimeSpec: AnySpec[] = [
                 color: ["sun", 0.1],
             },
         ],
-        banded: true
+        banded: true,
     },
     {
         type: "sun",
@@ -60,7 +60,7 @@ export const daytimeSpec: AnySpec[] = [
         y: 20,
         radius: 25,
         fill: "sun",
-        stroke: "sunner"
+        stroke: "sunner",
     },
     {
         type: "clouds",
@@ -85,14 +85,14 @@ export const cloudyDay: AnySpec[] = [
         stops: [
             {
                 color: "sky",
-                width: 0
+                width: 0,
             },
             {
                 color: "lightSky",
-                width: 110
-            }
+                width: 110,
+            },
         ],
-        height: 0.4
+        height: 0.4,
     },
     {
         type: "halo",
@@ -119,7 +119,7 @@ export const cloudyDay: AnySpec[] = [
         stops: [
             {
                 width: 25,
-                color: "#00000000"
+                color: "#00000000",
             },
             {
                 width: 25,
@@ -130,7 +130,7 @@ export const cloudyDay: AnySpec[] = [
                 color: ["sun", 0.1],
             },
         ],
-        banded: true
+        banded: true,
     },
     {
         type: "sun",
@@ -138,7 +138,7 @@ export const cloudyDay: AnySpec[] = [
         y: 20,
         radius: 25,
         fill: "sun",
-        stroke: "sunner"
+        stroke: "sunner",
     },
     {
         type: "clouds",
@@ -162,7 +162,7 @@ export const cloudyDay: AnySpec[] = [
     },
     {
         type: "ground",
-        darken: 0.1
+        darken: 0.1,
     },
 ];
 
@@ -172,14 +172,14 @@ export const overcastDay: AnySpec[] = [
         stops: [
             {
                 color: "#b6cdcb",
-                width: 0
+                width: 0,
             },
             {
                 color: "#b8d3d2",
-                width: 110
-            }
+                width: 110,
+            },
         ],
-        height: 0.4
+        height: 0.4,
     },
     {
         type: "clouds",
@@ -230,7 +230,7 @@ export const overcastDay: AnySpec[] = [
     },
     {
         type: "ground",
-        darken: 0.4
+        darken: 0.4,
     },
 ];
 
@@ -240,14 +240,14 @@ export const rainyDay: AnySpec[] = [
         stops: [
             {
                 color: "#8a9e9d",
-                width: 0
+                width: 0,
             },
             {
                 color: "#7c8f8c",
-                width: 110
-            }
+                width: 110,
+            },
         ],
-        height: 0.4
+        height: 0.4,
     },
     {
         type: "clouds",
@@ -291,7 +291,7 @@ export const rainyDay: AnySpec[] = [
         layer: "overlay",
         type: "rain",
         colors: ["#c4d6e122", "#c4d6e122", "#c4d6e188"],
-        tilt: 20
+        tilt: 20,
     },
     {
         layer: "overlay",
@@ -325,6 +325,6 @@ export const rainyDay: AnySpec[] = [
     },
     {
         type: "ground",
-        darken: 0.5
+        darken: 0.5,
     },
 ];

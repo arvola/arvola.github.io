@@ -1,6 +1,16 @@
+import type { IconName } from "../icons.ts";
+
+export const sectionLabels = {
+    latest: "Latest",
+    repertoire: "Repertoire",
+    archives: "Archives",
+    about: "About",
+} as const;
+export type BlogSection = keyof typeof sectionLabels;
+
 /**
- * The blog registry. Content collections, routes, the RSS feeds and the CMS collections are all
- * derived from this list, so adding a blog means adding one entry here and creating its content folder.
+ * The registry drives collections, routes, the home directory and blog navigation.
+ * The section order is the navigation order. Each section has its own page template.
  */
 export interface BlogDef {
     /** Collection name and content folder name under `src/content/blogs/`. */
@@ -13,15 +23,21 @@ export interface BlogDef {
     basePath: string;
     /** Collection label in the CMS sidebar. */
     label: string;
+    directory: { title: string; description: string; icon: IconName };
+    sections: readonly ["latest", ...Exclude<BlogSection, "latest">[]];
+    showThumbnails: boolean;
 }
 
-export const BLOGS: BlogDef[] = [
+export const BLOGS: readonly BlogDef[] = [
     {
         id: "woodwork",
         title: "Arvola Woodwork",
         label: "Woodworking blog",
         description: "Mikael's woodworking journal.",
         basePath: "/woodwork",
+        directory: { title: "Woodwork", description: "Notes from the workshop.", icon: "hammer-fill" },
+        sections: ["latest", "archives", "about"],
+        showThumbnails: true,
     },
     {
         id: "piano",
@@ -29,6 +45,9 @@ export const BLOGS: BlogDef[] = [
         label: "Piano blog",
         description: "A journal about learning to play and understand the music of Frédéric Chopin.",
         basePath: "/piano",
+        directory: { title: "Piano", description: "A journey through Chopin.", icon: "music-2-fill" },
+        sections: ["latest", "repertoire", "archives", "about"],
+        showThumbnails: false,
     },
 ];
 
@@ -37,19 +56,6 @@ export const BLOG_CONTENT_ROOT = "src/content/blogs";
 /** The folder holding the blog's page bundles, relative to the project root. */
 export function blogContentDir(blog: BlogDef): string {
     return `${BLOG_CONTENT_ROOT}/${blog.id}`;
-}
-
-/** The route parameter for the blog, i.e. its base path without the leading slash. */
-export function blogSegment(blog: BlogDef): string {
-    return blog.basePath.replace(/^\//, "");
-}
-
-export function blogUrl(blog: BlogDef): string {
-    return `${blog.basePath}/`;
-}
-
-export function postUrl(blog: BlogDef, slug: string): string {
-    return `${blog.basePath}/${slug}/`;
 }
 
 /**

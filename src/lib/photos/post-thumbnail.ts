@@ -1,12 +1,11 @@
 import { posix } from "node:path";
 import type { ImageMetadata } from "astro";
-import { figurePattern, readFigure } from "../admin/components/figure.ts";
-import type { BlogPost } from "./blog-content.ts";
+import { readFigures } from "./figure.ts";
+import type { BlogPost } from "../blogs/content.ts";
 
 const photos = import.meta.glob<ImageMetadata>("/src/content/blogs/**/*.{avif,gif,jpeg,jpg,png,webp}", {
     import: "default",
 });
-const figures = new RegExp(figurePattern, "gm");
 
 function decodeImagePath(path: string) {
     try {
@@ -26,8 +25,9 @@ export async function getPostThumbnail(post: BlogPost) {
         const load = photos[posix.join("/", folder, imagePath)] ?? photos[posix.join("/", folder, source)];
         if (!load) continue;
 
-        const figure = Array.from((post.body ?? "").matchAll(figures), readFigure)
-            .find((photo) => posix.normalize(decodeImagePath(photo.src)) === posix.normalize(imagePath));
+        const figure = readFigures(post.body ?? "").find(
+            (photo) => posix.normalize(decodeImagePath(photo.src)) === posix.normalize(imagePath),
+        );
         return { src: await load(), alt: figure?.alt ?? "" };
     }
 }

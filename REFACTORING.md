@@ -1,0 +1,18 @@
+# Refactoring progress
+
+## Completed
+
+1. **Conventions and tooling.** Prettier formats the code. ESLint checks TypeScript and Astro files and enforces the boundary between shared modules and UI code. The Pages workflow runs both checks.
+2. **Content.** Shared CMS field handling, validation errors and photo serialization live in `src/lib`. File loaders and data parsers can be tested separately.
+3. **Blog presentation.** The blog registry supplies navigation and page availability. Shared Astro components render document metadata, icons, post dates, keywords and composition links.
+
+## Remaining phases
+
+4. **Piano and references.** Consolidate versioned marker parsing, serialization and shared presentation rules. Test the journey from an editor marker to a published callout.
+5. **CMS.** Split collection configuration and preview code by feature. Isolate Sveltia DOM workarounds and document how to check them during upgrades.
+6. **Header.** Capture the twelve time and weather combinations before changing scene state, canvas layers or the rendering lifecycle.
+7. **Follow-up.** Review [the smaller issues](TODO.md) against the resulting structure.
+
+## Verification
+
+Compare a production build with the previous build for page paths, aliases, feed contents, readable text, image descriptions, internal destinations and fragment IDs. Optimized asset filenames can change when the image service moves. Exercise the CMS previews in a signed-in session when changing editor behavior.

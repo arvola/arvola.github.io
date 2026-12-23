@@ -1,4 +1,4 @@
-import { ColorMap } from "./color.ts";
+import type { ColorMap } from "./color.ts";
 
 export interface Canvases {
     base: HTMLCanvasElement;
@@ -36,7 +36,7 @@ export function resizeCanvases(drawing: Drawing): Drawing {
     const { canvas, ctx, height } = drawing;
 
     // Enlarge the canvases by the device pixel ratio to improve graphics quality
-    for (let it of Object.values(canvas)) {
+    for (const it of Object.values(canvas)) {
         it.width = width * devicePixelRatio;
         it.height = height * devicePixelRatio;
         it.style.width = `${width}px`;
@@ -54,7 +54,7 @@ export function resizeCanvases(drawing: Drawing): Drawing {
 }
 
 export function initCanvases(canvas: Canvases): Drawing {
-    let ctx: Contexts = {
+    const ctx: Contexts = {
         base: canvas.base.getContext("2d")!,
         ground: canvas.ground.getContext("2d")!,
         overlay: canvas.overlay.getContext("2d")!,

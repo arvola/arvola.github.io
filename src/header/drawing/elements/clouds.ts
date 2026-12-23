@@ -1,5 +1,5 @@
-import { LayerSpec, SpecDrawingFunc } from "./base.ts";
-import { addColorStops, colorFromSpec, ColorMap, ColorSpec } from "../color.ts";
+import type { LayerSpec, SpecDrawingFunc } from "./base.ts";
+import { addColorStops, colorFromSpec, type ColorSpec } from "../color.ts";
 import { cloud2 } from "../../cloud.ts";
 
 export interface CloudsSpec extends LayerSpec {
@@ -9,20 +9,20 @@ export interface CloudsSpec extends LayerSpec {
     singleGradient?: boolean;
 }
 
-export const drawClouds: SpecDrawingFunc<CloudsSpec> = (spec, {ctx, c, height}) => {
+export const drawClouds: SpecDrawingFunc<CloudsSpec> = (spec, { ctx, c, height }) => {
     let gradient: [string, string] | CanvasGradient;
 
     if (spec.singleGradient) {
         gradient = ctx.createLinearGradient(0, 0, 0, height);
         addColorStops(gradient, spec.colors, c);
     } else {
-        gradient = [colorFromSpec(spec.colors[0], c), colorFromSpec(spec.colors[1], c)]
+        gradient = [colorFromSpec(spec.colors[0], c), colorFromSpec(spec.colors[1], c)];
     }
 
-    for (let it of spec.clouds) {
+    for (const it of spec.clouds) {
         cloud2(ctx, gradient, it[0], it[1], it[2]);
     }
-}
+};
 export type CloudData = [number, number, number][];
 
 export const bigClouds: CloudData[] = [

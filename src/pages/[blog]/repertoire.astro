@@ -1,57 +1,99 @@
 ---
 import "../../styles/repertoire.css";
-import { ICONS } from "../../icons";
+import Icon from "../../components/Icon.astro";
 import BlogLayout from "../../layouts/BlogLayout.astro";
-import { getBlog, postUrl } from "../../blogs";
-import { getPublishedPosts } from "../../lib/blog-content";
-import { formatPostDate } from "../../lib/post-date";
-import { repertoire, compositionName } from "../../lib/repertoire";
-import { renderRepertoireNotes } from "../../lib/repertoire-notes";
-import { library } from "../../references/library";
-import { renderReferenceSections } from "../../references/publish";
+import { blogPaths, type BlogPageProps as Props, postUrl } from "../../lib/blogs/routes.ts";
+import { getPublishedPosts } from "../../lib/blogs/content.ts";
+import PostDate from "../../components/blog/PostDate.astro";
+import { repertoire } from "../../lib/piano/catalogue.ts";
+import { compositionName } from "../../lib/piano/repertoire.ts";
+import { renderRepertoireNotes } from "../../lib/piano/repertoire-notes.ts";
+import { library } from "../../references/library.ts";
+import { renderReferenceSections } from "../../references/publish.ts";
 
-const blog = getBlog("piano");
+export const getStaticPaths = () => blogPaths("repertoire");
+const { blog } = Astro.props;
 const posts = await getPublishedPosts(blog);
 const works = [...repertoire.values()];
-const working = works.filter(work => work.status === "working");
-const learned = works.filter(work => work.status === "learned").length;
+const working = works.filter((work) => work.status === "working");
+const learned = works.filter((work) => work.status === "learned").length;
 const { bodies: notesByWork, endnotes } = renderReferenceSections(
-    works.map(work => work.notes?.trim() ? renderRepertoireNotes(work.notes) : ""),
+    works.map((work) => (work.notes?.trim() ? renderRepertoireNotes(work.notes) : "")),
     library,
     "Piano repertoire",
     "repertoire",
 );
 ---
-<BlogLayout blog={blog} section="repertoire" title="Repertoire" description="The Chopin pieces I'm working on, those I've learned and journal entries about each work.">
+
+<BlogLayout
+    blog={blog}
+    section="repertoire"
+    title="Repertoire"
+    description="The Chopin pieces I'm working on, those I've learned and journal entries about each work."
+>
     <div class="blog-listing repertoire">
         <header class="piano-intro">
             <h1>Chopin repertoire</h1>
             <section class="catalogue-intro">
                 <h2>About this catalogue</h2>
-                <p>I’m basing this catalogue primarily on the National Edition (<i lang="pl">Wydanie Narodowe Dzieł Fryderyka Chopina</i>, abbreviated WN). I’m putting it together for my own use as a pianist, and I’d like to play some works that aren’t in the National Edition. For those I’ll draw on other sources.</p>
-                <p>I use the short titles given in the WN source commentaries. For example, I list <a href="#chopin-op18">op. 18</a> as “Waltz in E flat major” because that’s what the commentary calls it, even though both Chopin’s autograph manuscript and the WN score bear the title <i lang="fr">Valse brillante</i>. In the notes I give some of the more familiar alternative titles and cite their sources.</p>
-                <p>I put posthumous opus numbers in square brackets, starting with op. 66. I list works with opus numbers first, in opus order, followed by the remaining works with WN numbers, in WN order. I haven’t yet decided how to arrange the rest.</p>
+                <p>
+                    I’m basing this catalogue primarily on the National Edition (
+                    <i lang="pl">Wydanie Narodowe Dzieł Fryderyka Chopina</i>, abbreviated WN). I’m putting it together
+                    for my own use as a pianist, and I’d like to play some works that aren’t in the National Edition.
+                    For those I’ll draw on other sources.
+                </p>
+                <p>
+                    I use the short titles given in the WN source commentaries. For example, I list{" "}
+                    <a href="#chopin-op18">op. 18</a> as “Waltz in E flat major” because that’s what the commentary
+                    calls it, even though both Chopin’s autograph manuscript and the WN score bear the title{" "}
+                    <i lang="fr">Valse brillante</i>. In the notes I give some of the more familiar alternative titles
+                    and cite their sources.
+                </p>
+                <p>
+                    I put posthumous opus numbers in square brackets, starting with op. 66. I list works with opus
+                    numbers first, in opus order, followed by the remaining works with WN numbers, in WN order. I
+                    haven’t yet decided how to arrange the rest.
+                </p>
             </section>
             {working.length > 0 && (
-                <p>Currently learning {working.map((work, index) => (
-                    <Fragment>{index > 0 && " · "}<a href={`#${work.id}`}>{compositionName(work)}</a></Fragment>
-                ))}</p>
+                <p>
+                    Currently learning{" "}
+                    {working.map((work, index) => (
+                        <Fragment>
+                            {index > 0 && " · "}
+                            <a href={`#${work.id}`}>{compositionName(work)}</a>
+                        </Fragment>
+                    ))}
+                </p>
             )}
-            <p>I mark a piece as “Learned” when I’ve made a single-take recording that sounds passable to a casual listener and has no glaring mistakes.</p>
+            <p>
+                I mark a piece as “Learned” when I’ve made a single-take recording that sounds passable to a casual
+                listener and has no glaring mistakes.
+            </p>
         </header>
         <fieldset>
             <legend>Show compositions</legend>
-            <label><input type="radio" name="progress" value="all" checked/> All pieces <span>{works.length}</span></label>
-            <label><input type="radio" name="progress" value="working"/> Working on <span>{working.length}</span></label>
-            <label><input type="radio" name="progress" value="learned"/> Learned <span>{learned}</span></label>
+            <label>
+                <input type="radio" name="progress" value="all" checked /> All pieces <span>{works.length}</span>
+            </label>
+            <label>
+                <input type="radio" name="progress" value="working" /> Working on <span>{working.length}</span>
+            </label>
+            <label>
+                <input type="radio" name="progress" value="learned" /> Learned <span>{learned}</span>
+            </label>
         </fieldset>
         <div class="search" hidden>
-            <input type="search" aria-label="Search compositions" placeholder="Search titles, catalogue numbers, tags or notes" />
+            <input
+                type="search"
+                aria-label="Search compositions"
+                placeholder="Search titles, catalogue numbers, tags or notes"
+            />
             <output aria-live="polite"></output>
         </div>
         <ul class="works" role="list">
             {works.map((work, index) => {
-                const entries = posts.filter(post => post.data.compositions?.includes(work.id));
+                const entries = posts.filter((post) => post.data.compositions?.includes(work.id));
                 const notes = notesByWork[index];
                 return (
                     <li id={work.id} data-status={work.status}>
@@ -63,30 +105,36 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
                             <div class="details">
                                 {work.tags.length > 0 && (
                                     <ul class="tags" role="list" aria-label="Tags">
-                                        {work.tags.map(tag => <li>{tag}</li>)}
+                                        {work.tags.map((tag) => (
+                                            <li>{tag}</li>
+                                        ))}
                                     </ul>
                                 )}
                                 {work.status !== "listed" && (
                                     <span class="progress">
-                                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"
-                                            set:html={ICONS[work.status === "working" ? "progress-50-line" : "check-line"]} />
+                                        <Icon
+                                            size={16}
+                                            name={work.status === "working" ? "progress-50-line" : "check-line"}
+                                        />
                                         {work.status === "working" ? "Working on" : "Learned"}
                                     </span>
                                 )}
                             </div>
                         )}
                         {notes && <div class="notes" set:html={notes} />}
-                        {entries.map(post => (
+                        {entries.map((post) => (
                             <div class="entry">
                                 <a href={postUrl(blog, post.id)}>{post.data.title}</a>
-                                <time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+                                <PostDate date={post.data.date} />
                             </div>
                         ))}
                     </li>
                 );
             })}
         </ul>
-        <p class="blog-empty" hidden>No pieces match these filters.</p>
+        <p class="blog-empty" hidden>
+            No pieces match these filters.
+        </p>
         {endnotes && <div class="references" set:html={endnotes} />}
     </div>
 </BlogLayout>
@@ -97,12 +145,17 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
     const filters = root.querySelector("fieldset")!;
     const empty = root.querySelector<HTMLElement>(".blog-empty")!;
     const count = root.querySelector("output")!;
-    const normalize = (value: string) => value.toLowerCase().normalize("NFD")
-        .replace(/\p{M}/gu, "").replace(/♭/g, "flat").replace(/[#♯]/g, "sharp")
-        .replace(/[^a-z0-9]/g, "");
-    const rows = Array.from(root.querySelectorAll<HTMLElement>(".works > li"), row => ({
+    const normalize = (value: string) =>
+        value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/\p{M}/gu, "")
+            .replace(/♭/g, "flat")
+            .replace(/[#♯]/g, "sharp")
+            .replace(/[^a-z0-9]/g, "");
+    const rows = Array.from(root.querySelectorAll<HTMLElement>(".works > li"), (row) => ({
         row,
-        text: Array.from(row.querySelectorAll(".piece, .tags > li, .notes"), part =>
+        text: Array.from(row.querySelectorAll(".piece, .tags > li, .notes"), (part) =>
             normalize(part.textContent ?? ""),
         ),
     }));
@@ -111,7 +164,8 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
         const query = normalize(search.value);
         let matches = 0;
         for (const { row, text } of rows) {
-            row.hidden = (status !== "all" && row.dataset.status !== status) || !text.some(part => part.includes(query));
+            row.hidden =
+                (status !== "all" && row.dataset.status !== status) || !text.some((part) => part.includes(query));
             if (!row.hidden) matches++;
         }
         count.value = query ? String(matches) : "";
@@ -130,11 +184,16 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
     search.addEventListener("input", filter);
     window.addEventListener("hashchange", () => revealTarget(location.hash));
     root.addEventListener("click", (event) => {
-        if (event.defaultPrevented || event.button !== 0 ||
-            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        const link = event.target instanceof Element
-            ? event.target.closest<HTMLAnchorElement>('a[href^="#"]')
-            : null;
+        if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey
+        )
+            return;
+        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
         if (link) revealTarget(link.hash);
     });
     window.addEventListener("pageshow", () => {
@@ -209,7 +268,8 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
         color: var(--text-muted);
     }
 
-    label span, time {
+    label span,
+    .entry :global(time) {
         color: var(--text-muted);
         font: 400 0.8125rem/1.5 var(--font-ui);
     }

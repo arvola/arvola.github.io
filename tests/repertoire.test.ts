@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { compositionName, readRepertoire, repertoire } from "../src/lib/repertoire";
-import { blogCollection } from "../src/admin/config";
-import { getBlog } from "../src/blogs";
-import { compositionComponent } from "../src/admin/components/composition";
-import { renderMentions } from "../src/lib/composition-mentions";
+import { repertoire } from "../src/lib/piano/catalogue.ts";
+import { compositionName, readRepertoire } from "../src/lib/piano/repertoire.ts";
+import { blogCollection } from "../src/admin/config.ts";
+import { getBlog } from "../src/lib/blogs/registry.ts";
+import { compositionComponent } from "../src/admin/components/composition.ts";
+import { renderMentions } from "../src/lib/piano/composition-mentions.ts";
 
 const prelude = { id: "chopin-op28-4", title: "Prelude in E minor", catalogue: "op. 28, no. 4" };
 
@@ -49,21 +50,23 @@ describe("piano repertoire", () => {
     });
 
     it("keeps editorial order and distinguishes unmarked pieces from progress", () => {
-        const works = readRepertoire([
-            prelude,
-            { id: "waltz", title: "Waltz", status: "learned" },
-            { id: "etude", title: "Étude", status: "working" },
-        ]);
+        const works = readRepertoire({
+            works: [
+                prelude,
+                { id: "waltz", title: "Waltz", status: "learned" },
+                { id: "etude", title: "Étude", status: "working" },
+            ],
+        });
         expect([...works.values()].map((work) => work.status)).toEqual(["listed", "learned", "working"]);
         expect(compositionName(works.get(prelude.id)!)).toBe("Prelude in E minor, op. 28, no. 4");
         expect(compositionName(works.get("waltz")!)).toBe("Waltz");
-        expect(readRepertoire(null).size).toBe(0);
+        expect(readRepertoire({ works: null }).size).toBe(0);
     });
 
     it("rejects repeated or invalid anchors and invalid status values", () => {
-        expect(() => readRepertoire([prelude, prelude])).toThrow(/Duplicate composition/);
-        expect(() => readRepertoire([{ ...prelude, id: "bad id" }])).toThrow();
-        expect(() => readRepertoire([{ ...prelude, status: "unknown" }])).toThrow();
+        expect(() => readRepertoire({ works: [prelude, prelude] })).toThrow(/Duplicate composition/);
+        expect(() => readRepertoire({ works: [{ ...prelude, id: "bad id" }] })).toThrow();
+        expect(() => readRepertoire({ works: [{ ...prelude, status: "unknown" }] })).toThrow();
     });
 
     it("uses the repertoire IDs for the piano post picker only", () => {

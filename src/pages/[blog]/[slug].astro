@@ -1,12 +1,14 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
-import { type BlogDef, blogSegment, blogUrl } from "../../blogs.ts";
+import type { BlogDef } from "../../lib/blogs/registry.ts";
+import { blogSegment, blogUrl } from "../../lib/blogs/routes.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
-import CompositionLinks from "../../components/CompositionLinks.astro";
+import PostTags from "../../components/blog/PostTags.astro";
+import CompositionLinks from "../../components/blog/CompositionLinks.astro";
 import PianoReferences from "../../components/PianoReferences.astro";
-import { type BlogPost, getAllPublishedPosts } from "../../lib/blog-content.ts";
-import { formatPostDate } from "../../lib/post-date.ts";
+import { type BlogPost, getAllPublishedPosts } from "../../lib/blogs/content.ts";
+import PostDate from "../../components/blog/PostDate.astro";
 import "../../styles/gallery.css";
 
 export const getStaticPaths = (async () =>
@@ -23,26 +25,23 @@ interface Props {
 const { blog, post } = Astro.props;
 const { Content } = await render(post);
 ---
+
 <BlogLayout blog={blog} section="latest" title={post.data.title} description={post.data.summary} type="article">
     <article class="post">
         <header class="post-header">
             <h1>{post.data.title}</h1>
-            <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
-            {blog.id === "piano" && !!post.data.compositions?.length && (
-                <CompositionLinks ids={post.data.compositions}/>
-            )}
-            {post.data.tags.length > 0 && (
-                <ul class="post-tags" role="list" aria-label="Keywords">
-                    {post.data.tags.map((tag) => <li>{tag}</li>)}
-                </ul>
-            )}
+            <PostDate class="post-meta" date={post.data.date} />
+            <CompositionLinks blog={blog} ids={post.data.compositions} />
+            <PostTags tags={post.data.tags} />
         </header>
         <div class="post-body">
             {blog.id === "piano" ? (
                 <PianoReferences article={post.id}>
-                    <Content/>
+                    <Content />
                 </PianoReferences>
-            ) : <Content/>}
+            ) : (
+                <Content />
+            )}
         </div>
         <footer class="post-footer">
             <a href={blogUrl(blog)}>&larr; All posts</a>
@@ -51,7 +50,7 @@ const { Content } = await render(post);
 </BlogLayout>
 
 <script>
-    import { enhanceGallery } from "../../gallery.ts";
+    import { enhanceGallery } from "../../lib/photos/enhance-gallery.ts";
 
     // The fallback src is the largest optimized version. Preserve authored links.
     for (const image of document.querySelectorAll<HTMLImageElement>(".post-body img[srcset]")) {

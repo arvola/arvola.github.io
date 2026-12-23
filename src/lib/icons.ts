@@ -1,28 +1,8 @@
 // Icon path data adapted from MingCute (https://www.mingcute.com/)
-// Modified; licensed under Apache 2.0 (see licenses/APACHE-2.0.txt)
+// Modified; licensed under Apache 2.0 (see LICENSES/APACHE-2.0.txt)
 
-export type IconColor =
-    | "red"
-    | "orange"
-    | "gold"
-    | "green"
-    | "teal"
-    | "blue"
-    | "violet"
-    | "rose"
-    | "neutral";
-
-export const ICON_COLORS: readonly IconColor[] = [
-    "red",
-    "orange",
-    "gold",
-    "green",
-    "teal",
-    "blue",
-    "violet",
-    "rose",
-    "neutral",
-];
+export const ICON_COLORS = ["red", "orange", "gold", "green", "teal", "blue", "violet", "rose", "neutral"] as const;
+export type IconColor = (typeof ICON_COLORS)[number];
 
 export function isIconColor(value: unknown): value is IconColor {
     return typeof value === "string" && (ICON_COLORS as readonly string[]).includes(value);
@@ -155,11 +135,11 @@ export function isIconName(name: unknown): name is IconName {
 /**
  * Returns the full `<svg>` markup for an icon, or null for an unknown name. Safe to use on the server.
  */
-export function iconSvg(name: string): string | null {
+export function iconSvg(name: string, size = 24): string | null {
     if (!isIconName(name)) {
         return null;
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 }
 
 export function categoryIcon(icon?: string): string | null {
@@ -167,20 +147,14 @@ export function categoryIcon(icon?: string): string | null {
     return name ? iconSvg(name) : null;
 }
 
+export function resolveBookmarkIcon(icon?: string): IconName {
+    return isIconName(icon) ? icon : DEFAULT_BOOKMARK_ICON;
+}
+
 export function bookmarkIcon(icon?: string): string | null {
-    return (icon ? iconSvg(icon) : null) ?? iconSvg(DEFAULT_BOOKMARK_ICON);
+    return iconSvg(resolveBookmarkIcon(icon));
 }
 
 export function bookmarkColor(color: unknown): IconColor {
     return isIconColor(color) ? color : "neutral";
-}
-
-export function createIconElement(name: string): SVGSVGElement | null {
-    const svg = iconSvg(name);
-    if (!svg) {
-        return null;
-    }
-    const template = document.createElement("template");
-    template.innerHTML = svg;
-    return template.content.firstElementChild as SVGSVGElement | null;
 }

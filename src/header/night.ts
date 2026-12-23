@@ -1,9 +1,9 @@
 import milky from "../img/milkyway.png?url";
-import {AnySpec} from "./drawing/elements";
-import {bigClouds, mediumClouds, smallClouds} from "./drawing/elements/clouds.ts";
+import type { AnySpec } from "./drawing/elements/index.ts";
+import { bigClouds, mediumClouds, smallClouds } from "./drawing/elements/clouds.ts";
 
 export const overcastNight: AnySpec[] = [
-            {
+    {
         type: "sky",
         stops: [
             {
@@ -64,12 +64,12 @@ export const overcastNight: AnySpec[] = [
         ],
     },
     {
-        type: "ground"
-    }
-]
+        type: "ground",
+    },
+];
 
 export const nightRain: AnySpec[] = [
-            {
+    {
         type: "sky",
         stops: [
             {
@@ -132,15 +132,15 @@ export const nightRain: AnySpec[] = [
     {
         type: "rain",
         colors: ["#c4d6e111", "#c4d6e122", "#B5A3DC9C"],
-        tilt: 20
+        tilt: 20,
     },
     {
-        type: "ground"
-    }
-]
+        type: "ground",
+    },
+];
 
 export const nightSpec: AnySpec[] = [
-        {
+    {
         type: "sky",
         stops: [
             {
@@ -173,14 +173,14 @@ export const nightSpec: AnySpec[] = [
     },
     {
         type: "stars",
-        color: "#ffffff"
+        color: "#ffffff",
     },
     {
-        type: "ground"
-    }
+        type: "ground",
+    },
 ];
 export const cloudyNightSpec: AnySpec[] = [
-        {
+    {
         type: "sky",
         stops: [
             {
@@ -213,7 +213,7 @@ export const cloudyNightSpec: AnySpec[] = [
     },
     {
         type: "stars",
-        color: "#ffffff66"
+        color: "#ffffff66",
     },
     {
         type: "clouds",
@@ -226,7 +226,7 @@ export const cloudyNightSpec: AnySpec[] = [
             [1100, 85, mediumClouds[1]],
             [1300, 30, smallClouds[3]],
             [1600, 80, smallClouds[4]],
-        ]
+        ],
     },
     {
         type: "clouds",
@@ -240,9 +240,9 @@ export const cloudyNightSpec: AnySpec[] = [
             [120, 25, smallClouds[0]],
             [450, 50, smallClouds[1]],
             [650, 80, smallClouds[2]],
-        ]
+        ],
     },
     {
-        type: "ground"
-    }
-]
+        type: "ground",
+    },
+];

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { ICONS, resolveCategoryIcon } from "../src/icons.ts";
-import { loadLinks, parseLinks } from "../src/lib/links.ts";
+import { ICONS, resolveCategoryIcon } from "../src/lib/icons.ts";
+import { loadLinks } from "../src/lib/home/load-links.ts";
+import { parseLinks } from "../src/lib/home/links.ts";
 
 describe("links.yml", () => {
     const categories = loadLinks();
@@ -67,7 +68,7 @@ categories:
     });
 
     it("rejects a file without categories and invalid YAML", () => {
-        expect(() => parseLinks("links: []")).toThrow(/does not match the links schema/);
+        expect(() => parseLinks("links: []")).toThrow(/does not match the schema/);
         expect(() => parseLinks("categories: [")).toThrow(/is not valid YAML/);
     });
 });

@@ -1,38 +1,37 @@
 ---
-import type { GetStaticPaths } from "astro";
 import { Image } from "astro:assets";
-import { parse } from "yaml";
-import { BLOGS, type BlogDef, blogSegment, blogUrl, postUrl } from "../../blogs.ts";
-import { ICONS } from "../../icons.ts";
-import pianoSite from "../../content/blogs/piano/site.yml?raw";
+import { blogPaths, type BlogPageProps as Props, blogUrl, postUrl } from "../../lib/blogs/routes.ts";
+import Icon from "../../components/Icon.astro";
+import { loadPianoSite } from "../../lib/piano/load-site.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
-import CompositionLinks from "../../components/CompositionLinks.astro";
-import { getPublishedPosts } from "../../lib/blog-content.ts";
-import { formatPostDate } from "../../lib/post-date.ts";
-import { getPostThumbnail } from "../../lib/post-thumbnail.ts";
+import PostTags from "../../components/blog/PostTags.astro";
+import CompositionLinks from "../../components/blog/CompositionLinks.astro";
+import { getPublishedPosts } from "../../lib/blogs/content.ts";
+import PostDate from "../../components/blog/PostDate.astro";
+import { getPostThumbnail } from "../../lib/photos/post-thumbnail.ts";
 
-export const getStaticPaths = (() =>
-    BLOGS.map((blog) => ({ params: { blog: blogSegment(blog) }, props: { blog } }))) satisfies GetStaticPaths;
-
-interface Props {
-    blog: BlogDef;
-}
+export const getStaticPaths = () => blogPaths();
 
 const { blog } = Astro.props;
 const piano = blog.id === "piano";
 const title = piano ? "Learning Chopin" : "Latest articles";
-const subtitle: string | undefined = piano ? parse(pianoSite).subtitle : undefined;
+const subtitle: string | undefined = piano ? loadPianoSite().subtitle : undefined;
 const recentPosts = (await getPublishedPosts(blog)).slice(0, 6);
-const entries = await Promise.all(recentPosts.map(async (post) => ({
-    post,
-    thumbnail: piano ? undefined : await getPostThumbnail(post),
-})));
+const entries = await Promise.all(
+    recentPosts.map(async (post) => ({
+        post,
+        thumbnail: blog.showThumbnails ? await getPostThumbnail(post) : undefined,
+    })),
+);
 ---
+
 <BlogLayout blog={blog} section="latest" title={title}>
     <div class="blog-listing blog-latest">
         {piano ? (
             <header class="piano-intro">
-                <span class="blog-ornament" aria-hidden="true"><Fragment set:html={ICONS["music-2-fill"]}/></span>
+                <span class="blog-ornament" aria-hidden="true">
+                    <Icon name="music-2-fill" />
+                </span>
                 <h1>{title}</h1>
                 {subtitle && <p>{subtitle}</p>}
             </header>
@@ -57,24 +56,28 @@ const entries = await Promise.all(recentPosts.map(async (post) => ({
                         )}
                         <div class="post-list-copy">
                             <div class={piano ? "piano-entry-meta" : undefined}>
-                                <time class="post-meta" datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
-                                {piano && post.data.category && <span class="piano-category">{post.data.category}</span>}
+                                <PostDate class="post-meta" date={post.data.date} />
+                                {piano && post.data.category && (
+                                    <span class="piano-category">{post.data.category}</span>
+                                )}
                             </div>
-                            {piano && !!post.data.compositions?.length && (
-                                <CompositionLinks ids={post.data.compositions}/>
-                            )}
-                            <h2><a class="post-title-link" href={postUrl(blog, post.id)}>{post.data.title}</a></h2>
+                            <CompositionLinks blog={blog} ids={post.data.compositions} />
+                            <h2>
+                                <a class="post-title-link" href={postUrl(blog, post.id)}>
+                                    {post.data.title}
+                                </a>
+                            </h2>
                             {post.data.summary?.trim() && <p>{post.data.summary}</p>}
-                            {post.data.tags.length > 0 && (
-                                <ul class="post-tags" role="list" aria-label="Keywords">
-                                    {post.data.tags.map((tag) => <li>{tag}</li>)}
-                                </ul>
-                            )}
+                            <PostTags tags={post.data.tags} />
                         </div>
                     </li>
                 ))}
             </ul>
         )}
-        <p class="blog-archive-link"><a href={`${blogUrl(blog)}archives/`}>Browse the archives</a></p>
+        {blog.sections.includes("archives") && (
+            <p class="blog-archive-link">
+                <a href={blogUrl(blog, "archives")}>Browse the archives</a>
+            </p>
+        )}
     </div>
 </BlogLayout>

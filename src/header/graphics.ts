@@ -5,13 +5,11 @@ export const seedText =
     "reed organ plays funny music when smashed together in big fists and given enough speed to crumble with pizzazz in your face loudly proclaiming truth and beauty that at the end is nothing but empty gibberish masquerading as profound but which in itself becomes deeper through its satire of depth oh god how long does this need to be i just want some perlin simplex noise to make pretty stars and maybe some clouds and stuff the galaxy would also be cool i just need it to get to over five hundred twelve so it can be yay";
 export const seed: number[] = [];
 
-
 for (let i = 511; i >= 0; i--) {
-    let one = seedText[i];
-    let two = seedText[i--];
+    const one = seedText[i];
+    const two = seedText[i--];
     seed.push(seedAlpha.indexOf(one) / 27 + seedAlpha.indexOf(two) / 270);
 }
-
 
 const seedFunc = () => {
     let i = 0;
@@ -23,18 +21,13 @@ function circ(x: number, curve = 2) {
     return x === 0
         ? 0
         : x === 1
-            ? 1
-            : x < 0.5
-                ? Math.pow(x, curve) * Math.pow(2, curve - 1)
-                : 1 - Math.pow(-2 * x + 2, curve) / 2;
+          ? 1
+          : x < 0.5
+            ? Math.pow(x, curve) * Math.pow(2, curve - 1)
+            : 1 - Math.pow(-2 * x + 2, curve) / 2;
 }
 
-function sweepIt(
-    pos: number,
-    start: number,
-    end: number,
-    curve?: 2 | 4 | 6 | 8 | 10
-) {
+function sweepIt(pos: number, start: number, end: number, curve?: 2 | 4 | 6 | 8 | 10) {
     if (pos < start) {
         return 0;
     } else if (pos > end) {
@@ -57,9 +50,9 @@ export function octaves(x: number, y: number, param: NoiseParam[]) {
     let cur: NoiseParam["curve"] = 0;
     let xs: NoiseParam["xSweep"];
     let ys: NoiseParam["ySweep"];
-    for (let { f, amp, curve, threshold, xSweep, ySweep } of param) {
+    for (const { f, amp, curve, threshold, xSweep, ySweep } of param) {
         if (amp > 0) {
-            let n = (1 + noise(x * f, y * f)) / 2;
+            const n = (1 + noise(x * f, y * f)) / 2;
             //val = val === -1 ? n : n * val;
             val += n * amp;
             div += amp;
@@ -68,7 +61,6 @@ export function octaves(x: number, y: number, param: NoiseParam[]) {
             xs = xSweep || xs;
             ys = ySweep || ys;
         }
-        ++f;
     }
 
     val = val / div;
@@ -121,19 +113,18 @@ export function bzCurve(ctx: CanvasRenderingContext2D, points: [number, number][
 
     ctx.moveTo(points[0][0], points[0][1]);
 
-    let m = 0;
     let dx1 = 0;
     let dy1 = 0;
 
     let preP = points[0];
 
     for (let i = 1; i < points.length; i++) {
-        let curP = points[i];
-        let nexP = points[i + 1];
+        const curP = points[i];
+        const nexP = points[i + 1];
         let dx2: number;
         let dy2: number;
         if (nexP) {
-            m = gradient(preP, nexP);
+            const m = gradient(preP, nexP);
             dx2 = (nexP[0] - curP[0]) * -f;
             dy2 = dx2 * m * t;
         } else {
@@ -141,18 +132,10 @@ export function bzCurve(ctx: CanvasRenderingContext2D, points: [number, number][
             dy2 = 0;
         }
 
-        ctx.bezierCurveTo(
-            preP[0] - dx1,
-            preP[1] - dy1,
-            curP[0] + dx2,
-            curP[1] + dy2,
-            curP[0],
-            curP[1]
-        );
+        ctx.bezierCurveTo(preP[0] - dx1, preP[1] - dy1, curP[0] + dx2, curP[1] + dy2, curP[0], curP[1]);
 
         dx1 = dx2;
         dy1 = dy2;
         preP = curP;
     }
 }
-

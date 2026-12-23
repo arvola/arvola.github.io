@@ -1,25 +1,10 @@
-import {
-    Drawing,
-    getViewportWidth,
-    initCanvases,
-    resizeCanvases,
-} from "./drawing/canvases.ts";
+import { type Drawing, getViewportWidth, initCanvases, resizeCanvases } from "./drawing/canvases.ts";
 import { colorsFromCanvas } from "./drawing/color.ts";
 import { cloudyDay, daytimeSpec, overcastDay, rainyDay } from "./daytime.ts";
 import { drawSpec } from "./drawing/draw.ts";
-import {
-    eveningCloudy,
-    eveningOvercast,
-    eveningRain,
-    eveningSpec,
-} from "./evening.ts";
-import {
-    cloudyNightSpec,
-    nightRain,
-    nightSpec,
-    overcastNight,
-} from "./night.ts";
-import { AnySpec } from "./drawing/elements";
+import { eveningCloudy, eveningOvercast, eveningRain, eveningSpec } from "./evening.ts";
+import { cloudyNightSpec, nightRain, nightSpec, overcastNight } from "./night.ts";
+import type { AnySpec } from "./drawing/elements/index.ts";
 import { kittyDescriptions, sceneDescriptions } from "./descriptions.ts";
 import { setKittyDescription } from "./drawing/kitty.ts";
 
@@ -143,10 +128,7 @@ export function redrawIfNeeded() {
     }
 }
 
-function updateSceneDescriptions(
-    time: keyof Season,
-    weather: keyof TimeOfDay,
-) {
+function updateSceneDescriptions(time: keyof Season, weather: keyof TimeOfDay) {
     const caption = document.getElementById("scene-caption");
     if (caption) {
         const sceneText = sceneDescriptions[time]?.[weather]?.trim() || "";
@@ -165,15 +147,9 @@ function updateSceneDescriptions(
 
 export function drawScene(season: keyof Scenes, time: keyof Season, weather: keyof TimeOfDay = "clear") {
     if (!drawing) {
-        const base = document.getElementById(
-            "header-canvas",
-        ) as HTMLCanvasElement;
-        const ground = document.getElementById(
-            "ground-canvas",
-        ) as HTMLCanvasElement;
-        const overlay = document.getElementById(
-            "overlay-canvas",
-        ) as HTMLCanvasElement;
+        const base = document.getElementById("header-canvas") as HTMLCanvasElement;
+        const ground = document.getElementById("ground-canvas") as HTMLCanvasElement;
+        const overlay = document.getElementById("overlay-canvas") as HTMLCanvasElement;
 
         drawing = initCanvases({ base, ground, overlay });
     } else if (getViewportWidth() > drawing.width) {
@@ -197,9 +173,7 @@ export function drawScene(season: keyof Scenes, time: keyof Season, weather: key
 
     updateSceneDescriptions(time, weather);
 
-    (document.getElementById(time) as HTMLInputElement).checked =
-        true;
+    (document.getElementById(time) as HTMLInputElement).checked = true;
 
-    (document.getElementById("weather-select") as HTMLInputElement).value =
-        weather;
+    (document.getElementById("weather-select") as HTMLInputElement).value = weather;
 }

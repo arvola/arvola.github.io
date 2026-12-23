@@ -1,12 +1,6 @@
-import "./style.css";
+import "./styles/home.css";
 import { positionAdjust, redrawSprites } from "./header/drawing/kitty.ts";
-import {
-    drawScene,
-    redrawIfNeeded,
-    Scenes,
-    Season,
-    TimeOfDay,
-} from "./header/header.ts";
+import { drawScene, redrawIfNeeded, type Scenes, type Season, type TimeOfDay } from "./header/header.ts";
 
 window.addEventListener("load", () => {
     // Determine current season based on user's locale
@@ -133,11 +127,11 @@ window.addEventListener("keydown", (ev) => {
         return;
     }
 
-    let adj = adjustments.find((it) => it.key === ev.key);
+    const adj = adjustments.find((it) => it.key === ev.key);
 
     if (adj) {
         const shift = ev.getModifierState("Shift");
-        let value = shift ? adj.shiftValue || adj.value : adj.value;
+        const value = shift ? adj.shiftValue || adj.value : adj.value;
         if (adj.op === "*") {
             positionAdjust[adj.attr] *= value;
         } else {

@@ -1,5 +1,5 @@
-import { colorFromSpec, GradienStop, widthColorStops } from "../color.ts";
-import { LayerSpec, SpecDrawingFunc } from "./base.ts";
+import { colorFromSpec, type GradienStop, widthColorStops } from "../color.ts";
+import type { LayerSpec, SpecDrawingFunc } from "./base.ts";
 
 export interface HaloSpec extends LayerSpec {
     type: "halo";
@@ -12,25 +12,18 @@ export interface HaloSpec extends LayerSpec {
 export const drawHalo: SpecDrawingFunc<HaloSpec> = (spec, { ctx, c }) => {
     ctx.beginPath();
     let r0 = 0;
-    let stops = [...spec.stops];
+    const stops = [...spec.stops];
     if (!stops[0].color) {
         r0 = stops[0].width;
         stops.shift();
     }
-    let radius = stops.reduce((acc, val) => acc + val.width, 0);
-    const gradient = ctx.createRadialGradient(
-        spec.x,
-        spec.y,
-        r0,
-        spec.x,
-        spec.y,
-        radius + r0,
-    );
+    const radius = stops.reduce((acc, val) => acc + val.width, 0);
+    const gradient = ctx.createRadialGradient(spec.x, spec.y, r0, spec.x, spec.y, radius + r0);
 
     if (spec.banded) {
         let offset = 0;
         let i = 0;
-        for (let it of stops) {
+        for (const it of stops) {
             ++i;
             if (i === 1 && !it.color) {
                 offset += it.width / radius;

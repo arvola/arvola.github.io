@@ -13,7 +13,7 @@ let latest = 0;
 
 type Step = "done" | "stuck" | (() => void);
 
-const nextFrame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
 function nextStep(pane: HTMLElement, keyPath: string): Step {
     const parts = keyPath.split(".");

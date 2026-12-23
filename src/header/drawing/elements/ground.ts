@@ -1,5 +1,5 @@
-import {colorFromSpec, ColorSpec, darken} from "../color.ts";
-import { SpecDrawingFunc } from "./base.ts";
+import { colorFromSpec, type ColorSpec, darken } from "../color.ts";
+import type { SpecDrawingFunc } from "./base.ts";
 import { bzCurve } from "../../graphics.ts";
 
 export interface GroundSpec {
@@ -9,7 +9,7 @@ export interface GroundSpec {
 }
 
 export const drawGround: SpecDrawingFunc<GroundSpec> = (spec, { ctx, c, width, height }) => {
-    let colors = spec.colors || [
+    const colors = spec.colors || [
         "groundLighter",
         "groundLight",
         "groundMid",
@@ -30,7 +30,7 @@ export const drawGround: SpecDrawingFunc<GroundSpec> = (spec, { ctx, c, width, h
     );
 };
 
-let groundses: [number, number][][] = [
+const groundses: [number, number][][] = [
     [
         [0, 175],
         [172, 127],
@@ -88,12 +88,7 @@ let groundses: [number, number][][] = [
     ],
 ];
 
-export function grounds(
-    ctx: CanvasRenderingContext2D,
-    colors: string[],
-    width = 2200,
-    height = 220,
-) {
+export function grounds(ctx: CanvasRenderingContext2D, colors: string[], width = 2200, height = 220) {
     groundses.map((it, index) => {
         ground(ctx, colors[index], it, width, height);
     });

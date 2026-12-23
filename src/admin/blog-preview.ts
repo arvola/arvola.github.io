@@ -1,8 +1,9 @@
 import { React, renderRichText, type CustomPreviewTemplateProps } from "@sveltia/cms";
-import { formatPostDate } from "../lib/post-date.ts";
-import { library } from "../references/library";
-import { repertoire, compositionName } from "../lib/repertoire";
-import { callout, formatNotes, type ReferenceContent } from "../references/format";
+import { formatPostDate } from "../lib/blogs/post-date.ts";
+import { library } from "../references/library.ts";
+import { repertoire } from "../lib/piano/catalogue.ts";
+import { compositionName } from "../lib/piano/repertoire.ts";
+import { callout, formatNotes, type ReferenceContent } from "../references/format.ts";
 
 const { createElement: h } = React;
 
@@ -15,15 +16,18 @@ function ReferencePreview({ onMentions }: { onMentions: (ids: string) => void })
         if (!output || !body) return;
         let lastPayloads = "";
         const previews: (() => void)[] = [];
-        const clear = () => previews.splice(0).forEach(destroy => destroy());
+        const clear = () => previews.splice(0).forEach((destroy) => destroy());
         const update = () => {
             observer.disconnect();
             const mentions = body.querySelectorAll<HTMLElement>("[data-composition-id]");
-            onMentions(Array.from(mentions, element => element.dataset.compositionId).join(" "));
-            const markers = Array.from(body.querySelectorAll<HTMLElement>("[data-piano-reference]"))
-                .filter(element => !output.contains(element));
-            markers.forEach((element, index) => { element.innerHTML = callout(index + 1); });
-            const payloads = markers.map(element => element.dataset.pianoReference!);
+            onMentions(Array.from(mentions, (element) => element.dataset.compositionId).join(" "));
+            const markers = Array.from(body.querySelectorAll<HTMLElement>("[data-piano-reference]")).filter(
+                (element) => !output.contains(element),
+            );
+            markers.forEach((element, index) => {
+                element.innerHTML = callout(index + 1);
+            });
+            const payloads = markers.map((element) => element.dataset.pianoReference!);
             const key = payloads.join("|");
             if (key !== lastPayloads) {
                 lastPayloads = key;
@@ -31,7 +35,7 @@ function ReferencePreview({ onMentions }: { onMentions: (ids: string) => void })
                 try {
                     // Only insert the static scaffolding. Sveltia renders and sanitizes the content.
                     const parts: ReferenceContent[] = [];
-                    output.innerHTML = formatNotes(payloads, library, part => {
+                    output.innerHTML = formatNotes(payloads, library, (part) => {
                         parts.push(part);
                         return '<div class="reference-content"></div>';
                     });
@@ -41,14 +45,20 @@ function ReferencePreview({ onMentions }: { onMentions: (ids: string) => void })
                         const target = document.createElement("div");
                         target.className = "reference-content";
                         placeholder.replaceWith(target);
-                        previews.push(renderRichText(target, value, { fieldConfig: { format, editor_components: [] } }));
+                        previews.push(
+                            renderRichText(target, value, { fieldConfig: { format, editor_components: [] } }),
+                        );
                     });
                 } catch (error) {
                     clear();
                     output.textContent = `⚠ ${error instanceof Error ? error.message : error}`;
                 }
             }
-            observer.observe(body, { childList: true, subtree: true, attributeFilter: ["data-piano-reference", "data-composition-id"] });
+            observer.observe(body, {
+                childList: true,
+                subtree: true,
+                attributeFilter: ["data-piano-reference", "data-composition-id"],
+            });
         };
         const observer = new MutationObserver(update);
         update();
@@ -69,27 +79,51 @@ export function blogPreview({ entry, widgetFor }: CustomPreviewTemplateProps, bl
     const selected: string[] = entry.getIn(["data", "compositions"])?.toArray() ?? [];
     const compositions = [...new Set([...selected, ...mentions.split(" ").filter(Boolean)])];
 
-    return h("main", { className: "blog blog-main", "data-blog": blogId },
-        h("article", null,
-            h("header", { className: "post-header" },
+    return h(
+        "main",
+        { className: "blog blog-main", "data-blog": blogId },
+        h(
+            "article",
+            null,
+            h(
+                "header",
+                { className: "post-header" },
                 h("h1", { "data-key-path": "title" }, typeof title === "string" ? title : ""),
-                date && Number.isFinite(date.valueOf()) &&
-                    h("time", { className: "post-meta", dateTime: date.toISOString(), "data-key-path": "date" },
+                date &&
+                    Number.isFinite(date.valueOf()) &&
+                    h(
+                        "time",
+                        { className: "post-meta", dateTime: date.toISOString(), "data-key-path": "date" },
                         formatPostDate(date),
                     ),
-                blogId === "piano" && compositions.length > 0 &&
-                    h("ul", { className: "post-tags", role: "list", "aria-label": "Compositions", "data-key-path": "compositions" },
+                blogId === "piano" &&
+                    compositions.length > 0 &&
+                    h(
+                        "ul",
+                        {
+                            className: "post-tags",
+                            role: "list",
+                            "aria-label": "Compositions",
+                            "data-key-path": "compositions",
+                        },
                         compositions.map((id: string) => {
                             const work = repertoire.get(id);
                             return h("li", { key: id }, work ? compositionName(work) : id);
                         }),
                     ),
                 tags?.size > 0 &&
-                    h("ul", { className: "post-tags", role: "list", "aria-label": "Keywords", "data-key-path": "tags" },
+                    h(
+                        "ul",
+                        { className: "post-tags", role: "list", "aria-label": "Keywords", "data-key-path": "tags" },
                         tags.map((tag: string, index: number) => h("li", { key: index }, tag)).toArray(),
                     ),
             ),
-            h("div", { className: "post-body" }, widgetFor("body"), blogId === "piano" && h(ReferencePreview, { onMentions: setMentions })),
+            h(
+                "div",
+                { className: "post-body" },
+                widgetFor("body"),
+                blogId === "piano" && h(ReferencePreview, { onMentions: setMentions }),
+            ),
         ),
     );
 }

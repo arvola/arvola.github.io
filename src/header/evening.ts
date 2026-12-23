@@ -1,5 +1,5 @@
-import { AnySpec } from "./drawing/elements";
-import {bigClouds, mediumClouds, smallClouds} from "./drawing/elements/clouds.ts";
+import type { AnySpec } from "./drawing/elements/index.ts";
+import { bigClouds, mediumClouds, smallClouds } from "./drawing/elements/clouds.ts";
 
 export const eveningSpec: AnySpec[] = [
     {
@@ -57,7 +57,7 @@ export const eveningSpec: AnySpec[] = [
             [1100, 85, mediumClouds[1]],
             [1300, 30, smallClouds[3]],
             [1600, 80, smallClouds[4]],
-        ]
+        ],
     },
     {
         type: "ground",
@@ -127,7 +127,7 @@ export const eveningCloudy: AnySpec[] = [
             [1100, 85, mediumClouds[1]],
             [1300, 30, smallClouds[3]],
             [1600, 80, smallClouds[4]],
-        ]
+        ],
     },
     {
         type: "ground",
@@ -140,7 +140,7 @@ export const eveningOvercast: AnySpec[] = [
         stops: [
             {
                 color: "underground",
-                width:170,
+                width: 170,
             },
             {
                 color: "#352b3a",
@@ -202,7 +202,7 @@ export const eveningOvercast: AnySpec[] = [
     },
     {
         type: "ground",
-        darken: 0.5
+        darken: 0.5,
     },
 ];
 
@@ -212,7 +212,7 @@ export const eveningRain: AnySpec[] = [
         stops: [
             {
                 color: "underground",
-                width:170,
+                width: 170,
             },
             {
                 color: "#251925",
@@ -267,10 +267,10 @@ export const eveningRain: AnySpec[] = [
         layer: "overlay",
         type: "rain",
         colors: ["#c4d6e111", "#c4d6e133", "#DEC4E144"],
-        tilt: 20
+        tilt: 20,
     },
     {
         type: "ground",
-        darken: 0.7
+        darken: 0.7,
     },
 ];

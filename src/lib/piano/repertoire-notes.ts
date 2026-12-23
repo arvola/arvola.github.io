@@ -15,8 +15,12 @@ export function renderRepertoireNotes(notes: string) {
             const closing = child.value === "</span>";
             const opening = closing ? siblings[index - 1] : child;
             const end = closing ? child : siblings[index + 1];
-            return opening?.type === "raw" && citationOpening.test(opening.value) &&
-                end?.type === "raw" && end.value === "</span>";
+            return (
+                opening?.type === "raw" &&
+                citationOpening.test(opening.value) &&
+                end?.type === "raw" &&
+                end.value === "</span>"
+            );
         });
         if (node.type === "element") {
             for (const attribute of ["href", "src"]) {

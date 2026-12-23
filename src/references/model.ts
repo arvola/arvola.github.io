@@ -1,3 +1,4 @@
+import { validateContent } from "../lib/content/validate.ts";
 import { z } from "astro/zod";
 
 const author = z.looseObject({
@@ -16,11 +17,11 @@ const item = z.looseObject({
 });
 export type Library = Map<string, z.infer<typeof item>>;
 
-export function readLibrary(data: unknown): Library {
+export function readLibrary(data: unknown, file = "Zotero library"): Library {
     const library: Library = new Map();
-    for (const source of z.array(item).parse(data)) {
+    for (const source of validateContent(z.array(item), data, file)) {
         const id = source["citation-key"] ?? source.id;
-        if (library.has(id)) throw new Error(`Duplicate Zotero source ID "${id}".`);
+        if (library.has(id)) throw new Error(`${file}: Duplicate Zotero source ID "${id}".`);
         library.set(id, { ...source, id });
     }
     return library;

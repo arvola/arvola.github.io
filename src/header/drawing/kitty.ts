@@ -1,4 +1,3 @@
-
 // Allow moving the kitty with pointer drag, click-to-place, or keyboard.
 
 /**
@@ -86,21 +85,11 @@ function getInitialAnchor(): { left: number; top: number } {
 function clampPosition(left: number, top: number): { left: number; top: number } {
     const rect = kitty?.getBoundingClientRect();
     const rainOverhang = document.body.classList.contains("rain") ? 38 : 0;
-    const width =
-        Math.max(kitty?.offsetWidth || 80, Math.ceil(rect?.width || 80)) +
-        rainOverhang;
-    const height =
-        Math.max(kitty?.offsetHeight || 80, Math.ceil(rect?.height || 80)) +
-        rainOverhang;
+    const width = Math.max(kitty?.offsetWidth || 80, Math.ceil(rect?.width || 80)) + rainOverhang;
+    const height = Math.max(kitty?.offsetHeight || 80, Math.ceil(rect?.height || 80)) + rainOverhang;
 
-    const maxDocWidth = Math.max(
-        document.documentElement.clientWidth,
-        document.body.offsetWidth,
-    );
-    const maxDocHeight = Math.max(
-        document.documentElement.clientHeight,
-        document.body.offsetHeight,
-    );
+    const maxDocWidth = Math.max(document.documentElement.clientWidth, document.body.offsetWidth);
+    const maxDocHeight = Math.max(document.documentElement.clientHeight, document.body.offsetHeight);
 
     const maxX = Math.max(0, maxDocWidth - width);
     const maxY = Math.max(0, maxDocHeight - height);
@@ -270,10 +259,7 @@ if (kitty) {
             }
 
             if (!hasDragged) {
-                const distance = Math.hypot(
-                    moveEvent.clientX - startClientX,
-                    moveEvent.clientY - startClientY,
-                );
+                const distance = Math.hypot(moveEvent.clientX - startClientX, moveEvent.clientY - startClientY);
                 if (distance <= DRAG_THRESHOLD) {
                     return;
                 }
@@ -290,10 +276,7 @@ if (kitty) {
                 }
             }
 
-            setPosition(
-                moveEvent.pageX - grabOffsetX,
-                moveEvent.pageY - grabOffsetY,
-            );
+            setPosition(moveEvent.pageX - grabOffsetX, moveEvent.pageY - grabOffsetY);
         }
 
         function cleanup(endEvent: PointerEvent) {
