@@ -1,5 +1,6 @@
+import { replaceMarkers } from "../markers.ts";
 import { markdownToHtml, htmlToHast, hastToHtml, type HastNode } from "satteri";
-import { callout, formatNotes, type ReferenceContent } from "./format.ts";
+import { callout, formatNotes, type ReferenceScope, type ReferenceContent } from "./format.ts";
 import type { Library } from "./model.ts";
 
 // The same Sätteri engine Astro uses, confined to the build. Strip raw HTML
@@ -36,12 +37,15 @@ function renderContent({ format, value }: ReferenceContent) {
     return hastToHtml(root).trim();
 }
 
-export function renderReferenceSections(sections: string[], library: Library, context: string, anchorPrefix = "piano") {
+export function renderReferenceSections(
+    sections: string[],
+    library: Library,
+    context: string,
+    anchorPrefix: ReferenceScope = "piano",
+) {
     const payloads: string[] = [];
     const bodies = sections.map((html) =>
-        html.replace(/<span data-piano-(?:citation|note)="v1:([^"]+)"><\/span>/g, (_, payload) =>
-            callout(payloads.push(payload), anchorPrefix),
-        ),
+        replaceMarkers(html, ["citation", "note"], (payload) => callout(payloads.push(payload), anchorPrefix)),
     );
     try {
         return { bodies, endnotes: formatNotes(payloads, library, renderContent, anchorPrefix) };

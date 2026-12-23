@@ -1,6 +1,7 @@
 import type { EditorComponentDefinition, Field } from "@sveltia/cms";
-import { library } from "../../references/library.ts";
-import { labels, marker, sourceOptions } from "../../references/model.ts";
+import { library } from "../../lib/piano/references/library.ts";
+import { editorMarker, encodePayload } from "../../lib/piano/markers.ts";
+import { labels, sourceOptions } from "../../lib/piano/references/model.ts";
 
 const options = sourceOptions(library);
 const fields: Field[] = [
@@ -53,12 +54,10 @@ function component(kind: "citation" | "note"): EditorComponentDefinition {
                       editor_components: [],
                   },
               ],
-        pattern: new RegExp(`<span data-piano-${kind}="v1:([^"]+)"></span>`),
-        fromBlock: ([, payload]) => JSON.parse(decodeURIComponent(payload)),
-        toBlock: (data) => marker(kind, data),
+        ...editorMarker(kind),
         toPreview: (data) => {
             const span = document.createElement("span");
-            span.dataset.pianoReference = encodeURIComponent(JSON.stringify(data));
+            span.dataset.pianoReference = encodePayload(data);
             return span;
         },
     };

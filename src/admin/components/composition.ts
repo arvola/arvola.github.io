@@ -1,6 +1,6 @@
 import type { EditorComponentDefinition, RelationField } from "@sveltia/cms";
-import { mentionPattern, readMention, resolveMention } from "../../lib/piano/composition-mentions.ts";
-import { marker } from "../../references/model.ts";
+import { resolveMention } from "../../lib/piano/composition-mentions.ts";
+import { editorMarker } from "../../lib/piano/markers.ts";
 
 export const compositionPicker: RelationField = {
     name: "work",
@@ -41,9 +41,7 @@ export const compositionComponent = {
         },
         { name: "link", label: "Link to repertoire", widget: "boolean", default: true, required: false },
     ],
-    pattern: mentionPattern,
-    fromBlock: ([, payload]) => readMention(payload),
-    toBlock: (data) => marker("composition", data),
+    ...editorMarker("composition"),
     toPreview(data) {
         if (!data.work) return "";
         try {

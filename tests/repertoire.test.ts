@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { repertoire } from "../src/lib/piano/catalogue.ts";
-import { compositionName, readRepertoire } from "../src/lib/piano/repertoire.ts";
+import { compositionName, presentComposition, progressOptions } from "../src/lib/piano/presentation.ts";
+import { readRepertoire } from "../src/lib/piano/repertoire.ts";
 import { blogCollection } from "../src/admin/config.ts";
 import { getBlog } from "../src/lib/blogs/registry.ts";
 import { compositionComponent } from "../src/admin/components/composition.ts";
@@ -43,6 +44,23 @@ describe("inline composition mentions", () => {
 });
 
 describe("piano repertoire", () => {
+    it("uses the same labels and badges for partial previews and published rows", () => {
+        const partial = {
+            title: "  Waltz ",
+            catalogue: " op. 1  ",
+            tags: [" early ", "", "early"],
+            status: "working" as const,
+        };
+        const published = readRepertoire({ works: [{ id: "waltz", ...partial }] }).get("waltz")!;
+        expect(presentComposition(partial)).toEqual(presentComposition(published));
+        expect(presentComposition(partial)).toMatchObject({
+            tags: ["early"],
+            badge: { label: "Working on", icon: "progress-50-line" },
+        });
+        expect(presentComposition({})).toMatchObject({ status: "listed", tags: [], badge: undefined });
+        for (const { value, label } of progressOptions.filter((option) => option.value !== "listed"))
+            expect(presentComposition({ status: value }).badge?.label).toBe(label);
+    });
     it("identifies each member of the prelude and new étude sets separately", () => {
         for (let n = 1; n <= 24; n++) expect(repertoire.get(`chopin-op28-${n}`)?.catalogue).toBe(`op. 28, no. ${n}`);
         for (let n = 1; n <= 3; n++) expect(repertoire.has(`chopin-b130-${n}`)).toBe(true);

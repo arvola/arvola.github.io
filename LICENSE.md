@@ -14,8 +14,8 @@ this repository, and excludes the following third-party assets:
 * **MingCute Icons** (`src/lib/icons.ts`):
   SVG icon data adapted from [MingCute Design](https://www.mingcute.com/),
   licensed under the [Apache License 2.0](./LICENSES/APACHE-2.0.txt).
-* **Citation Style & Locale** (`src/references/chicago.csl`,
-  `src/references/en-US.xml`):
+* **Citation Style & Locale** (`src/lib/piano/references/chicago.csl`,
+  `src/lib/piano/references/en-US.xml`):
   Unmodified copies from the [Citation Style Language](https://citationstyles.org/)
   project ([styles](https://github.com/citation-style-language/styles),
   [locales](https://github.com/citation-style-language/locales)), licensed

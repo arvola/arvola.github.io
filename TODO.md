@@ -11,7 +11,7 @@ These notes track the smaller issues from the review. The shared icon component 
 
 ## Piano and CMS
 
-- [ ] Verify that the repertoire preview renders numbered citations and endnotes across works.
+- [ ] Confirm citation editing across multiple works in a signed-in Sveltia session. The shared preview passed an isolated Chrome iframe check for numbering, bibliography updates and removal.
 - [ ] Cancel pending list navigation when a newer request arrives, even if its field is visible. Avoid replay after leaving the editor.
 - [ ] Reconcile the workflow's unused `PUBLIC_CMS_AUTH_URL` with the CMS backend configuration.
 

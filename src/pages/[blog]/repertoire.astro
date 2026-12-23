@@ -6,10 +6,9 @@ import { blogPaths, type BlogPageProps as Props, postUrl } from "../../lib/blogs
 import { getPublishedPosts } from "../../lib/blogs/content.ts";
 import PostDate from "../../components/blog/PostDate.astro";
 import { repertoire } from "../../lib/piano/catalogue.ts";
-import { compositionName } from "../../lib/piano/repertoire.ts";
-import { renderRepertoireNotes } from "../../lib/piano/repertoire-notes.ts";
-import { library } from "../../references/library.ts";
-import { renderReferenceSections } from "../../references/publish.ts";
+import { compositionName, presentComposition, progressDisplay } from "../../lib/piano/presentation.ts";
+import { renderCatalogueNotes } from "../../lib/piano/repertoire-notes.ts";
+import { library } from "../../lib/piano/references/library.ts";
 
 export const getStaticPaths = () => blogPaths("repertoire");
 const { blog } = Astro.props;
@@ -17,12 +16,7 @@ const posts = await getPublishedPosts(blog);
 const works = [...repertoire.values()];
 const working = works.filter((work) => work.status === "working");
 const learned = works.filter((work) => work.status === "learned").length;
-const { bodies: notesByWork, endnotes } = renderReferenceSections(
-    works.map((work) => (work.notes?.trim() ? renderRepertoireNotes(work.notes) : "")),
-    library,
-    "Piano repertoire",
-    "repertoire",
-);
+const { bodies: notesByWork, endnotes } = renderCatalogueNotes(works, library);
 ---
 
 <BlogLayout
@@ -77,10 +71,12 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
                 <input type="radio" name="progress" value="all" checked /> All pieces <span>{works.length}</span>
             </label>
             <label>
-                <input type="radio" name="progress" value="working" /> Working on <span>{working.length}</span>
+                <input type="radio" name="progress" value="working" /> {progressDisplay.working.label}{" "}
+                <span>{working.length}</span>
             </label>
             <label>
-                <input type="radio" name="progress" value="learned" /> Learned <span>{learned}</span>
+                <input type="radio" name="progress" value="learned" /> {progressDisplay.learned.label}{" "}
+                <span>{learned}</span>
             </label>
         </fieldset>
         <div class="search" hidden>
@@ -93,30 +89,28 @@ const { bodies: notesByWork, endnotes } = renderReferenceSections(
         </div>
         <ul class="works" role="list">
             {works.map((work, index) => {
+                const { title, catalogue, tags, badge, status } = presentComposition(work);
                 const entries = posts.filter((post) => post.data.compositions?.includes(work.id));
                 const notes = notesByWork[index];
                 return (
-                    <li id={work.id} data-status={work.status}>
+                    <li id={work.id} data-status={status}>
                         <div class="piece">
-                            <h2>{work.title}</h2>
-                            {work.catalogue && <span class="number">{work.catalogue}</span>}
+                            <h2>{title}</h2>
+                            {catalogue && <span class="number">{catalogue}</span>}
                         </div>
-                        {(work.tags.length > 0 || work.status !== "listed") && (
+                        {(tags.length > 0 || badge) && (
                             <div class="details">
-                                {work.tags.length > 0 && (
+                                {tags.length > 0 && (
                                     <ul class="tags" role="list" aria-label="Tags">
-                                        {work.tags.map((tag) => (
+                                        {tags.map((tag) => (
                                             <li>{tag}</li>
                                         ))}
                                     </ul>
                                 )}
-                                {work.status !== "listed" && (
+                                {badge && (
                                     <span class="progress">
-                                        <Icon
-                                            size={16}
-                                            name={work.status === "working" ? "progress-50-line" : "check-line"}
-                                        />
-                                        {work.status === "working" ? "Working on" : "Learned"}
+                                        <Icon size={16} name={badge.icon} />
+                                        {badge.label}
                                     </span>
                                 )}
                             </div>

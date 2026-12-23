@@ -1,5 +1,7 @@
-import { validateContent } from "../lib/content/validate.ts";
 import { z } from "astro/zod";
+import { validateContent } from "../../content/validate.ts";
+import { listField, optionalField } from "../../content/fields.ts";
+import { decodePayload } from "../markers.ts";
 
 const author = z.looseObject({
     family: z.string().optional(),
@@ -41,11 +43,7 @@ export function sourceOptions(library: Library) {
 }
 
 export const labels = ["page", "chapter", "section", "volume", "measure", "movement", "timestamp", "custom"] as const;
-const optional = z
-    .string()
-    .trim()
-    .nullish()
-    .transform((v) => v || "");
+const optional = optionalField(z.string().trim()).default("");
 const citation = z.object({
     source: z.string().trim().min(1),
     label: z.enum(labels).default("page"),
@@ -55,21 +53,13 @@ const citation = z.object({
 });
 const note = z.union([
     citation.extend({
-        additional: z
-            .array(citation)
-            .nullish()
-            .transform((v) => v ?? []),
+        additional: listField(citation),
     }),
     z.object({ text: z.string().trim().min(1) }),
 ]);
 export type Note = z.infer<typeof note>;
 export type Citation = z.infer<typeof citation>;
 
-// One line, even with Markdown, quotes and line breaks in a note.
-export function marker(kind: "citation" | "note" | "composition", value: object) {
-    return `<span data-piano-${kind}="v1:${encodeURIComponent(JSON.stringify(value))}"></span>`;
-}
-
 export function decodeNote(payload: string): Note {
-    return note.parse(JSON.parse(decodeURIComponent(payload)));
+    return note.parse(decodePayload(payload));
 }

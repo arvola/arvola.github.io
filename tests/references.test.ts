@@ -1,10 +1,14 @@
+import { markdownToHtml } from "satteri";
+import { compositionComponent } from "../src/admin/components/composition.ts";
+import { renderMentions } from "../src/lib/piano/composition-mentions.ts";
 import { describe, expect, it } from "vitest";
-import { readLibrary, marker, sourceOptions } from "../src/references/model.ts";
-import { renderReferences, renderReferenceSections } from "../src/references/publish.ts";
+import { marker } from "../src/lib/piano/markers.ts";
+import { readLibrary, sourceOptions } from "../src/lib/piano/references/model.ts";
+import { renderReferences } from "../src/lib/piano/references/publish.ts";
 import { citationComponent, noteComponent } from "../src/admin/components/references.ts";
 import { blogCollection } from "../src/admin/config.ts";
 import { BLOGS } from "../src/lib/blogs/registry.ts";
-import { renderRepertoireNotes } from "../src/lib/piano/repertoire-notes.ts";
+import { renderCatalogueNotes, renderRepertoireNotes } from "../src/lib/piano/repertoire-notes.ts";
 
 const book = {
     id: "bio",
@@ -30,6 +34,46 @@ const prose = (text: string) => marker("note", { text });
 const render = (body: string) => renderReferences(body, library, "demo");
 
 describe("piano references", () => {
+    it("publishes a mixed article from editor blocks and leaves code examples literal", () => {
+        const work = compositionComponent.toBlock({ work: "chopin-op28-4", display: "short" });
+        const first = citationComponent.toBlock({ source: "bio", locator: "8" });
+        const second = noteComponent.toBlock({ text: "A *detail*." });
+        const markdown = "See " + work + "." + first + second + "\n\nExample: `" + first + "`";
+        const article = renderMentions(markdownToHtml(markdown).html);
+        expect(article.ids).toEqual(["chopin-op28-4"]);
+        const html = render(article.html);
+        expect(html).toContain('<a href="/piano/repertoire/#chopin-op28-4">Prelude in E minor</a>');
+        expect(html.match(/role="doc-noteref"/g)).toHaveLength(2);
+        expect(html).toContain('id="piano-note-1">Anna Zimmer');
+        expect(html).toContain('id="piano-note-2">A <em>detail</em>.');
+        expect(html).toContain("<code>&lt;span data-piano-citation");
+    });
+
+    it("reads saved v1 markers without rewriting them and ignores other versions", () => {
+        const saved = '<span data-piano-citation="v1:%7B%22source%22%3A%22bio%22%7D"></span>';
+        const next = saved.replace("v1:", "v2:");
+        expect(citationComponent.toBlock({ source: "bio" })).toBe(saved);
+        expect(render(saved)).toContain('id="piano-ref-1"');
+        expect(render(next)).toBe(next);
+        expect(citationComponent.pattern.test(next)).toBe(false);
+        expect(noteComponent.pattern.test(saved)).toBe(false);
+        expect(compositionComponent.pattern.test(saved)).toBe(false);
+    });
+
+    it("keeps only intact citation spans in repertoire markdown", () => {
+        const citation = citationComponent.toBlock({ source: "bio" });
+        const broken = citation.replace("</span>", "intervening text</span>");
+        const notes = renderRepertoireNotes("Title" + broken + prose("prose") + citation);
+        expect(notes).toContain("intervening text");
+        expect(notes.match(/data-piano-/g)).toHaveLength(1);
+        expect(notes).toContain(citation);
+    });
+
+    it("locates malformed payloads in a numbered article", () => {
+        const malformed = '<span data-piano-note="v1:%7B"></span>';
+        expect(() => render(prose("ok") + malformed)).toThrow(/demo: Note 2/);
+    });
+
     it("uses Better CSL JSON citation keys in the picker and rendered notes", () => {
         const exported = { ...book, id: 42, "citation-key": "zimmerBiography1985" };
         const sources = readLibrary([exported]);
@@ -81,11 +125,9 @@ describe("piano references", () => {
     it("shares numbered notes and a deduplicated bibliography across repertoire entries", () => {
         const citation = cite({ source: "bio", locator: "23" });
         const notes = "An *alternate title*." + citation + "\n\n" + "`" + citation + "`";
-        const { bodies, endnotes } = renderReferenceSections(
-            [notes, "", cite({ source: "bio", locator: "45" })].map(renderRepertoireNotes),
+        const { bodies, endnotes } = renderCatalogueNotes(
+            [{ notes }, {}, { notes: citationComponent.toBlock({ source: "bio", locator: "45" }) }],
             library,
-            "Piano repertoire",
-            "repertoire",
         );
         expect(bodies[0]).toContain("<em>alternate title</em>");
         expect(bodies[1]).toBe("");

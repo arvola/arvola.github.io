@@ -1,4 +1,6 @@
 import { React, type CustomPreviewTemplateProps } from "@sveltia/cms";
+import { ReferencePreview } from "./reference-preview.ts";
+import { presentComposition } from "../lib/piano/presentation.ts";
 import { ICONS } from "../lib/icons.ts";
 import type { Composition } from "../lib/piano/repertoire.ts";
 
@@ -20,25 +22,18 @@ export function repertoirePreview({ entry, widgetFor }: CustomPreviewTemplatePro
                 { className: "works", role: "list", "data-key-path": "works" },
                 works.map((work, index) => {
                     const path = `works.${index}`;
-                    const tags = [...new Set(work.tags?.map((tag) => tag.trim()).filter(Boolean))];
-                    const catalogue = work.catalogue?.trim();
-                    const status = work.status ?? "listed";
-                    const progress = status === "working" || status === "learned";
+                    const { title, catalogue, tags, badge, status } = presentComposition(work);
                     return h(
                         "li",
                         { key: index, "data-status": status, "data-key-path": path },
                         h(
                             "div",
                             { className: "piece" },
-                            h(
-                                "h2",
-                                { "data-key-path": `${path}.title`, tabIndex: 0 },
-                                work.title?.trim() || "Untitled composition",
-                            ),
+                            h("h2", { "data-key-path": `${path}.title`, tabIndex: 0 }, title),
                             catalogue &&
                                 h("span", { className: "number", "data-key-path": `${path}.catalogue` }, catalogue),
                         ),
-                        (tags.length > 0 || progress) &&
+                        (tags.length > 0 || badge) &&
                             h(
                                 "div",
                                 { className: "details" },
@@ -53,7 +48,7 @@ export function repertoirePreview({ entry, widgetFor }: CustomPreviewTemplatePro
                                         },
                                         tags.map((tag) => h("li", { key: tag }, tag)),
                                     ),
-                                progress &&
+                                badge &&
                                     h(
                                         "span",
                                         { className: "progress", "data-key-path": `${path}.status` },
@@ -63,16 +58,17 @@ export function repertoirePreview({ entry, widgetFor }: CustomPreviewTemplatePro
                                             height: 16,
                                             viewBox: "0 0 24 24",
                                             dangerouslySetInnerHTML: {
-                                                __html: ICONS[status === "working" ? "progress-50-line" : "check-line"],
+                                                __html: ICONS[badge.icon],
                                             },
                                         }),
-                                        status === "working" ? "Working on" : "Learned",
+                                        badge.label,
                                     ),
                             ),
                         work.notes?.trim() && h("div", { className: "notes" }, widgetFor(`${path}.notes`)),
                     );
                 }),
             ),
+            h(ReferencePreview, { anchorPrefix: "repertoire" }),
         ),
     );
 }

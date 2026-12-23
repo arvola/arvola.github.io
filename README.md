@@ -39,6 +39,8 @@ into the page at build time. The file is set up to be edited with
 
 ## Piano references
 
+The [marker module](src/lib/piano/markers.ts) owns the saved `v1` format for citations, prose notes and composition mentions. The [presentation helpers](src/lib/piano/presentation.ts) supply the labels and icons used by the editor and public pages. [Reference formatting](src/lib/piano/references/format.ts) runs in both environments. The site sanitizes rendered notes at build time, and the CMS uses Sveltia’s rich text renderer in its preview iframe.
+
 1. Export the shared collection from Zotero as **Better CSL JSON** using Better BibTeX.
    Include all previously cited items and keep their exported citation keys stable across updates.
    Check for private metadata before uploading to the public repository.

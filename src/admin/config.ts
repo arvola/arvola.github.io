@@ -4,6 +4,7 @@ import { BLOGS, type BlogDef, blogContentDir } from "../lib/blogs/registry.ts";
 import { ICON_COLORS } from "../lib/icons.ts";
 import { LINK_URL_MESSAGE, LINK_URL_PATTERN } from "../lib/home/link-url.ts";
 import { iconField } from "./fields/icon.ts";
+import { progressOptions } from "../lib/piano/presentation.ts";
 import { compositionId } from "../lib/piano/repertoire.ts";
 import { compositionPicker } from "./components/composition.ts";
 
@@ -209,11 +210,7 @@ export function buildCmsConfig(): CmsConfig {
                                         label: "Progress",
                                         widget: "select",
                                         default: "listed",
-                                        options: [
-                                            { label: "Catalogue only", value: "listed" },
-                                            { label: "Working on", value: "working" },
-                                            { label: "Learned", value: "learned" },
-                                        ],
+                                        options: progressOptions,
                                     },
                                     {
                                         name: "id",

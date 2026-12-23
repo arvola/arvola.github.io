@@ -1,6 +1,14 @@
 import { hastToHtml, markdownToHast, type HastNode } from "satteri";
+import { isCitationPair } from "./markers.ts";
+import type { Composition } from "./repertoire.ts";
+import type { Library } from "./references/model.ts";
+import { renderReferenceSections } from "./references/publish.ts";
 
-const citationOpening = /^<span data-piano-citation="v1:[^"<>]+">$/;
+// Preserve empty positions so each rendered note stays aligned with its work.
+export function renderCatalogueNotes(works: readonly Pick<Composition, "notes">[], library: Library) {
+    const sections = works.map(({ notes }) => (notes?.trim() ? renderRepertoireNotes(notes) : ""));
+    return renderReferenceSections(sections, library, "Piano repertoire", "repertoire");
+}
 
 export function renderRepertoireNotes(notes: string) {
     const tree = markdownToHast(notes, {
@@ -12,14 +20,11 @@ export function renderRepertoireNotes(notes: string) {
         node.children = node.children.filter((child, index, siblings) => {
             if (child.type !== "raw") return true;
             // Markdown parses the editor's empty citation span as two raw nodes.
-            const closing = child.value === "</span>";
-            const opening = closing ? siblings[index - 1] : child;
-            const end = closing ? child : siblings[index + 1];
+            const previous = siblings[index - 1];
+            const next = siblings[index + 1];
             return (
-                opening?.type === "raw" &&
-                citationOpening.test(opening.value) &&
-                end?.type === "raw" &&
-                end.value === "</span>"
+                (next?.type === "raw" && isCitationPair(child.value, next.value)) ||
+                (previous?.type === "raw" && isCitationPair(previous.value, child.value))
             );
         });
         if (node.type === "element") {

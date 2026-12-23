@@ -3,6 +3,7 @@ import style from "./chicago.csl?raw";
 import locale from "./en-US.xml?raw";
 import { decodeNote, type Citation, type Library } from "./model.ts";
 
+export type ReferenceScope = "piano" | "repertoire";
 export type ReferenceContent = { format: "html" | "markdown"; value: string };
 
 function citationItem({ source, prefix, suffix, locator, label }: Citation) {
@@ -15,7 +16,7 @@ function citationItem({ source, prefix, suffix, locator, label }: Citation) {
     return { ...base, suffix: locator ? ", " + location + (suffix ? " " + suffix : "") : suffix };
 }
 
-export function callout(number: number, anchorPrefix = "piano") {
+export function callout(number: number, anchorPrefix: ReferenceScope = "piano") {
     return `<sup class="note-ref" id="${anchorPrefix}-ref-${number}"><a href="#${anchorPrefix}-note-${number}" role="doc-noteref" aria-label="Note ${number}">${number}</a></sup>`;
 }
 
@@ -23,7 +24,7 @@ export function formatNotes(
     payloads: string[],
     library: Library,
     render: (content: ReferenceContent) => string,
-    anchorPrefix = "piano",
+    anchorPrefix: ReferenceScope = "piano",
 ) {
     if (!payloads.length) return "";
     const notes: ReferenceContent[] = [];

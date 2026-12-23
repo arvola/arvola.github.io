@@ -20,7 +20,7 @@ export default defineConfig(
         },
     },
     {
-        files: ["src/lib/**/*.ts", "src/references/**/*.ts"],
+        files: ["src/lib/**/*.ts"],
         rules: {
             "no-restricted-imports": [
                 "error",
