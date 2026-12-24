@@ -25,8 +25,36 @@ Opinions seem to be mixed on whether the <span data-piano-composition="v1:%7B%22
 
 As I am always learning exactly one Chopin composition, I know the exact dates of when I started all the others. On April 26th, 2025, I started learning <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-7%22%7D"></span>. From a learning perspective, it is similar to the E minor: easy to play, harder to play beautifully. I recorded it fully on May 29th, 2025.
 
-## My First Challenge
+## Challenge and Pain
 
 For my next Chopin composition, my teacher asked me to choose one that I really liked, but that I believed I couldn't learn yet. Right away, I said the <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-15%22%7D"></span>, sometimes called the Raindrop Prelude. He looked at the score, and said I should start learning it, and so I did.
 
-To my surprise, I was able to record the first part in under a month, on June 22nd. That felt like a huge success, which increased my motivation and drive to push forward. Learning the whole piece took longer, and in particular, being able to play it in one take to make a passable recording. I recorded it on September 2nd, 2025.
+To my surprise, I was able to record the first part in under a month, on June 22nd. That felt like a huge success, which further increased my motivation and drive to push forward. Learning the whole piece took longer, and in particular, being able to play it in one take to make a passable recording. I recorded it on September 2nd, 2025.
+
+That motivation to play had one serious drawback: I was starting to injure my hands from playing too much. My non-dominant left hand in particular was having a hard time keeping up. At different points I had:
+
+- Extensor tendons painful and inflamed, which are the tendons on the back of your hand for lifting the fingers up
+- Extensor retinaculum inflammation, which is a band that holds the extensor tendons in place above the first
+- Pain in the muscle at the base of the thumb that moves the thumb down vertically
+- Very sharp pain when turning the wrist outward
+- Painful finger muscles in the lower arm
+- Collapsed the last joint of the pinkie, bending it sideways
+
+Every injury took time to heal, which was frustrating. I badly wanted to play, but I knew forcing it would only make the injury worse, potentially much worse. Most of the time I would play just with my right hand while waiting for the left hand to heal, but in short sessions, as I was afraid of also overdoing it with the right hand.
+
+What helped me most was seeing an occupational therapist specializing in hands, and that's the best recommendation I can give to someone experiencing pain from playing. They were not a therapist specifically for musicians, but that ended up not being necessary. The advice, stretches and exercises they gave me over 4 weekly visits made all the difference. I have not had any more injuries in the past 6 months, and I still do the stretches.
+
+## Year End
+
+I finished the first book of the _Adult Piano Adventures_ in September. I am glad we used that book, it was a great tool for pacing and grounding the initial learning period. Aside from a few tunes I just didn't want to play, the selection of music, the arrangements, and the supporting theory pieces were all great. September is also when I bought my Steinway O grand piano.
+
+<figure>
+
+![The keyboard end of a mahogany grand piano with a tall upright piano behind it](pasted-image-1798154145514.webp)
+
+<figcaption>And then there were two!</figcaption>
+</figure>
+
+In October I started the second _Adult Piano Adventures_ book, which I have not yet finished. The second book has not been as valuable to me, and has taken more of a back seat. The keys and scales being introduced I've long since learned independently, and there are a lot of lead sheets, which are less inspiring for me. I'm working with my teacher on getting it finished, but only for the sake of finishing it.
+
+After I recorded the Prelude 15, I started working on <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-wn63%22%7D"></span>. I recorded the waltz on January 17th, 2026, just after the first anniversary of my piano journey. This was the first piece I recorded on the Steinway O, though I had started learning to play it on the Emerson upright.
