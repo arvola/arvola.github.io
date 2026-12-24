@@ -24,3 +24,9 @@ I believe it was late February that I started working on my first Chopin piece, 
 Opinions seem to be mixed on whether the <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22short%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-4%22%7D"></span> is a good piece to start with. It is certainly not demanding to play at a basic level. It also has a lot of patterns to follow, and it's short enough to be easily memorized. The counterargument is that there is a huge difference between being able to play it, and being able to play it well. Personally, I think that could be said of almost anything, so I maintain that it is a good starting point.
 
 As I am always learning exactly one Chopin composition, I know the exact dates of when I started all the others. On April 26th, 2025, I started learning <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-7%22%7D"></span>. From a learning perspective, it is similar to the E minor: easy to play, harder to play beautifully. I recorded it fully on May 29th, 2025.
+
+## My First Challenge
+
+For my next Chopin composition, my teacher asked me to choose one that I really liked, but that I believed I couldn't learn yet. Right away, I said the <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-15%22%7D"></span>, sometimes called the Raindrop Prelude. He looked at the score, and said I should start learning it, and so I did.
+
+To my surprise, I was able to record the first part in under a month, on June 22nd. That felt like a huge success, which increased my motivation and drive to push forward. Learning the whole piece took longer, and in particular, being able to play it in one take to make a passable recording. I recorded it on September 2nd, 2025.
