@@ -1,13 +1,14 @@
 import type { EditorComponentDefinition, RelationField } from "@sveltia/cms";
 import { resolveMention } from "../../lib/piano/composition-mentions.ts";
 import { editorMarker } from "../../lib/piano/markers.ts";
+import { pianoSettings, repertoireFile } from "./collection.ts";
 
 export const compositionPicker: RelationField = {
     name: "work",
     label: "Composition",
     widget: "relation",
-    collection: "piano-settings",
-    file: "repertoire",
+    collection: pianoSettings.name,
+    file: repertoireFile.name,
     value_field: "works.*.id",
     display_fields: ["works.*.title", "works.*.catalogue"],
     search_fields: ["works.*.title", "works.*.catalogue", "works.*.id"],

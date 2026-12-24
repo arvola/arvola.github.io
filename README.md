@@ -30,6 +30,14 @@ The deployment workflow uses Node.js 26. Install dependencies with `npm ci` and 
 
 See the [refactoring progress](REFACTORING.md) and [deferred work](TODO.md).
 
+### CMS
+
+[Configuration](src/admin/config.ts) sets the backend, upload defaults and collection order. Each feature owns its fields, editor components and preview styles in [home](src/admin/home/), [blogs](src/admin/blogs/) or [piano](src/admin/piano/). The blog registry supplies both the post collections and their previews.
+
+[Startup](src/admin/main.ts) registers components and previews before initializing Sveltia. To add a custom preview, call [registerPreview](src/admin/register-preview.ts) from the feature's preview module and wire it into startup. Use the collection and file names from the feature's configuration. The helper adds the theme and pairs the template with its scoped styles.
+
+Keep dependencies on Sveltia’s internal markup and browser behavior in [workarounds](src/admin/workarounds/README.md). Follow the upgrade checklist there when changing CMS versions.
+
 ## Links
 
 The site is built with [Astro](https://astro.build/). The links live in

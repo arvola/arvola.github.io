@@ -1,0 +1,61 @@
+/* Give Sveltia's 24px drag target and pane swap button their own space
+   so neither overlaps the scrollbar in the first pane. */
+.content-area:has(> .swap-button) {
+    --sui-resizable-handle-size: 24px;
+}
+
+/* Sveltia keeps visited rows mounted. Skip offscreen rendering when menus
+   open, retaining measured heights so the scroll position stays stable. */
+[data-key-path="works"] .item-wrapper > .item {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 60px;
+}
+
+[data-key-path="works"] [data-lazy-key-path] > .subsection {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 400px;
+}
+
+.alternative-sign-in {
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.alternative-sign-in::before {
+    content: "▸ ";
+}
+
+.alternative-sign-in[aria-expanded="true"]::before {
+    content: "▾ ";
+}
+
+/* Credentials can render several frames before the provider button arrives. */
+.buttons:has(> form.additions input[name="username"]):not(:has(.alternative-sign-in[aria-expanded="true"]))
+    > :not(.alternative-sign-in, .github-sign-in, [role="alert"]) {
+    display: none;
+}
+
+.buttons > button.button.github-sign-in {
+    min-height: 48px;
+    margin-bottom: 8px;
+    background-color: #24292f;
+    border: 1px solid #656d76;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.buttons > button.button.github-sign-in:is(:hover, :focus-visible) {
+    background-color: #424a53;
+    color: white;
+}
+
+/* Sveltia's hidden clone measures the text and grows the textarea. */
+[data-component-name="x-figure"] [data-typed-key-path$=":alt"] .text-area > :is(textarea, .clone),
+[data-component-name="x-gallery"] [data-typed-key-path$=":items.*.alt"] .text-area > :is(textarea, .clone) {
+    min-height: calc(2lh + 2 * var(--sui-textbox-multiline-padding, 16px));
+}

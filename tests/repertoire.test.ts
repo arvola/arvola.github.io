@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { repertoire } from "../src/lib/piano/catalogue.ts";
 import { compositionName, presentComposition, progressOptions } from "../src/lib/piano/presentation.ts";
 import { readRepertoire } from "../src/lib/piano/repertoire.ts";
-import { blogCollection } from "../src/admin/config.ts";
+import { blogCollection } from "../src/admin/blogs/collection.ts";
 import { getBlog } from "../src/lib/blogs/registry.ts";
-import { compositionComponent } from "../src/admin/components/composition.ts";
+import { compositionComponent } from "../src/admin/piano/composition.ts";
 import { renderMentions } from "../src/lib/piano/composition-mentions.ts";
 
 const prelude = { id: "chopin-op28-4", title: "Prelude in E minor", catalogue: "op. 28, no. 4" };

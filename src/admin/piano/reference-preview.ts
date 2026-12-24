@@ -1,6 +1,7 @@
 import { React, renderRichText } from "@sveltia/cms";
-import { library } from "../lib/piano/references/library.ts";
-import { callout, formatNotes, type ReferenceScope, type ReferenceContent } from "../lib/piano/references/format.ts";
+import { library } from "../../lib/piano/references/library.ts";
+import { callout, formatNotes, type ReferenceScope, type ReferenceContent } from "../../lib/piano/references/format.ts";
+import { replaceRichTextTarget } from "../workarounds/preview.ts";
 
 const { createElement: h } = React;
 
@@ -57,10 +58,7 @@ export function watchReferences(output: HTMLElement, anchorPrefix: ReferenceScop
                 );
                 output.querySelectorAll(".reference-content").forEach((placeholder, index) => {
                     const { format, value } = parts[index];
-                    // renderRichText checks instanceof HTMLElement in the CMS window, not the preview iframe.
-                    const target = document.createElement("div");
-                    target.className = "reference-content";
-                    placeholder.replaceWith(target);
+                    const target = replaceRichTextTarget(placeholder);
                     previews.push(renderRichText(target, value, { fieldConfig: { format, editor_components: [] } }));
                 });
             } catch (error) {

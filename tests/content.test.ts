@@ -5,7 +5,7 @@ import { parseLinks } from "../src/lib/home/links.ts";
 import { readRepertoire } from "../src/lib/piano/repertoire.ts";
 import { parsePianoSite } from "../src/lib/piano/site.ts";
 import { readFigures } from "../src/lib/photos/figure.ts";
-import { galleryComponent } from "../src/admin/components/gallery.ts";
+import { galleryComponent } from "../src/admin/blogs/gallery.ts";
 
 describe("CMS content", () => {
     it.each([null, "", undefined])("normalizes cleared fields (%s) across content types", (blank) => {

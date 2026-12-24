@@ -1,12 +1,18 @@
 import { React, type CustomPreviewTemplateProps } from "@sveltia/cms";
 import { ReferencePreview } from "./reference-preview.ts";
-import { presentComposition } from "../lib/piano/presentation.ts";
-import { ICONS } from "../lib/icons.ts";
-import type { Composition } from "../lib/piano/repertoire.ts";
+import { presentComposition } from "../../lib/piano/presentation.ts";
+import { ICONS } from "../../lib/icons.ts";
+import type { Composition } from "../../lib/piano/repertoire.ts";
+import { registerPreview } from "../register-preview.ts";
+import blogStyles from "../../styles/blog.css?inline";
+import repertoireStyles from "../../styles/repertoire.css?inline";
+import blogPreviewStyles from "../blogs/preview.css?inline";
+import { pianoSettings, repertoireFile } from "./collection.ts";
+import previewStyles from "./repertoire-preview.css?inline";
 
 const { createElement: h } = React;
 
-export function repertoirePreview({ entry, widgetFor }: CustomPreviewTemplateProps) {
+function repertoirePreview({ entry, widgetFor }: CustomPreviewTemplateProps) {
     const works: Partial<Composition>[] = entry.getIn(["data", "works"])?.toJS() ?? [];
 
     return h(
@@ -70,5 +76,13 @@ export function repertoirePreview({ entry, widgetFor }: CustomPreviewTemplatePro
             ),
             h(ReferencePreview, { anchorPrefix: "repertoire" }),
         ),
+    );
+}
+
+export function registerRepertoirePreview() {
+    registerPreview(
+        { collection: pianoSettings.name, file: repertoireFile.name },
+        [blogStyles, repertoireStyles, blogPreviewStyles, previewStyles],
+        repertoirePreview,
     );
 }

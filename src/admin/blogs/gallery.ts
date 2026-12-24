@@ -2,6 +2,7 @@ import type { EditorComponentDefinition } from "@sveltia/cms";
 import { enhanceGallery } from "../../lib/photos/enhance-gallery.ts";
 import type { Photo } from "../../lib/photos/figure.ts";
 import { galleryPattern, readGallery, writeGallery } from "../../lib/photos/gallery.ts";
+import { keepPreviewFocus } from "../workarounds/preview.ts";
 import { photoFields, previewFigure } from "./figure.ts";
 
 export const galleryComponent = {
@@ -30,11 +31,7 @@ export const galleryComponent = {
         if (!gallery.childElementCount) return "";
 
         const thumbnails = enhanceGallery(gallery);
-        // Sveltia sends focus back to the editing field on preview clicks and Enter.
-        thumbnails?.addEventListener("click", (event) => event.stopPropagation());
-        thumbnails?.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") event.stopPropagation();
-        });
+        if (thumbnails) keepPreviewFocus(thumbnails);
         return gallery;
     },
 } satisfies EditorComponentDefinition;

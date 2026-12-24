@@ -1,19 +1,12 @@
 import type { SelectField } from "@sveltia/cms";
 import { ICONS } from "../../lib/icons.ts";
 
-type IconFieldOptions = {
-    name: string;
-    label: string;
-    variant?: "line" | "fill";
-    required?: boolean;
-};
-
-export function iconField({ name, label, variant, required }: IconFieldOptions): SelectField {
+export function iconField(variant: "line" | "fill"): SelectField {
     return {
-        name,
-        label,
+        name: "icon",
+        label: "Icon",
         widget: "select",
-        options: Object.keys(ICONS).filter((icon) => !variant || icon.endsWith(`-${variant}`)),
-        required,
+        options: Object.keys(ICONS).filter((icon) => icon.endsWith(`-${variant}`)),
+        required: false,
     };
 }

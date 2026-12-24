@@ -1,12 +1,16 @@
 import { React, type CustomPreviewTemplateProps } from "@sveltia/cms";
-import { formatPostDate } from "../lib/blogs/post-date.ts";
-import { ReferencePreview } from "./reference-preview.ts";
-import { repertoire } from "../lib/piano/catalogue.ts";
-import { compositionIds, compositionName } from "../lib/piano/presentation.ts";
+import { formatPostDate } from "../../lib/blogs/post-date.ts";
+import { ReferencePreview } from "../piano/reference-preview.ts";
+import { repertoire } from "../../lib/piano/catalogue.ts";
+import { compositionIds, compositionName } from "../../lib/piano/presentation.ts";
+import { registerPreview } from "../register-preview.ts";
+import blogStyles from "../../styles/blog.css?inline";
+import galleryStyles from "../../styles/gallery.css?inline";
+import previewStyles from "./preview.css?inline";
 
 const { createElement: h } = React;
 
-export function blogPreview({ entry, widgetFor }: CustomPreviewTemplateProps, blogId: string) {
+function blogPreview({ entry, widgetFor }: CustomPreviewTemplateProps, blogId: string) {
     const title = entry.getIn(["data", "title"]);
     const dateValue = entry.getIn(["data", "date"]);
     const date = typeof dateValue === "string" ? new Date(dateValue) : undefined;
@@ -61,5 +65,13 @@ export function blogPreview({ entry, widgetFor }: CustomPreviewTemplateProps, bl
                 blogId === "piano" && h(ReferencePreview, { onMentions: setMentions, anchorPrefix: "piano" }),
             ),
         ),
+    );
+}
+
+export function registerBlogPreview(blogId: string) {
+    registerPreview(
+        { collection: blogId },
+        [blogStyles, galleryStyles, previewStyles],
+        (props: CustomPreviewTemplateProps) => blogPreview(props, blogId),
     );
 }

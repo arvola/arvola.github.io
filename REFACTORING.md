@@ -6,10 +6,10 @@
 2. **Content.** Shared CMS field handling, validation errors and photo serialization live in `src/lib`. File loaders and data parsers can be tested separately.
 3. **Blog presentation.** The blog registry supplies navigation and page availability. Shared Astro components render document metadata, icons, post dates, keywords and composition links.
 4. **Piano and references.** The CMS and publisher share the v1 marker format, composition display rules and reference formatting. Article and repertoire previews share one observer. Tests cover the editor-to-HTML path, including mixed markers and literal code examples.
+5. **CMS.** Home, blogs and piano own their collection fields and previews. Shared registration pairs each preview with its styles. [Sveltia workarounds and upgrade checks](src/admin/workarounds/README.md) live together.
 
 ## Remaining phases
 
-5. **CMS.** Split collection configuration and preview code by feature. Isolate Sveltia DOM workarounds and document how to check them during upgrades.
 6. **Header.** Capture the twelve time and weather combinations before changing scene state, canvas layers or the rendering lifecycle.
 7. **Follow-up.** Review [the smaller issues](TODO.md) against the resulting structure.
 

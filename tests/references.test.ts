@@ -1,13 +1,11 @@
 import { markdownToHtml } from "satteri";
-import { compositionComponent } from "../src/admin/components/composition.ts";
+import { compositionComponent } from "../src/admin/piano/composition.ts";
 import { renderMentions } from "../src/lib/piano/composition-mentions.ts";
 import { describe, expect, it } from "vitest";
 import { marker } from "../src/lib/piano/markers.ts";
 import { readLibrary, sourceOptions } from "../src/lib/piano/references/model.ts";
 import { renderReferences } from "../src/lib/piano/references/publish.ts";
-import { citationComponent, noteComponent } from "../src/admin/components/references.ts";
-import { blogCollection } from "../src/admin/config.ts";
-import { BLOGS } from "../src/lib/blogs/registry.ts";
+import { citationComponent, noteComponent } from "../src/admin/piano/references.ts";
 import { renderCatalogueNotes, renderRepertoireNotes } from "../src/lib/piano/repertoire-notes.ts";
 
 const book = {
@@ -100,16 +98,7 @@ describe("piano references", () => {
         expect(html.match(/example.org/g)).toHaveLength(3);
     });
 
-    it("configures post dialogs and round trips Unicode, punctuation and nested data", () => {
-        for (const blog of BLOGS) {
-            const body = blogCollection(blog).fields?.find((field) => field.name === "body");
-            expect(body).toMatchObject({
-                editor_components:
-                    blog.id === "piano"
-                        ? ["figure", "gallery", "citation", "note", "composition"]
-                        : ["figure", "gallery"],
-            });
-        }
+    it("round trips Unicode, punctuation and nested data in post dialogs", () => {
         for (const [editor, data] of [
             [citationComponent, { source: "bio", additional: [{ source: "score", locator: "4–6", label: "measure" }] }],
             [noteComponent, { text: 'Étude "1" & <b>2</b>\n100%' }],

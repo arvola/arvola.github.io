@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { figureComponent } from "../src/admin/components/figure.ts";
-import { galleryComponent } from "../src/admin/components/gallery.ts";
+import { figureComponent } from "../src/admin/blogs/figure.ts";
+import { galleryComponent } from "../src/admin/blogs/gallery.ts";
 
 const photo = {
     src: "shelf (detail).jpg",

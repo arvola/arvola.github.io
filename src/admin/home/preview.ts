@@ -1,12 +1,15 @@
 import { React, type CustomPreviewTemplateProps } from "@sveltia/cms";
-import { bookmarkColor, bookmarkIcon, categoryIcon } from "../lib/icons.ts";
-import type { Category, Link } from "../lib/home/links.ts";
+import { bookmarkColor, bookmarkIcon, categoryIcon } from "../../lib/icons.ts";
+import type { Category, Link } from "../../lib/home/links.ts";
+import { registerPreview } from "../register-preview.ts";
+import { homeCollection, linksFile } from "./collection.ts";
+import previewStyles from "./preview.css?inline";
 
 const { createElement: h } = React;
 
 type PreviewCategory = Partial<Omit<Category, "links">> & { links?: Partial<Link>[] };
 
-export function linksPreview({ entry }: CustomPreviewTemplateProps) {
+function linksPreview({ entry }: CustomPreviewTemplateProps) {
     const categories: PreviewCategory[] = entry.getIn(["data", "categories"])?.toJS() ?? [];
 
     return h(
@@ -71,4 +74,8 @@ export function linksPreview({ entry }: CustomPreviewTemplateProps) {
             );
         }),
     );
+}
+
+export function registerLinksPreview() {
+    registerPreview({ collection: homeCollection.name, file: linksFile.name }, [previewStyles], linksPreview);
 }
