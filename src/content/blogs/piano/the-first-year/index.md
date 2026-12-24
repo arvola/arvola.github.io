@@ -3,13 +3,13 @@ title: The First Year
 date: 2026-12-23
 summary: What I can remember about the first year of learning piano.
 tags: []
-draft: true
+draft: false
 aliases: []
 category: Reflections
 compositions: []
 ---
 
-This post is a record of what I can remember as either interesting or amusing from my first year as an aspiring pianist. I won't spend much time on individual pieces; I plan to write fuller accounts of my thoughts on individual Chopin compositions in the future.
+This post is a record of what I can remember as either interesting or amusing from my first year as an aspiring pianist. I won't spend much time on individual pieces; I plan to write fuller accounts of my thoughts on individual Chopin compositions in the future. For more background on what led me to start on this journey, see my [first post](https://arvola.com/piano/prelude/).
 
 In late November 2024 I had received my Emerson upright piano, which was now playable after getting some work done. On January 3rd, 2025, I had my first lesson at the [Champaign School of Music](https://champaignschoolofmusic.com/).
 
@@ -21,7 +21,7 @@ I had my _Adventures_ for the second lesson, which started with very simple vers
 
 I believe it was late February that I started working on my first Chopin piece, <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-4%22%7D"></span>, though I can't remember for sure. I do know that I played and recorded the piece successfully on April 25th, 2025, just under 4 months after I started playing piano. It has to be said that 'played' in this instance is very generous. I hit the right notes mostly at the right time, at the right speed.
 
-Opinions seem to be mixed on whether the <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22short%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-4%22%7D"></span> is a good piece to start with. It is certainly not demanding to play at a basic level. It also has a lot of patterns to follow, and it's short enough to be easily memorized. The counterargument is that there is a huge difference between being able to play it, and being able to play it well. Personally, I think that could be said of almost anything, so I maintain that it is a good starting point.
+Opinions seem to be mixed on whether the Prelude in E minor is a good piece to start with. It is certainly not demanding to play at a basic level. It also has a lot of patterns to follow, and it's short enough to be easily memorized. The counterargument is that there is a huge difference between being able to play it, and being able to play it well. Personally, I think that could be said of almost anything, so I maintain that it is a good starting point.
 
 As I am always learning exactly one Chopin composition, I know the exact dates of when I started all the others. On April 26th, 2025, I started learning <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-7%22%7D"></span>. From a learning perspective, it is similar to the E minor: easy to play, harder to play beautifully. I recorded it fully on May 29th, 2025.
 
@@ -34,27 +34,33 @@ To my surprise, I was able to record the first part in under a month, on June 22
 That motivation to play had one serious drawback: I was starting to injure my hands from playing too much. My non-dominant left hand in particular was having a hard time keeping up. At different points I had:
 
 - Extensor tendons painful and inflamed, which are the tendons on the back of your hand for lifting the fingers up
-- Extensor retinaculum inflammation, which is a band that holds the extensor tendons in place above the first
+- Inflammation of the extensor retinaculum, which is a band that holds the extensor tendons in place at the wrist
 - Pain in the muscle at the base of the thumb that moves the thumb down vertically
 - Very sharp pain when turning the wrist outward
 - Painful finger muscles in the lower arm
-- Collapsed the last joint of the pinkie, bending it sideways
+- An injured pinkie, having collapsed it at the last joint
 
 Every injury took time to heal, which was frustrating. I badly wanted to play, but I knew forcing it would only make the injury worse, potentially much worse. Most of the time I would play just with my right hand while waiting for the left hand to heal, but in short sessions, as I was afraid of also overdoing it with the right hand.
 
-What helped me most was seeing an occupational therapist specializing in hands, and that's the best recommendation I can give to someone experiencing pain from playing. They were not a therapist specifically for musicians, but that ended up not being necessary. The advice, stretches and exercises they gave me over 4 weekly visits made all the difference. I have not had any more injuries in the past 6 months, and I still do the stretches.
+What helped me most was seeing an occupational therapist specializing in hands, and that's the best recommendation I can give to someone experiencing pain from playing. They were not a therapist specifically for musicians, but that ended up not being necessary. The advice, stretches and exercises they gave me over 4 weekly visits made a big difference.
 
 ## Year End
 
-I finished the first book of the _Adult Piano Adventures_ in September. I am glad we used that book, it was a great tool for pacing and grounding the initial learning period. Aside from a few tunes I just didn't want to play, the selection of music, the arrangements, and the supporting theory pieces were all great. September is also when I bought my Steinway O grand piano.
+I finished the first book of the _Adult Piano Adventures_ in September. I am glad we used that book; it was a great tool for pacing and grounding the initial learning period. Aside from a few tunes I just didn't want to play, the selection of music, the arrangements, and the supporting theory pieces were all great. September is also when I bought my Steinway O grand piano.
 
 <figure>
 
-![The keyboard end of a mahogany grand piano with a tall upright piano behind it](pasted-image-1798154145514.webp)
+![A mahogany grand piano and a walnut upright set at an angle to each other, with a padded bench between them.](pasted-image-1798154145514.webp)
 
 <figcaption>And then there were two!</figcaption>
 </figure>
 
+I have heard many quips from my wife on buying a grand piano 9 months into learning to play. The recurring themes include "when are you getting a third piano?" and "do we need to move into a bigger house for all your pianos?" I love how supportive she is! I had not considered buying more pianos, but if she thinks I should...
+
+I will write more about the Steinway O in a future post, but suffice to say, it is a world apart from the Emerson upright. It is _the_ piano for playing Chopin in the current age. Aside from the size, it is not fundamentally different from a Steinway D, which is what most competitors use in the [International Chopin Competition](https://www.chopincompetition.pl/en). It is certainly the closest I can get to a Steinway D that will fit in my house. Perhaps that future house my wife has planned will change that.
+
 In October I started the second _Adult Piano Adventures_ book, which I have not yet finished. The second book has not been as valuable to me, and has taken more of a back seat. The keys and scales being introduced I've long since learned independently, and there are a lot of lead sheets, which are less inspiring for me. I'm working with my teacher on getting it finished, but only for the sake of finishing it.
 
 After I recorded the Prelude 15, I started working on <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-wn63%22%7D"></span>. I recorded the waltz on January 17th, 2026, just after the first anniversary of my piano journey. This was the first piece I recorded on the Steinway O, though I had started learning to play it on the Emerson upright.
+
+Going from not having played any piano at age 41 to playing the Waltz in A minor in a year is a fairly fast pace. My goal is to play all of Chopin's compositions (detailed in my [first post](https://arvola.com/piano/prelude/)), which is ambitious to say the least. My successes so far have given me some hope, at least, that I will be able to fulfill that ambition.
