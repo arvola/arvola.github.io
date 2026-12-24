@@ -84,7 +84,7 @@ describe("piano repertoire", () => {
 
     it("uses the repertoire IDs for the piano post picker only", () => {
         const picker = (blog: string) =>
-            blogCollection(getBlog(blog)).fields?.find((field) => field.name === "compositions");
+            blogCollection(getBlog(blog)).fields?.find((field) => "name" in field && field.name === "compositions");
         expect(picker("woodwork")).toBeUndefined();
         expect(picker("piano")).toMatchObject({
             widget: "relation",

@@ -20,10 +20,10 @@ const piano = [...photos, "citation", "note", "composition"];
 describe("CMS setup", () => {
     it("enables photos on every blog, piano dialogs on piano posts and citations in repertoire notes", () => {
         for (const blog of BLOGS) {
-            const body = blogCollection(blog).fields?.find((field) => field.name === "body");
+            const body = blogCollection(blog).fields?.find((field) => "name" in field && field.name === "body");
             expect(body).toMatchObject({ editor_components: blog.id === "piano" ? piano : photos });
         }
-        const works = repertoireFile.fields.find((field) => field.name === "works");
+        const works = repertoireFile.fields?.find((field) => "name" in field && field.name === "works");
         expect(works).toMatchObject({
             fields: expect.arrayContaining([
                 expect.objectContaining({ name: "notes", editor_components: ["citation"] }),
