@@ -8,6 +8,10 @@ import { readFigures } from "../src/lib/photos/figure.ts";
 import { galleryComponent } from "../src/admin/blogs/gallery.ts";
 
 describe("CMS content", () => {
+    it("loads the current repertoire using the catalogue schema", async () => {
+        await expect(import("../src/lib/piano/catalogue.ts")).resolves.toHaveProperty("repertoire");
+    });
+
     it.each([null, "", undefined])("normalizes cleared fields (%s) across content types", (blank) => {
         const post = PostSchema.parse({ title: "Test", date: "2026-01-01", tags: blank, summary: blank, draft: blank });
         expect(post).toMatchObject({ tags: [], draft: false, summary: undefined });

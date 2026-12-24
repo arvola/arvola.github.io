@@ -4,11 +4,11 @@
  * collapsed items render none of their fields, so it can't find a field in an item far from the
  * current scroll position: it scrolls towards the middle of the whole list and gives up. This
  * handler runs first, brings each list item on the key path into view, expands it and waits for
- * its fields to render, then posts the request again for Sveltia to finish.
+ * its fields to render, then dispatches the request again for Sveltia to finish.
  */
 
 const TIMEOUT = 3000;
-let passThrough: string | undefined;
+let replay: MessageEvent | undefined;
 let latest = 0;
 
 type Step = "done" | "stuck" | (() => void);
@@ -41,37 +41,37 @@ function nextStep(pane: HTMLElement, keyPath: string): Step {
     return () => expandedItem.scrollIntoView({ block: "start" });
 }
 
-async function reveal(pane: HTMLElement, keyPath: string, request: number, first: () => void) {
+async function reveal(event: MessageEvent, pane: HTMLElement, keyPath: string, request: number, first: () => void) {
     const deadline = performance.now() + TIMEOUT;
+    const editor = location.href;
     let step: Step = first;
     while (typeof step === "function" && performance.now() < deadline) {
         step();
         await nextFrame();
-        if (request !== latest || !pane.isConnected) return;
+        if (request !== latest || !pane.isConnected || location.href !== editor) return;
         step = nextStep(pane, keyPath);
+    }
+    // Deliver synchronously so a new click or editor change can't overtake a queued postMessage.
+    replay = new MessageEvent("message", { data: event.data, source: window, origin: event.origin });
+    try {
+        window.dispatchEvent(replay);
+    } finally {
+        replay = undefined;
     }
 }
 
 export function revealListItemField(event: MessageEvent) {
     const { data } = event;
-    if (event.source !== window || data?.type !== "highlight-editor-field") return;
+    if (event === replay || event.source !== window || data?.type !== "highlight-editor-field") return;
     const { locale, keyPath } = data.payload ?? {};
     if (typeof locale !== "string" || typeof keyPath !== "string") return;
-    const id = `${locale}\n${keyPath}`;
-    if (passThrough === id) {
-        passThrough = undefined;
-        return;
-    }
+    // Even a field Sveltia can reveal immediately supersedes a pending navigation.
+    const request = ++latest;
     const pane = document.querySelector<HTMLElement>(
         `.content-editor .pane[data-mode="edit"][data-locale="${CSS.escape(locale)}"]`,
     );
     const step = pane && nextStep(pane, keyPath);
     if (!pane || typeof step !== "function") return;
     event.stopImmediatePropagation();
-    const request = ++latest;
-    void reveal(pane, keyPath, request, step).then(() => {
-        if (request !== latest) return;
-        passThrough = id;
-        window.postMessage(data, location.origin);
-    });
+    void reveal(event, pane, keyPath, request, step);
 }

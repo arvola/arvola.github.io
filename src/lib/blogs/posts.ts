@@ -4,7 +4,9 @@ import { listField, optionalField } from "../content/fields.ts";
 /** Front matter shared by the posts of every blog. */
 export const PostSchema = z.object({
     title: z.string().min(1),
-    date: z.coerce.date(),
+    date: z.union([z.date(), z.iso.date().transform((date) => new Date(date))], {
+        error: "Expected a valid calendar date (YYYY-MM-DD)",
+    }),
     summary: optionalField(z.string()),
     tags: listField(z.string()),
     draft: optionalField(z.boolean()).default(false),

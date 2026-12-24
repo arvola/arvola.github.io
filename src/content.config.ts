@@ -1,6 +1,6 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
-import { BLOGS, blogContentDir, bundleSlug } from "./lib/blogs/registry.ts";
+import { BLOGS } from "./lib/blogs/registry.ts";
+import { postLoader } from "./lib/blogs/load-posts.ts";
 import { PostSchema } from "./lib/blogs/posts.ts";
 
 /**
@@ -11,11 +11,7 @@ export const collections = Object.fromEntries(
     BLOGS.map((blog) => [
         blog.id,
         defineCollection({
-            loader: glob({
-                base: blogContentDir(blog),
-                pattern: "*/index.md",
-                generateId: ({ entry }) => bundleSlug(entry),
-            }),
+            loader: postLoader(blog),
             schema: PostSchema,
         }),
     ]),

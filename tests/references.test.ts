@@ -1,12 +1,14 @@
 import { markdownToHtml } from "satteri";
 import { compositionComponent } from "../src/admin/piano/composition.ts";
 import { renderMentions } from "../src/lib/piano/composition-mentions.ts";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { marker } from "../src/lib/piano/markers.ts";
 import { readLibrary, sourceOptions } from "../src/lib/piano/references/model.ts";
 import { renderReferences } from "../src/lib/piano/references/publish.ts";
 import { citationComponent, noteComponent } from "../src/admin/piano/references.ts";
 import { renderCatalogueNotes, renderRepertoireNotes } from "../src/lib/piano/repertoire-notes.ts";
+
+vi.mock("../src/lib/piano/catalogue.ts", () => import("./fixtures/catalogue.ts"));
 
 const book = {
     id: "bio",

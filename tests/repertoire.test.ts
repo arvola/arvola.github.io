@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { repertoire } from "../src/lib/piano/catalogue.ts";
+import { describe, expect, it, vi } from "vitest";
+import { prelude } from "./fixtures/catalogue.ts";
 import { compositionName, presentComposition, progressOptions } from "../src/lib/piano/presentation.ts";
 import { readRepertoire } from "../src/lib/piano/repertoire.ts";
 import { blogCollection } from "../src/admin/blogs/collection.ts";
@@ -7,7 +7,7 @@ import { getBlog } from "../src/lib/blogs/registry.ts";
 import { compositionComponent } from "../src/admin/piano/composition.ts";
 import { renderMentions } from "../src/lib/piano/composition-mentions.ts";
 
-const prelude = { id: "chopin-op28-4", title: "Prelude in E minor", catalogue: "op. 28, no. 4" };
+vi.mock("../src/lib/piano/catalogue.ts", () => import("./fixtures/catalogue.ts"));
 
 describe("inline composition mentions", () => {
     const mention = (fields = {}) => compositionComponent.toBlock({ work: prelude.id, ...fields });
@@ -17,9 +17,7 @@ describe("inline composition mentions", () => {
         );
         expect(renderMentions(mention({ display: "short", link: false })).html).toBe(prelude.title);
         expect(renderMentions(mention({ display: "catalogue", link: false })).html).toBe(prelude.catalogue);
-        expect(renderMentions(mention({ work: "chopin-morgan", display: "catalogue", link: false })).html).toContain(
-            "Morgan manuscript",
-        );
+        expect(renderMentions(mention({ work: "waltz", display: "catalogue", link: false })).html).toBe("Waltz");
     });
 
     it("round trips custom text and escapes it without enabling markup", () => {
@@ -31,12 +29,8 @@ describe("inline composition mentions", () => {
     });
 
     it("merges unlinked and repeated mentions after manual selections", () => {
-        const raw = mention({ link: false }) + mention() + mention({ work: "chopin-wn63" });
-        expect(renderMentions(raw, ["chopin-op9-2", "chopin-wn63"]).ids).toEqual([
-            "chopin-op9-2",
-            "chopin-wn63",
-            prelude.id,
-        ]);
+        const raw = mention({ link: false }) + mention() + mention({ work: "etude" });
+        expect(renderMentions(raw, ["waltz", "etude"]).ids).toEqual(["waltz", "etude", prelude.id]);
         expect(renderMentions(mention({ link: false })).ids).toEqual([prelude.id]);
         expect(renderMentions(mention().replaceAll("<", "&lt;")).ids).toEqual([]);
         expect(() => renderMentions(mention({ work: "missing-work" }))).toThrow(/missing-work/);
@@ -61,10 +55,11 @@ describe("piano repertoire", () => {
         for (const { value, label } of progressOptions.filter((option) => option.value !== "listed"))
             expect(presentComposition({ status: value }).badge?.label).toBe(label);
     });
-    it("identifies each member of the prelude and new étude sets separately", () => {
-        for (let n = 1; n <= 24; n++) expect(repertoire.get(`chopin-op28-${n}`)?.catalogue).toBe(`op. 28, no. ${n}`);
-        for (let n = 1; n <= 3; n++) expect(repertoire.has(`chopin-b130-${n}`)).toBe(true);
-        expect(repertoire.get("chopin-wn53")?.catalogue).toContain("B. 133");
+    it("distinguishes works with matching titles by their stable IDs", () => {
+        const other = { ...prelude, id: "other", catalogue: "op. 1" };
+        const works = readRepertoire({ works: [prelude, other] });
+        expect(works.get(prelude.id)?.catalogue).toBe(prelude.catalogue);
+        expect(works.get(other.id)?.catalogue).toBe(other.catalogue);
     });
 
     it("keeps editorial order and distinguishes unmarked pieces from progress", () => {

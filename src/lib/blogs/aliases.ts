@@ -1,6 +1,6 @@
 import type { PostEntry } from "./posts.ts";
 import type { BlogDef } from "./registry.ts";
-import { postUrl } from "./routes.ts";
+import { conflictingRoute, postUrl, validSegment } from "./routes.ts";
 
 /**
  * Normalises a site path to the `/a/b/` form used by the routes. Like in Hugo, an alias without a leading slash is
@@ -37,13 +37,20 @@ export function buildAliasRoutes(
         const source = `${blog.id}/${entry.id}`;
         for (const alias of entry.data.aliases) {
             const from = normalizeAlias(alias, blog);
-            const existing = routes.get(from);
+            if (from.split("/").some((part) => part && !validSegment(part))) {
+                problems.push(`${source}: alias "${alias}" has an invalid path segment`);
+                continue;
+            }
+            const conflict = conflictingRoute(from, reserved);
+            const existing = conflictingRoute(from, routes.keys());
             if (from === to) {
                 problems.push(`${source}: alias "${alias}" points to the post itself`);
-            } else if (reserved.has(from)) {
-                problems.push(`${source}: alias "${alias}" collides with the existing page ${from}`);
+            } else if (conflict) {
+                problems.push(`${source}: alias "${alias}" collides with the existing route ${conflict}`);
             } else if (existing) {
-                problems.push(`${source}: alias "${alias}" is already used by ${existing.source}`);
+                problems.push(
+                    `${source}: alias "${alias}" conflicts with ${existing} used by ${routes.get(existing)!.source}`,
+                );
             } else {
                 routes.set(from, { from, to, source });
             }

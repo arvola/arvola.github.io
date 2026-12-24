@@ -2,20 +2,22 @@ import { z } from "astro/zod";
 import { contentFiles } from "../content/files.ts";
 import { listField, optionalField } from "../content/fields.ts";
 import { parseYaml } from "../content/yaml.ts";
-import { ICON_COLORS } from "../icons.ts";
+import { ICON_COLORS, isIconName, resolveCategoryIcon } from "../icons.ts";
 import { LINK_URL_MESSAGE, LINK_URL_PATTERN } from "./link-url.ts";
 
 export const LinkSchema = z.object({
     name: z.string().min(1),
     subtitle: optionalField(z.string()).default(""),
-    url: z.string().regex(LINK_URL_PATTERN, LINK_URL_MESSAGE),
-    icon: optionalField(z.string()),
+    url: z
+        .string()
+        .refine((url) => LINK_URL_PATTERN.test(url) && (url.startsWith("/") || URL.canParse(url)), LINK_URL_MESSAGE),
+    icon: optionalField(z.string().refine(isIconName, "Unknown bookmark icon")),
     iconColor: optionalField(z.enum(ICON_COLORS)),
 });
 
 export const CategorySchema = z.object({
     title: z.string().min(1),
-    icon: optionalField(z.string()),
+    icon: optionalField(z.string().refine(resolveCategoryIcon, "Unknown category icon")),
     links: listField(LinkSchema),
 });
 
