@@ -9,8 +9,18 @@ category: Reflections
 compositions: []
 ---
 
-Late November I had received my Emerson upright piano, which was now playable after getting some work done. On January 3rd, 2025, I had my first lesson at the [Champaign School of Music](https://champaignschoolofmusic.com/).
+This post is a record of what I can remember as either interesting or amusing from my first year as an aspiring pianist. I won't spend much time on individual pieces, I plan to write fuller accounts of my thoughts on individual Chopin compositions in the future.
+
+In late November 2024 I had received my Emerson upright piano, which was now playable after getting some work done. On January 3rd, 2025, I had my first lesson at the [Champaign School of Music](https://champaignschoolofmusic.com/).
 
 Before that, I had not really touched a piano, so I was starting from the very beginning. The first lesson included sitting position, the basics of what the keys are, and the right hand C position. I received one page of right hand warmups as homework, and instructions to purchase Faber's _Adult Piano Adventures_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22faberAdultPianoAdventures2022%22%2C%22suffix%22%3A%22%22%7D"></span>. That first week I forced myself to sit down at the piano every day for a minimum of 30 minutes. Even that felt like an eternity when doing the most basic hand warmups with no musicality. I think that was probably the hardest time I've had so far because it was just so mind-numbingly boring. It did pay off though, as I was able to move on to actual music fairly quickly.
 
 I had my _Adventures_ for the second lesson, which started with very simple versions of _Amazing Grace_, Edvard Grieg's _Morning_, and _Merrily We Roll Along_. My wife confessed some time later that she was close to going insane from listening to _Amazing Grace_, so it is fortunate that I got past it pretty quickly.
+
+## My First Chopin
+
+I believe it was late February that I started working on my first Chopin piece, <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-4%22%7D"></span>, though I can't remember for sure. I do know that I played and recorded the piece successfully on April 25th, 2025, just under 4 months after I started playing piano. It has to be said that 'played' in this instance is very generous. I hit the right notes mostly at the right time, at the right speed.
+
+Opinions seem to be mixed whether the <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22short%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-4%22%7D"></span> is a good piece to start with. It is certainly not demanding to play at a basic level. It also has a lot of patterns to follow, and it's short enough to be easily memorized. The counterargument is that there is a huge difference between being able to play it, and being able to play it well. Personally, I think that could be said of almost anything, so I maintain that it is a good starting point.
+
+As I am always learning exactly one Chopin composition, I know the exact dates of when I started all the others. On April 26th, 2025, I started learning <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-op28-7%22%7D"></span>. From a learning perspective, it is similar to the E minor: easy to play, harder to play beautifully. I recorded it fully on May 29th, 2025.
