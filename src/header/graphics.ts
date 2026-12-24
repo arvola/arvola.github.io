@@ -1,14 +1,14 @@
 import { createNoise2D } from "simplex-noise";
 
+// It's missing an 'i'? Whoops! It looks better without the i though.
 export const seedAlpha = "abcdefghjklmnopqrstuvwxyz ";
 export const seedText =
     "reed organ plays funny music when smashed together in big fists and given enough speed to crumble with pizzazz in your face loudly proclaiming truth and beauty that at the end is nothing but empty gibberish masquerading as profound but which in itself becomes deeper through its satire of depth oh god how long does this need to be i just want some perlin simplex noise to make pretty stars and maybe some clouds and stuff the galaxy would also be cool i just need it to get to over five hundred twelve so it can be yay";
 export const seed: number[] = [];
 
 for (let i = 511; i >= 0; i--) {
-    const one = seedText[i];
-    const two = seedText[i--];
-    seed.push(seedAlpha.indexOf(one) / 27 + seedAlpha.indexOf(two) / 270);
+    const char = seedText[i--];
+    seed.push(seedAlpha.indexOf(char) / 27 + seedAlpha.indexOf(char) / 270);
 }
 
 const seedFunc = () => {

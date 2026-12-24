@@ -7,7 +7,7 @@ export interface StarsSpec {
     color: ColorSpec;
 }
 
-export const drawStars: SpecDrawingFunc<StarsSpec> = async (spec, { ctx, c, width, height }) => {
+export const drawStars: SpecDrawingFunc<StarsSpec> = (spec, { ctx, c, width, height }) => {
     ctx.fillStyle = colorFromSpec(spec.color, c);
     for (let x = 1; x < width;) {
         for (let y = 1; y < height;) {

@@ -1,9 +1,9 @@
-import { positionAdjust, redrawSprites } from "./kitty.ts";
+import { positionAdjust, positionKitty } from "./kitty.ts";
 import type { Drawing } from "./canvases.ts";
 import { type AnySpec, drawWithSpec } from "./elements/index.ts";
 import type { ColorMap } from "./color.ts";
 
-export async function drawSpec(drawing: Drawing, c: ColorMap, spec: AnySpec[]) {
+export function drawSpec(drawing: Drawing, c: ColorMap, spec: AnySpec[], sceneKey: string) {
     const { ctx, canvas, width, height } = drawing;
 
     // If the kitty has not been positioned yet, do that now
@@ -11,16 +11,13 @@ export async function drawSpec(drawing: Drawing, c: ColorMap, spec: AnySpec[]) {
         const bounds = canvas.base.getBoundingClientRect();
         positionAdjust.offsetX = bounds.left + 40 + window.scrollX;
         positionAdjust.offsetY = bounds.top + 69 + window.scrollY;
-        redrawSprites();
+        positionKitty();
     }
 
     ctx.overlay.clearRect(0, 0, width, height);
-    ctx.base.save();
-    ctx.overlay.save();
 
     for (const it of spec) {
         let context = ctx.base;
-        context.save();
         if ("layer" in it) {
             switch (it.layer) {
                 case "overlay":
@@ -28,8 +25,11 @@ export async function drawSpec(drawing: Drawing, c: ColorMap, spec: AnySpec[]) {
                     break;
             }
         }
-
-        await drawWithSpec(it, { ctx: context, c, width, height });
-        context.restore();
+        context.save();
+        try {
+            drawWithSpec(it, { ctx: context, c, width, height, requestRedraw: () => drawing.requestRedraw(sceneKey) });
+        } finally {
+            context.restore();
+        }
     }
 }

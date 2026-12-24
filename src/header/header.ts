@@ -111,9 +111,6 @@ export const scenes: Scenes = {
     },
 };
 
-export type SceneType = keyof typeof scenes;
-export const Styles = Object.keys(scenes) as SceneType[];
-
 let drawing: Drawing;
 let currentScene: [keyof Scenes, keyof Season, keyof TimeOfDay] | null = null;
 
@@ -123,7 +120,7 @@ export function redrawIfNeeded() {
     }
 
     if (getViewportWidth() > drawing.width) {
-        resizeCanvases(drawing);
+        drawing.width = resizeCanvases(drawing.canvas, drawing.ctx, drawing.height);
         drawScene(...currentScene);
     }
 }
@@ -146,17 +143,32 @@ function updateSceneDescriptions(time: keyof Season, weather: keyof TimeOfDay) {
 }
 
 export function drawScene(season: keyof Scenes, time: keyof Season, weather: keyof TimeOfDay = "clear") {
+    currentScene = [season, time, weather];
+    const sceneKey = currentScene.join("-");
     if (!drawing) {
         const base = document.getElementById("header-canvas") as HTMLCanvasElement;
-        const ground = document.getElementById("ground-canvas") as HTMLCanvasElement;
         const overlay = document.getElementById("overlay-canvas") as HTMLCanvasElement;
 
-        drawing = initCanvases({ base, ground, overlay });
+        drawing = {
+            ...initCanvases({ base, overlay }),
+            requestRedraw(requestKey: string) {
+                console.debug("Redraw requested for", requestKey);
+                const scene = currentScene;
+                if (scene) {
+                    requestAnimationFrame(() => {
+                        if (requestKey !== scene.join("-")) {
+                            return;
+                        }
+                        drawScene(...scene);
+                    });
+                } else {
+                    console.warn("Redraw requested for null scene, how?!");
+                }
+            },
+        };
     } else if (getViewportWidth() > drawing.width) {
-        resizeCanvases(drawing);
+        drawing.width = resizeCanvases(drawing.canvas, drawing.ctx, drawing.height);
     }
-
-    currentScene = [season, time, weather];
 
     document.body.classList.value = season + " " + time + " " + weather;
     const c = colorsFromCanvas(drawing.canvas.base);
@@ -166,10 +178,7 @@ export function drawScene(season: keyof Scenes, time: keyof Season, weather: key
         spec = scenes.summer.day.clear;
     }
 
-    console.log(season, time, weather);
-    console.log(spec);
-
-    drawSpec(drawing, c, spec);
+    drawSpec(drawing, c, spec, sceneKey);
 
     updateSceneDescriptions(time, weather);
 

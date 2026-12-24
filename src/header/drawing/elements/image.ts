@@ -12,19 +12,19 @@ export interface ImageSpec {
     height: number;
 }
 
-export const drawImage: SpecDrawingFunc<ImageSpec> = async (spec, { ctx }) => {
-    return new Promise((resolve) => {
-        img(spec.image, null, (im) => {
-            if (spec.alpha) {
-                ctx.globalAlpha = spec.alpha;
-            }
-            if (spec.op) {
-                ctx.globalCompositeOperation = spec.op;
-            }
+export const drawImage: SpecDrawingFunc<ImageSpec> = (spec, { ctx, requestRedraw }) => {
+    const result = img(spec.image);
 
-            // First draw the milkyway on to the sky gradient
-            ctx.drawImage(im, spec.x, spec.y, spec.width, spec.height);
-            resolve();
-        });
-    });
+    if (result instanceof Promise) {
+        result.then(requestRedraw);
+    } else {
+        if (spec.alpha) {
+            ctx.globalAlpha = spec.alpha;
+        }
+        if (spec.op) {
+            ctx.globalCompositeOperation = spec.op;
+        }
+
+        ctx.drawImage(result, spec.x, spec.y, spec.width, spec.height);
+    }
 };

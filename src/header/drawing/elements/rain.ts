@@ -9,7 +9,7 @@ export interface RainSpec extends LayerSpec {
     threshold?: number;
 }
 
-export const drawRain: SpecDrawingFunc<RainSpec> = async (spec, { ctx, c, width, height }) => {
+export const drawRain: SpecDrawingFunc<RainSpec> = (spec, { ctx, c, width, height }) => {
     const gradient = ctx.createLinearGradient(0, 0, 0, 10);
     addColorStops(gradient, spec.colors, c);
 
@@ -18,12 +18,12 @@ export const drawRain: SpecDrawingFunc<RainSpec> = async (spec, { ctx, c, width,
     const tilt = (Math.PI / 2) * (1 - (spec.tilt || 0) / 90);
     const dX = Math.floor(Math.cos(tilt) * 10);
     const dY = Math.floor(Math.sin(tilt) * 10);
-    const threshold = spec.threshold || 0.71;
+    const threshold = spec.threshold || 0.74;
     const negativeThreshold = threshold * -1;
 
     for (let x = 1; x < width;) {
         for (let y = 1; y < height - 20;) {
-            // Combining two layers of noise makes the stars look more realistic
+            // Combining two layers of noise makes it more realistic
             let val = noise(x * 4, y * 3);
             const val2 = noise(x, y);
 
@@ -34,7 +34,7 @@ export const drawRain: SpecDrawingFunc<RainSpec> = async (spec, { ctx, c, width,
                 ctx.beginPath();
                 ctx.moveTo(0, 0);
                 if (val > threshold) {
-                    ctx.globalAlpha = (val - 0.84) * 5;
+                    ctx.globalAlpha = Math.min(1, (val - threshold) * 5);
                     ctx.lineTo(val2 * 2 + dX, dY);
                 } else {
                     val = Math.abs(val);

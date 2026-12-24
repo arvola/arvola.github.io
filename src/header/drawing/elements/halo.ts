@@ -1,11 +1,11 @@
-import { colorFromSpec, type GradienStop, widthColorStops } from "../color.ts";
+import { colorFromSpec, type GradientStop, widthColorStops } from "../color.ts";
 import type { LayerSpec, SpecDrawingFunc } from "./base.ts";
 
 export interface HaloSpec extends LayerSpec {
     type: "halo";
     x: number;
     y: number;
-    stops: GradienStop[];
+    stops: GradientStop[];
     banded?: boolean;
 }
 

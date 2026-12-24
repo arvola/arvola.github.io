@@ -1,9 +1,9 @@
-import { type GradienStop, widthColorStops } from "../color.ts";
+import { type GradientStop, widthColorStops } from "../color.ts";
 import type { SpecDrawingFunc } from "./base.ts";
 
 export interface SkySpec {
     type: "sky";
-    stops: GradienStop[];
+    stops: GradientStop[];
     height?: number;
 }
 

@@ -8,9 +8,6 @@ export const positionAdjust = {
     offsetY: 1,
     x: 0,
     y: 0,
-    rotation: 0,
-    scale: 1,
-    direction: 1,
 };
 
 const DRAG_THRESHOLD = 4;
@@ -106,7 +103,7 @@ function setPosition(left: number, top: number): { left: number; top: number } {
     positionAdjust.offsetY = 0;
     positionAdjust.x = clamped.left;
     positionAdjust.y = clamped.top;
-    redrawSprites();
+    positionKitty();
     return clamped;
 }
 
@@ -115,7 +112,7 @@ function restorePosition(saved: SavedPosition) {
     positionAdjust.offsetY = saved.offsetY;
     positionAdjust.x = saved.x;
     positionAdjust.y = saved.y;
-    redrawSprites();
+    positionKitty();
 }
 
 function resetToAnchor() {
@@ -128,7 +125,7 @@ function resetToAnchor() {
     positionAdjust.offsetY = clamped.top;
     positionAdjust.x = 0;
     positionAdjust.y = 0;
-    redrawSprites();
+    positionKitty();
     kitty?.scrollIntoView({ block: "nearest", inline: "nearest" });
     announce("Cat returned to landscape position.");
 }
@@ -383,15 +380,12 @@ if (kitty) {
             positionAdjust.offsetY = 0;
             positionAdjust.x = clamped.left;
             positionAdjust.y = clamped.top;
-            redrawSprites();
+            positionKitty();
         }
     });
 }
 
-/**
- * Redraw all the "sprites" on top of the graphic.
- */
-export function redrawSprites() {
+export function positionKitty() {
     if (!kitty) {
         return;
     }

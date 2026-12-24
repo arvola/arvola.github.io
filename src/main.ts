@@ -1,5 +1,4 @@
 import "./styles/home.css";
-import { positionAdjust, redrawSprites } from "./header/drawing/kitty.ts";
 import { drawScene, redrawIfNeeded, type Scenes, type Season, type TimeOfDay } from "./header/header.ts";
 
 window.addEventListener("load", () => {
@@ -67,84 +66,4 @@ window.addEventListener("load", () => {
             redrawIfNeeded();
         }, 100);
     });
-});
-
-/**
- * Keyboard shortcuts to adjust the positioning of the kitty.
- */
-const adjustments: {
-    key: string;
-    attr: keyof typeof positionAdjust;
-    value: number;
-    shiftValue?: number;
-    op?: "+" | "*";
-}[] = [
-    {
-        key: "[",
-        attr: "rotation",
-        value: 0.02,
-    },
-    {
-        key: "]",
-        attr: "rotation",
-        value: -0.02,
-    },
-    {
-        key: "{",
-        attr: "rotation",
-        value: 0.1,
-    },
-    {
-        key: "}",
-        attr: "rotation",
-        value: -0.1,
-    },
-    {
-        key: "+",
-        attr: "scale",
-        value: 1.02,
-        shiftValue: 1.1,
-        op: "*",
-    },
-    {
-        key: "-",
-        attr: "scale",
-        value: 0.98,
-        shiftValue: 0.9,
-        op: "*",
-    },
-];
-
-window.addEventListener("keydown", (ev) => {
-    const target = ev.target as HTMLElement | null;
-    if (
-        target &&
-        (target.tagName === "INPUT" ||
-            target.tagName === "SELECT" ||
-            target.tagName === "TEXTAREA" ||
-            target.isContentEditable)
-    ) {
-        return;
-    }
-
-    const adj = adjustments.find((it) => it.key === ev.key);
-
-    if (adj) {
-        const shift = ev.getModifierState("Shift");
-        const value = shift ? adj.shiftValue || adj.value : adj.value;
-        if (adj.op === "*") {
-            positionAdjust[adj.attr] *= value;
-        } else {
-            positionAdjust[adj.attr] += value;
-        }
-        redrawSprites();
-    }
-
-    if (ev.key === "d") {
-        //draw("day");
-    } else if (ev.key === "e") {
-        //draw("evening");
-    } else if (ev.key === "n") {
-        //draw("night");
-    }
 });

@@ -4,4 +4,4 @@ export interface LayerSpec {
     layer?: "overlay";
 }
 
-export type SpecDrawingFunc<Spec> = (spec: Spec, props: DrawingProps) => void | Promise<void>;
+export type SpecDrawingFunc<Spec> = (spec: Spec, props: DrawingProps) => void;

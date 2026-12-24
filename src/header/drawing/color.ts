@@ -1,6 +1,6 @@
 export type ColorSpec = string | [string, number];
 
-export interface GradienStop {
+export interface GradientStop {
     color?: ColorSpec;
     width: number;
 }
@@ -118,7 +118,7 @@ export function addColorStops(gradient: CanvasGradient, colors: ColorSpec[], c: 
     }
 }
 
-export function widthColorStops(gradient: CanvasGradient, stops: GradienStop[], c: ColorMap) {
+export function widthColorStops(gradient: CanvasGradient, stops: GradientStop[], c: ColorMap) {
     const radius = stops.reduce((acc, val) => acc + val.width, 0);
     let offset = 0;
     let i = 0;
@@ -157,7 +157,7 @@ export function lighten(color: string, amount: number): string {
     const [r, g, b, a] = hexToRgb(color);
     const [h, s, l] = rgbToHsl(r, g, b);
 
-    return rgbToHex(...hslToRgb(h, s, Math.min(1 + amount * l, 1)), a);
+    return rgbToHex(...hslToRgb(h, s, l + (1 - l) * amount), a);
 }
 
 function rgbToHex(r: number, g: number, b: number, a: number): string {
