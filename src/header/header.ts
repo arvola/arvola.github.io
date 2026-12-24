@@ -153,17 +153,17 @@ export function drawScene(season: keyof Scenes, time: keyof Season, weather: key
             ...initCanvases({ base, overlay }),
             requestRedraw(requestKey: string) {
                 console.debug("Redraw requested for", requestKey);
-                const scene = currentScene;
-                if (scene) {
-                    requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    const scene = currentScene;
+                    if (scene) {
                         if (requestKey !== scene.join("-")) {
                             return;
                         }
                         drawScene(...scene);
-                    });
-                } else {
-                    console.warn("Redraw requested for null scene, how?!");
-                }
+                    } else {
+                        console.warn("Redraw requested for null scene, how?!");
+                    }
+                });
             },
         };
     } else if (getViewportWidth() > drawing.width) {
