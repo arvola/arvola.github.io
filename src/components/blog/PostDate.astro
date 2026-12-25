@@ -3,10 +3,11 @@ import { formatPostDate } from "../../lib/blogs/post-date.ts";
 interface Props {
     date: Date;
     class?: string;
+    month?: "long" | "short";
 }
-const { date, class: className } = Astro.props;
+const { date, class: className, month } = Astro.props;
 ---
 
 <time class={className} datetime={date.toISOString()}>
-    {formatPostDate(date)}
+    {formatPostDate(date, month)}
 </time>

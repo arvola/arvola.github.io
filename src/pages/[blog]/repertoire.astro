@@ -127,12 +127,25 @@ const { bodies: notesByWork, endnotes } = renderCatalogueNotes(works, library);
                                     )}
                                 </div>
                                 {notes && <div class="notes" set:html={notes} />}
-                                {entries.map((post) => (
-                                    <div class="entry">
-                                        <a href={postUrl(blog, post.id)}>{post.data.title}</a>
-                                        <PostDate date={post.data.date} />
+                                {entries.length > 0 && (
+                                    <div class="journal-entries">
+                                        <Icon name="quill-pen-line" size={16} />
+                                        <span class="sr-only" id={`journal-entries-${work.id}`}>
+                                            Journal entries
+                                        </span>
+                                        <ul role="list" aria-labelledby={`journal-entries-${work.id}`}>
+                                            {entries.map((post) => (
+                                                <li>
+                                                    <a href={postUrl(blog, post.id)}>{post.data.title}</a>
+                                                    <span class="journal-entry-date">
+                                                        <span aria-hidden="true">·</span>
+                                                        <PostDate date={post.data.date} month="short" />
+                                                    </span>
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </div>
-                                ))}
+                                )}
                             </td>
                             <td role="cell" class="status">
                                 {badge && (
@@ -326,19 +339,55 @@ const { bodies: notesByWork, endnotes } = renderCatalogueNotes(works, library);
         }
     }
 
-    label span,
-    .entry :global(time) {
+    label span {
         color: var(--text-muted);
         font: 400 0.8125rem/1.5 var(--font-ui);
     }
 
-    .entry {
+    .journal-entries {
+        display: grid;
+        grid-template-columns: 16px minmax(0, 1fr);
+        align-items: start;
+        column-gap: 8px;
+        margin-block-start: 6px;
+        font: 400 14px/1.5 var(--font-ui);
+    }
+
+    .journal-entries > :global(svg) {
+        margin-block-start: calc((1lh - 16px) / 2);
+        color: var(--journal-accent);
+    }
+
+    .journal-entries ul {
+        display: grid;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .journal-entries li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 10px;
+    }
+
+    .journal-entries a {
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.17em;
+    }
+
+    .journal-entry-date {
         display: flex;
         align-items: baseline;
-        flex-wrap: wrap;
-        gap: 0.25rem 1rem;
-        margin-block-start: 0.6rem;
-        font: 400 1rem/1.5 var(--font-editorial);
+        gap: 10px;
+        white-space: nowrap;
+        color: var(--text-muted);
+    }
+
+    .journal-entry-date :global(time) {
+        font-size: 13px;
     }
 
     .references {
