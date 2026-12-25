@@ -1,6 +1,5 @@
 ---
 import { blogPaths, type BlogPageProps as Props, postUrl } from "../../lib/blogs/routes.ts";
-import Icon from "../../components/Icon.astro";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import CompositionLinks from "../../components/blog/CompositionLinks.astro";
 import { getPublishedPosts } from "../../lib/blogs/content.ts";
@@ -16,14 +15,7 @@ const postsByYear = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear()
 
 <BlogLayout blog={blog} section="archives" title={title}>
     <div class="blog-listing blog-archives">
-        <h1 class="blog-listing-heading">
-            {blog.id === "piano" && (
-                <span class="blog-ornament" aria-hidden="true">
-                    <Icon name="link-2-line" />
-                </span>
-            )}
-            {title}
-        </h1>
+        <h1 class="blog-listing-heading">{title}</h1>
         {posts.length === 0 && <p class="blog-empty">No posts yet.</p>}
         {[...postsByYear].map(([year, entries]) => (
             <section class="archive-year" aria-labelledby={`year-${year}`}>
@@ -33,7 +25,9 @@ const postsByYear = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear()
                         <li>
                             <div>
                                 <h3>
-                                    <a href={postUrl(blog, post.id)}>{post.data.title}</a>
+                                    <a class="post-title-link" href={postUrl(blog, post.id)}>
+                                        {post.data.title}
+                                    </a>
                                 </h3>
                                 <CompositionLinks blog={blog} ids={post.data.compositions} />
                             </div>

@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import { blogPaths, type BlogPageProps as Props, blogUrl, postUrl } from "../../lib/blogs/routes.ts";
-import Icon from "../../components/Icon.astro";
 import { loadPianoSite } from "../../lib/piano/load-site.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import PostTags from "../../components/blog/PostTags.astro";
@@ -14,7 +13,7 @@ export const getStaticPaths = () => blogPaths();
 
 const { blog } = Astro.props;
 const piano = blog.id === "piano";
-const title = piano ? "Learning Chopin" : "Latest articles";
+const title = piano ? "Latest journal entries" : "Latest articles";
 const subtitle: string | undefined = piano ? loadPianoSite().subtitle : undefined;
 const recentPosts = (await getPublishedPosts(blog)).slice(0, 6);
 const entries = await Promise.all(
@@ -29,9 +28,6 @@ const entries = await Promise.all(
     <div class="blog-listing blog-latest">
         {piano ? (
             <header class="piano-intro">
-                <span class="blog-ornament" aria-hidden="true">
-                    <Icon name="music-2-fill" />
-                </span>
                 <h1>{title}</h1>
                 {subtitle && <p>{subtitle}</p>}
             </header>
@@ -44,6 +40,22 @@ const entries = await Promise.all(
             <ul class="post-list" role="list">
                 {entries.map(({ post, thumbnail }) => (
                     <li>
+                        <h2>
+                            <a class="post-title-link" href={postUrl(blog, post.id)}>
+                                {post.data.title}
+                            </a>
+                        </h2>
+                        <div class="post-list-copy">
+                            <div class={piano ? "piano-entry-meta" : undefined}>
+                                <PostDate class="post-meta" date={post.data.date} />
+                                {piano && post.data.category && (
+                                    <span class="piano-category">{post.data.category}</span>
+                                )}
+                            </div>
+                            {post.data.summary?.trim() && <p>{post.data.summary}</p>}
+                            <CompositionLinks blog={blog} ids={post.data.compositions} />
+                            <PostTags tags={post.data.tags} />
+                        </div>
                         {thumbnail && (
                             <Image
                                 class="post-thumbnail"
@@ -54,29 +66,15 @@ const entries = await Promise.all(
                                 sizes="(min-width: 640px) 240px, (max-width: 400px) calc(100vw - 32px), calc(100vw - 48px)"
                             />
                         )}
-                        <div class="post-list-copy">
-                            <div class={piano ? "piano-entry-meta" : undefined}>
-                                <PostDate class="post-meta" date={post.data.date} />
-                                {piano && post.data.category && (
-                                    <span class="piano-category">{post.data.category}</span>
-                                )}
-                            </div>
-                            <CompositionLinks blog={blog} ids={post.data.compositions} />
-                            <h2>
-                                <a class="post-title-link" href={postUrl(blog, post.id)}>
-                                    {post.data.title}
-                                </a>
-                            </h2>
-                            {post.data.summary?.trim() && <p>{post.data.summary}</p>}
-                            <PostTags tags={post.data.tags} />
-                        </div>
                     </li>
                 ))}
             </ul>
         )}
         {blog.sections.includes("archives") && (
             <p class="blog-archive-link">
-                <a href={blogUrl(blog, "archives")}>Browse the archives</a>
+                <a href={blogUrl(blog, "archives")}>
+                    Browse the archives <span aria-hidden="true">→</span>
+                </a>
             </p>
         )}
     </div>
