@@ -4,7 +4,7 @@ import { blogPaths, type BlogPageProps as Props, blogUrl, postUrl } from "../../
 import { loadPianoSite } from "../../lib/piano/load-site.ts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import PostTags from "../../components/blog/PostTags.astro";
-import CompositionLinks from "../../components/blog/CompositionLinks.astro";
+import PianoDivider from "../../components/blog/PianoDivider.astro";
 import { getPublishedPosts } from "../../lib/blogs/content.ts";
 import PostDate from "../../components/blog/PostDate.astro";
 import { getPostThumbnail } from "../../lib/photos/post-thumbnail.ts";
@@ -13,6 +13,8 @@ export const getStaticPaths = () => blogPaths();
 
 const { blog } = Astro.props;
 const piano = blog.id === "piano";
+const Listing = piano ? "div" : "ul";
+const Entry = piano ? "article" : "li";
 const title = piano ? "Latest journal entries" : "Latest articles";
 const subtitle: string | undefined = piano ? loadPianoSite().subtitle : undefined;
 const recentPosts = (await getPublishedPosts(blog)).slice(0, 6);
@@ -30,6 +32,7 @@ const entries = await Promise.all(
             <header class="piano-intro">
                 <h1>{title}</h1>
                 {subtitle && <p>{subtitle}</p>}
+                <PianoDivider />
             </header>
         ) : (
             <h1 class="blog-listing-heading">{title}</h1>
@@ -37,9 +40,9 @@ const entries = await Promise.all(
         {entries.length === 0 ? (
             <p class="blog-empty">No posts yet.</p>
         ) : (
-            <ul class="post-list" role="list">
+            <Listing class="post-list" role={piano ? undefined : "list"}>
                 {entries.map(({ post, thumbnail }) => (
-                    <li>
+                    <Entry>
                         <h2>
                             <a class="post-title-link" href={postUrl(blog, post.id)}>
                                 {post.data.title}
@@ -53,7 +56,6 @@ const entries = await Promise.all(
                                 )}
                             </div>
                             {post.data.summary?.trim() && <p>{post.data.summary}</p>}
-                            <CompositionLinks blog={blog} ids={post.data.compositions} />
                             <PostTags tags={post.data.tags} />
                         </div>
                         {thumbnail && (
@@ -66,9 +68,9 @@ const entries = await Promise.all(
                                 sizes="(min-width: 640px) 240px, (max-width: 400px) calc(100vw - 32px), calc(100vw - 48px)"
                             />
                         )}
-                    </li>
+                    </Entry>
                 ))}
-            </ul>
+            </Listing>
         )}
         {blog.sections.includes("archives") && (
             <p class="blog-archive-link">

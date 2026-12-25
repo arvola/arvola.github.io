@@ -5,7 +5,7 @@ import { normalizeTags, statuses, type Composition } from "./repertoire.ts";
 
 export const progressDisplay = {
     listed: { label: "Catalogue only", icon: null },
-    working: { label: "Working on", icon: "progress-50-line" },
+    working: { label: "Working on", icon: "clock-line" },
     learned: { label: "Learned", icon: "check-line" },
 } as const satisfies Record<Composition["status"], { label: string; icon: IconName | null }>;
 

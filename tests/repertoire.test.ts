@@ -49,7 +49,7 @@ describe("piano repertoire", () => {
         expect(presentComposition(partial)).toEqual(presentComposition(published));
         expect(presentComposition(partial)).toMatchObject({
             tags: ["early"],
-            badge: { label: "Working on", icon: "progress-50-line" },
+            badge: { label: "Working on", icon: "clock-line" },
         });
         expect(presentComposition({})).toMatchObject({ status: "listed", tags: [], badge: undefined });
         for (const { value, label } of progressOptions.filter((option) => option.value !== "listed"))

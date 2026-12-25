@@ -1,0 +1,201 @@
+---
+import Kitty from "../../img/kitty.svg";
+---
+
+<div class="kitty-layer">
+    <button type="button" id="piano-kitty" aria-label="Invite the cat out" aria-describedby="cat-help">
+        <img src="/safari-pinned-tab.svg" alt="" draggable="false" />
+        <Kitty aria-hidden="true" />
+    </button>
+</div>
+<span class="sr-only" id="cat-help">
+    Once out, drag or use the arrow keys to move. Hold Shift for larger steps. Press Escape to return.
+</span>
+<span class="sr-only" id="cat-status" role="status"></span>
+
+<script>
+    import { enableKittyMovement } from "../../lib/kitty-movement.ts";
+
+    function hopFrames(dx: number, unitsPerPixel: number): Keyframe[] {
+        // Sample the arc in SVG coordinates, leaving the last 19% for the landing.
+        const frames: Keyframe[] = [];
+        for (let i = 0; i <= 30; i++) {
+            const t = i / 30;
+            const x = dx * (1 - t);
+            const y = 96 * (1 - t) - 338 * t * (1 - t);
+            const tilt = -11 * Math.sin(Math.PI * t);
+            frames.push({
+                offset: t * 0.81,
+                transform: `translate(${x * unitsPerPixel}px, ${y * unitsPerPixel}px) rotate(${tilt}deg)`,
+            });
+        }
+        frames.push({ offset: 0.89, transform: "scale(1.025, 0.952)" }, { offset: 1, transform: "none" });
+        return frames;
+    }
+
+    const button = document.querySelector<HTMLButtonElement>("#piano-kitty");
+    if (button) {
+        const status = document.getElementById("cat-status")!;
+        const invite = button.getAttribute("aria-label")!;
+        const peek = button.querySelector("img")!;
+        const svg = button.querySelector("svg")!;
+        const figure = svg.querySelector(".kitty-body")!;
+        const shadow = svg.querySelector(".kitty-shadow")!;
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        const isOut = () => button.classList.contains("out");
+        let dip: Animation | undefined;
+
+        const stop = () => {
+            dip = undefined;
+            for (const animation of button.getAnimations({ subtree: true })) animation.cancel();
+        };
+
+        const setOut = (out: boolean) => {
+            stop();
+            button.classList.toggle("out", out);
+            button.setAttribute("aria-label", out ? "Return the cat to the footer" : invite);
+            button.style.removeProperty("left");
+            button.style.removeProperty("top");
+            status.textContent = "";
+            if (document.activeElement === button) button.scrollIntoView({ block: "nearest" });
+        };
+
+        const jump = () => {
+            if (reducedMotion.matches) {
+                setOut(true);
+                return;
+            }
+
+            dip = peek.animate(
+                [{ transform: "translateY(0) rotate(-10deg)" }, { transform: "translateY(41px) rotate(-5deg)" }],
+                { duration: 115, easing: "ease-in" },
+            );
+            dip.onfinish = (event) => {
+                if (event.target !== dip) return;
+                const origin = button.offsetLeft + button.offsetWidth / 2;
+                setOut(true);
+
+                // The full cat's head is 60px from the left edge of the 84px drawing.
+                const dx = origin - button.offsetLeft - 60;
+                const frames = hopFrames(dx, svg.viewBox.baseVal.width / button.offsetWidth);
+                figure.animate(frames, 510);
+                shadow.animate(
+                    [{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1, offset: 0.81 }, { opacity: 1 }],
+                    510,
+                );
+            };
+        };
+
+        const move = (left: number, top: number) => {
+            const page = document.body;
+            left = Math.max(0, Math.min(left, page.clientWidth - button.offsetWidth));
+            top = Math.max(0, Math.min(top, page.offsetHeight - button.offsetHeight));
+            button.style.left = left + "px";
+            button.style.top = top + "px";
+            return { left, top };
+        };
+
+        enableKittyMovement(button, {
+            enabled: isOut,
+            current: () => ({ left: button.offsetLeft, top: button.offsetTop }),
+            move,
+            startDrag: stop,
+            moved({ left, top }) {
+                status.textContent = `Cat moved to ${Math.round(left)}, ${Math.round(top)}.`;
+            },
+        });
+
+        button.addEventListener("click", () => {
+            button.focus({ preventScroll: true });
+            if (isOut() || dip) setOut(false);
+            else jump();
+        });
+        button.addEventListener("keydown", (event) => {
+            if (isOut() && event.key.startsWith("Arrow")) stop();
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && (isOut() || dip)) setOut(false);
+        });
+        reducedMotion.addEventListener("change", () => {
+            if (dip) setOut(true);
+            else stop();
+        });
+        new ResizeObserver(() => {
+            if (button.style.left) move(button.offsetLeft, button.offsetTop);
+        }).observe(document.body);
+    }
+</script>
+
+<style>
+    .kitty-layer {
+        position: absolute;
+        inset: 0;
+        overflow: clip;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    #piano-kitty {
+        position: absolute;
+        pointer-events: auto;
+        bottom: 0;
+        right: clamp(8px, 3vw, 44px);
+        width: 70px;
+        height: 50px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        user-select: none;
+
+        &:focus-visible {
+            outline-offset: -2px;
+        }
+
+        &.out {
+            width: 84px;
+            height: 92px;
+            right: clamp(60px, 8vw, 120px);
+            cursor: grab;
+            touch-action: none;
+        }
+
+        &[data-dragging] {
+            cursor: grabbing;
+        }
+
+        &.out img,
+        &:not(.out) :global(svg) {
+            display: none;
+        }
+    }
+
+    img {
+        position: absolute;
+        pointer-events: none;
+        left: 7px;
+        bottom: -14px;
+        width: 56px;
+        transform: rotate(-10deg);
+        /* Light backing behind the transparent eyes of the pinned-tab icon. */
+        background: radial-gradient(ellipse 33% 17% at 50% 50%, white 98%, transparent);
+    }
+
+    #piano-kitty :global(svg) {
+        position: absolute;
+        pointer-events: none;
+        bottom: -15.5px;
+        left: 0;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    #piano-kitty :global(.kitty-body) {
+        transform-origin: 45% 83%;
+    }
+
+    #piano-kitty :global(.kitty-shadow) {
+        translate: 0 -4.26%;
+    }
+</style>

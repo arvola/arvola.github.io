@@ -6,6 +6,7 @@ import PageMetadata from "../components/PageMetadata.astro";
 import { blogNavigation, blogUrl, feedUrl } from "../lib/blogs/routes.ts";
 import TimeSelector from "../components/TimeSelector.astro";
 import Wordmark from "../components/Wordmark.astro";
+import PianoKitty from "../components/blog/PianoKitty.astro";
 
 interface Props {
     blog: BlogDef;
@@ -62,6 +63,7 @@ const navigation = blogNavigation(blog);
             <p>&#169; {new Date().getFullYear()} Mikael Arvola.</p>
             <a href={feed}>RSS</a>
             <a href="/admin/">Admin</a>
+            {blog.id === "piano" && <PianoKitty />}
         </footer>
     </body>
 </html>

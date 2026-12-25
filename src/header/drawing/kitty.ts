@@ -1,3 +1,5 @@
+import { enableKittyMovement } from "../../lib/kitty-movement.ts";
+
 // Allow moving the kitty with pointer drag, click-to-place, or keyboard.
 
 /**
@@ -9,10 +11,6 @@ export const positionAdjust = {
     x: 0,
     y: 0,
 };
-
-const DRAG_THRESHOLD = 4;
-const KEY_STEP = 10;
-const KEY_STEP_SHIFT = 40;
 
 const kitty = document.getElementById("kitty") as HTMLButtonElement | null;
 const kittyImg = kitty?.querySelector("img") as HTMLImageElement | null;
@@ -36,8 +34,6 @@ type SavedPosition = {
 
 let isPlacing = false;
 let priorPosition: SavedPosition | null = null;
-let suppressNextClick = false;
-let suppressClickTimer: number | undefined;
 
 function announce(message: string) {
     if (!statusEl) {
@@ -232,136 +228,29 @@ function exitPlacingMode(options: { restore: boolean; silent: boolean }) {
 }
 
 if (kitty) {
-    kitty.ondragstart = () => false;
-
-    kitty.addEventListener("pointerdown", (event: PointerEvent) => {
-        if (!event.isPrimary) {
-            return;
-        }
-        if (event.pointerType === "mouse" && event.button !== 0) {
-            return;
-        }
-
-        const startClientX = event.clientX;
-        const startClientY = event.clientY;
-        const current = getCurrentPosition();
-        const grabOffsetX = event.pageX - current.left;
-        const grabOffsetY = event.pageY - current.top;
-        const pointerId = event.pointerId;
-        let hasDragged = false;
-
-        function onPointerMove(moveEvent: PointerEvent) {
-            if (moveEvent.pointerId !== pointerId) {
-                return;
-            }
-
-            if (!hasDragged) {
-                const distance = Math.hypot(moveEvent.clientX - startClientX, moveEvent.clientY - startClientY);
-                if (distance <= DRAG_THRESHOLD) {
-                    return;
-                }
-
-                hasDragged = true;
-                if (isPlacing) {
-                    exitPlacingMode({ restore: false, silent: true });
-                }
-                kitty!.dataset.dragging = "true";
-                try {
-                    kitty!.setPointerCapture(pointerId);
-                } catch {
-                    // Ignore if pointer capture is unavailable (e.g. synthetic events).
-                }
-            }
-
-            setPosition(moveEvent.pageX - grabOffsetX, moveEvent.pageY - grabOffsetY);
-        }
-
-        function cleanup(endEvent: PointerEvent) {
-            if (endEvent.pointerId !== pointerId) {
-                return;
-            }
-
-            window.removeEventListener("pointermove", onPointerMove);
-            window.removeEventListener("pointerup", cleanup);
-            window.removeEventListener("pointercancel", cleanup);
-
-            if (hasDragged) {
-                delete kitty!.dataset.dragging;
-                try {
-                    if (kitty!.hasPointerCapture(pointerId)) {
-                        kitty!.releasePointerCapture(pointerId);
-                    }
-                } catch {
-                    // Ignore release errors.
-                }
-
-                suppressNextClick = true;
-                window.clearTimeout(suppressClickTimer);
-                suppressClickTimer = window.setTimeout(() => {
-                    suppressNextClick = false;
-                }, 0);
-
-                const finalPos = getCurrentPosition();
-                announce(`Cat moved to ${Math.round(finalPos.left)}, ${Math.round(finalPos.top)}.`);
-            }
-        }
-
-        window.addEventListener("pointermove", onPointerMove);
-        window.addEventListener("pointerup", cleanup);
-        window.addEventListener("pointercancel", cleanup);
+    enableKittyMovement(kitty, {
+        current: getCurrentPosition,
+        move: setPosition,
+        startDrag() {
+            if (isPlacing) exitPlacingMode({ restore: false, silent: true });
+        },
+        moved({ left, top }) {
+            announce(`Cat moved to ${Math.round(left)}, ${Math.round(top)}.`);
+        },
     });
 
-    kitty.addEventListener("click", (event: MouseEvent) => {
-        if (suppressNextClick) {
-            suppressNextClick = false;
-            window.clearTimeout(suppressClickTimer);
-            event.preventDefault();
-            return;
-        }
-
+    kitty.addEventListener("click", (event) => {
         if (!isPlacing) {
             event.preventDefault();
             enterPlacingMode();
         }
     });
 
-    kitty.addEventListener("keydown", (event: KeyboardEvent) => {
-        const step = event.shiftKey ? KEY_STEP_SHIFT : KEY_STEP;
-        let dx = 0;
-        let dy = 0;
-
-        switch (event.key) {
-            case "ArrowLeft":
-                dx = -step;
-                break;
-            case "ArrowRight":
-                dx = step;
-                break;
-            case "ArrowUp":
-                dy = -step;
-                break;
-            case "ArrowDown":
-                dy = step;
-                break;
-            case "Home":
-                event.preventDefault();
-                resetToAnchor();
-                return;
-            case "Escape":
-                if (isPlacing) {
-                    event.preventDefault();
-                    exitPlacingMode({ restore: true, silent: false });
-                }
-                return;
-            default:
-                return;
+    kitty.addEventListener("keydown", (event) => {
+        if (event.key === "Home") {
+            event.preventDefault();
+            resetToAnchor();
         }
-
-        event.preventDefault();
-        const current = getCurrentPosition();
-        const moved = setPosition(current.left + dx, current.top + dy);
-        kitty.scrollIntoView({ block: "nearest", inline: "nearest" });
-        announce(`Cat moved to ${Math.round(moved.left)}, ${Math.round(moved.top)}.`);
     });
 
     window.addEventListener("resize", () => {

@@ -162,13 +162,14 @@ a {
     --card-bg: #fffaf1;
     --text: #302b38;
     --text-muted: #5d4a46;
-    --accent: #713a63;
-    --wordmark: #512a48;
+    --accent: #263f58;
+    --journal-accent: #c63911;
+    --wordmark: #192e43;
     --border: #d6bc9b;
     --control-bg: #fbf0e0;
     --selected-bg: #e9d2e0;
     --hover-bg: #f4e6d4;
-    --focus-ring: var(--accent);
+    --focus-ring: #713a63;
     --control-border: var(--border);
     --control-hover-border: var(--border);
     --selected-border: var(--focus-ring);
@@ -181,6 +182,8 @@ a {
     --text: #f3e5dc;
     --text-muted: #d1bdc7;
     --accent: #e4b4c5;
+    --journal-accent: #f7ab87;
+    --focus-ring: var(--accent);
     --wordmark: #f0c8b8;
     --border: #594451;
     --control-bg: #382b36;
@@ -194,6 +197,8 @@ a {
     --text: #e5e4f1;
     --text-muted: #b8bdd4;
     --accent: #b2bfe9;
+    --journal-accent: #eac58a;
+    --focus-ring: var(--accent);
     --wordmark: #d5c7ed;
     --border: #383d54;
     --control-bg: #22253a;
