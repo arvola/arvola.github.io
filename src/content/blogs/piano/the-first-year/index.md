@@ -11,7 +11,7 @@ compositions: []
 
 This post is a record of what I can remember as either interesting or amusing from my first year as an aspiring pianist. I won't spend much time on individual pieces; I plan to write fuller accounts of my thoughts on individual Chopin compositions in the future. For more background on what led me to start on this journey, see my [first post](https://arvola.com/piano/prelude/).
 
-In late November 2024 I had received my Emerson upright piano, which was now playable after getting some work done. On January 3rd, 2025, I had my first lesson at the [Champaign School of Music](https://champaignschoolofmusic.com/).
+In late November 2024 I received my Emerson upright piano, which was now playable after getting some work done. On January 3rd, 2025, I had my first lesson at the [Champaign School of Music](https://champaignschoolofmusic.com/).
 
 Before that, I had not really touched a piano, so I was starting from the very beginning. The first lesson included sitting position, the basics of what the keys are, and the right hand C position. I received one page of right hand warmups as homework, and instructions to purchase Faber's _Adult Piano Adventures_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22faberAdultPianoAdventures2022%22%2C%22suffix%22%3A%22%22%7D"></span>. That first week I forced myself to sit down at the piano every day for a minimum of 30 minutes. Even that felt like an eternity when doing the most basic hand warmups with no musicality. I think that was probably the hardest time I've had so far because it was just so mind-numbingly boring. It did pay off though, as I was able to move on to actual music fairly quickly.
 
@@ -33,7 +33,7 @@ To my surprise, I was able to record the first part in under a month, on June 22
 
 That motivation to play had one serious drawback: I was starting to injure my hands from playing too much. My non-dominant left hand in particular was having a hard time keeping up. At different points I had:
 
-- Extensor tendons painful and inflamed, which are the tendons on the back of your hand for lifting the fingers up
+- Extensor tendons<span data-piano-note="v1:%7B%22text%22%3A%22I%20have%20used%20the%20medical%20terminology%20where%20I%20received%20it%20as%20a%20definite%20diagnosis%20from%20therapy.%20The%20other%20points%20of%20pain%20were%20addressed%20by%20therapy%2C%20but%20were%20not%20officially%20diagnosed.%22%7D"></span> painful and inflamed, which are the tendons on the back of your hand for lifting the fingers up
 - Inflammation of the extensor retinaculum, which is a band that holds the extensor tendons in place at the wrist
 - Pain in the muscle at the base of the thumb that moves the thumb down vertically
 - Very sharp pain when turning the wrist outward
@@ -42,7 +42,7 @@ That motivation to play had one serious drawback: I was starting to injure my ha
 
 Every injury took time to heal, which was frustrating. I badly wanted to play, but I knew forcing it would only make the injury worse, potentially much worse. Most of the time I would play just with my right hand while waiting for the left hand to heal, but in short sessions, as I was afraid of also overdoing it with the right hand.
 
-What helped me most was seeing an occupational therapist specializing in hands, and that's the best recommendation I can give to someone experiencing pain from playing. They were not a therapist specifically for musicians, but that ended up not being necessary. The advice, stretches and exercises they gave me over 4 weekly visits made a big difference.
+What helped me most was seeing an occupational therapist specializing in hands, and that's the best recommendation I can give to someone experiencing pain from playing. They were not a therapist specifically for musicians, but that ended up not being necessary. The advice, stretches and exercises they gave me over four weekly visits made a big difference.
 
 ## Year End
 
@@ -57,7 +57,7 @@ I finished the first book of the _Adult Piano Adventures_ in September. I am gla
 
 I have heard many quips from my wife on buying a grand piano 9 months into learning to play. The recurring themes include "when are you getting a third piano?" and "do we need to move into a bigger house for all your pianos?" I love how supportive she is! I had not considered buying more pianos, but if she thinks I should...
 
-I will write more about the Steinway O in a future post, but suffice to say, it is a world apart from the Emerson upright. It is _the_ piano for playing Chopin in the current age. Aside from the size, it is not fundamentally different from a Steinway D, which is what most competitors use in the [International Chopin Competition](https://www.chopincompetition.pl/en). It is certainly the closest I can get to a Steinway D that will fit in my house. Perhaps that future house my wife has planned will change that.
+I will write more about the Steinway O in a future post, but suffice to say, it is a world apart from the Emerson upright. Aside from the size, it is not fundamentally different from a Steinway D<span data-piano-note="v1:%7B%22text%22%3A%22I%20have%20not%20yet%20played%20a%20D%2C%20and%20can't%20make%20any%20real%20claims%20about%20this.%20I%20am%20basing%20it%20on%20their%20similarities.%20According%20to%20%5BThe%20Definitive%20Steinway%20Reference%20(not%20affiliated%20with%20Steinway)%5D(https%3A%2F%2Fwww.steinwayreference.com%2Faction-regulation-specifications%2F)%20the%20action%20regulation%20is%20mostly%20identical%2C%20except%20for%20one%20gram%20differences%20in%20key%20weights%20and%20a%20small%20difference%20in%20how%20far%20the%20hammer%20travels%20to%20meet%20the%20string.%20The%20keys%20on%20a%20D%20are%20longer%2C%20which%20I%20expect%20does%20change%20the%20feel.%20I%20may%20look%20back%20on%20this%20post%20and%20laugh%20at%20my%20naivete%20after%20I've%20actually%20played%20one!%22%7D"></span>, which is what most competitors use in the International Chopin Competition. It is certainly the closest I can get to a Steinway D that will fit in my house. Perhaps that future house my wife has planned will change that.
 
 In October I started the second _Adult Piano Adventures_ book, which I have not yet finished. The second book has not been as valuable to me, and has taken more of a back seat. The keys and scales being introduced I've long since learned independently, and there are a lot of lead sheets, which are less inspiring for me. I'm working with my teacher on getting it finished, but only for the sake of finishing it.
 
