@@ -27,7 +27,15 @@ const navigation = blogNavigation(blog);
 <!doctype html>
 <html lang="en" data-blog={blog.id}>
     <head>
-        <PageMetadata title={pageTitle} description={description} type={type} />
+        <PageMetadata
+            title={pageTitle}
+            description={description}
+            type={type}
+            preview={{
+                src: `/preview-${blog.id}.jpg`,
+                alt: `A black cat peeks up from below the ${blog.title} wordmark.`,
+            }}
+        />
         <link rel="alternate" type="application/rss+xml" title={blog.title} href={feed} />
     </head>
     <body class="blog">
