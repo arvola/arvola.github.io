@@ -1,3 +1,5 @@
+import { escape as escapeHtml, unescape as unescapeHtml } from "html-escaper";
+
 export interface Photo {
     src: string;
     alt: string;
@@ -7,20 +9,6 @@ export interface Photo {
 // Match only the figures this editor can represent. The blank lines let Astro process the image.
 export const figurePattern =
     /^<figure>\r?\n\r?\n!\[((?:\\.|[^\]\\\r\n])*)\]\((<(?:\\.|[^>\\\r\n])*?>|(?:\\.|[^()\\\s])+)\)\r?\n\r?\n(?:<figcaption>([^\r\n]*?)<\/figcaption>\r?\n)?<\/figure>$/m;
-
-const htmlEntities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" } as const;
-
-function escapeHtml(value: string): string {
-    return value.replace(/[&<>"]/g, (char) => htmlEntities[char as keyof typeof htmlEntities]);
-}
-
-function unescapeHtml(value: string): string {
-    return value
-        .replace(/&quot;/g, '"')
-        .replace(/&lt;/g, "<")
-        .replace(/&gt;/g, ">")
-        .replace(/&amp;/g, "&");
-}
 
 function unescapeMarkdown(value: string): string {
     return value.replace(/\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_{}|~\x60])/g, "$1");

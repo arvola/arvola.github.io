@@ -1,4 +1,4 @@
-export type MarkerKind = "citation" | "note" | "composition";
+export type MarkerKind = "citation" | "note" | "composition" | "explainer";
 
 const version = "v1";
 const closingTag = "</span>";

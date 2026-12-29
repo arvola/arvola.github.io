@@ -1,12 +1,19 @@
 import type { EntryCollection, Field } from "@sveltia/cms";
 import { type BlogDef, blogContentDir } from "../../lib/blogs/registry.ts";
 import { compositionComponent, compositionPicker } from "../piano/composition.ts";
+import { explainerComponent } from "../piano/explainer.ts";
 import { citationComponent, noteComponent } from "../piano/references.ts";
 import { figureComponent } from "./figure.ts";
 import { galleryComponent } from "./gallery.ts";
 
 const photoComponents = [figureComponent, galleryComponent];
-export const postComponents = [...photoComponents, citationComponent, noteComponent, compositionComponent];
+export const postComponents = [
+    ...photoComponents,
+    citationComponent,
+    noteComponent,
+    compositionComponent,
+    explainerComponent,
+];
 
 const pianoFields: Field[] = [
     { name: "category", label: "Editorial category", widget: "string", required: false },

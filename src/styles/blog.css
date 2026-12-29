@@ -353,6 +353,32 @@
 }
 
 .blog :is(.post-body, :where(.repertoire) :is(.notes, .references)) {
+    .term-ref,
+    .note-ref > a {
+        color: inherit;
+        text-decoration: none;
+        background: color-mix(in srgb, var(--journal-accent) 12%, transparent);
+        border-radius: 0.2em;
+        box-decoration-break: clone;
+        cursor: pointer;
+
+        &:is(:hover, :focus-visible, [aria-expanded="true"]) {
+            background: color-mix(in srgb, var(--journal-accent) 24%, transparent);
+        }
+    }
+
+    .term-ref {
+        padding-inline: 0.12em;
+        margin-inline: -0.12em;
+    }
+
+    @media (forced-colors: active) {
+        .term-ref,
+        .note-ref > a {
+            outline: 1px solid ButtonText;
+        }
+    }
+
     .note-ref {
         font-family: var(--font-ui);
         font-variant-numeric: lining-nums;
@@ -363,7 +389,7 @@
 
     /* Enlarge the tap area without changing inline spacing. */
     .note-ref > a,
-    .post-notes a[role="doc-backlink"] {
+    :is(.post-notes, .post-glossary) a[role="doc-backlink"] {
         position: relative;
         padding: 0.125rem 0.25rem;
         margin-inline: -0.25rem;
@@ -371,10 +397,13 @@
     }
 
     .note-ref,
+    .term-ref,
+    .post-glossary dl > div,
     .post-notes li {
         scroll-margin-block-start: 2rem;
     }
 
+    .post-glossary,
     .post-notes,
     .post-bibliography {
         font-size: 1rem;
@@ -384,6 +413,20 @@
 
     .post-notes ol {
         padding-inline-start: 1.75rem;
+    }
+
+    .post-glossary {
+        dt {
+            font-weight: 700;
+        }
+
+        dd {
+            margin: 0.125rem 0 1rem;
+        }
+
+        dd :is(p, ul, ol) {
+            margin-block: 0.5rem;
+        }
     }
 
     .post-notes li,

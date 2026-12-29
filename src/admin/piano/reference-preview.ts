@@ -1,5 +1,7 @@
 import { React, renderRichText } from "@sveltia/cms";
 import { library } from "../../lib/piano/references/library.ts";
+import { createGlossary } from "../../lib/piano/explainers.ts";
+import { explainers } from "../../lib/piano/explainer-library.ts";
 import { callout, formatNotes, type ReferenceScope, type ReferenceContent } from "../../lib/piano/references/format.ts";
 import { replaceRichTextTarget } from "../workarounds/preview.ts";
 
@@ -40,22 +42,30 @@ export function watchReferences(output: HTMLElement, anchorPrefix: ReferenceScop
             if (element.innerHTML !== html) element.innerHTML = html;
         });
         const payloads = markers.map((element) => element.dataset.pianoReference!);
-        const key = payloads.join("|");
+        const glossary = createGlossary(explainers);
+        const terms = Array.from(body.querySelectorAll<HTMLElement>("[data-explainer]"), (element) => {
+            const payload = element.dataset.explainer!;
+            try {
+                const html = glossary.link(payload);
+                if (element.innerHTML !== html) element.innerHTML = html;
+            } catch (error) {
+                element.textContent = `⚠ ${error instanceof Error ? error.message : error}`;
+            }
+            return payload;
+        });
+        const key = JSON.stringify([terms, payloads]);
         if (key !== lastPayloads) {
             lastPayloads = key;
             clear();
             try {
-                // Only insert the static scaffolding. Sveltia renders and sanitizes the content.
+                // Sveltia renders and sanitizes the rich text for both sections.
                 const parts: ReferenceContent[] = [];
-                output.innerHTML = formatNotes(
-                    payloads,
-                    library,
-                    (part) => {
-                        parts.push(part);
-                        return '<div class="reference-content"></div>';
-                    },
-                    anchorPrefix,
-                );
+                const placeholder = (part: ReferenceContent) => {
+                    parts.push(part);
+                    return '<div class="reference-content"></div>';
+                };
+                output.innerHTML =
+                    glossary.render(placeholder) + formatNotes(payloads, library, placeholder, anchorPrefix);
                 output.querySelectorAll(".reference-content").forEach((placeholder, index) => {
                     const { format, value } = parts[index];
                     const target = replaceRichTextTarget(placeholder);
@@ -69,7 +79,7 @@ export function watchReferences(output: HTMLElement, anchorPrefix: ReferenceScop
         observer.observe(body, {
             childList: true,
             subtree: true,
-            attributeFilter: ["data-piano-reference", "data-composition-id"],
+            attributeFilter: ["data-piano-reference", "data-composition-id", "data-explainer"],
         });
     };
     const observer = new MutationObserver((changes) => {

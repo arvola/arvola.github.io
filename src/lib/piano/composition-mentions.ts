@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { escape as escapeHtml } from "html-escaper";
 import { repertoire } from "./catalogue.ts";
 import { compositionName, compositionUrl, compositionIds } from "./presentation.ts";
 import { decodePayload, replaceMarkers } from "./markers.ts";
@@ -28,7 +29,7 @@ export function renderMentions(html: string, selected: string[] = []) {
     const body = replaceMarkers(html, ["composition"], (payload) => {
         const { id, text, href } = resolveMention(decodePayload(payload));
         inline.push(id);
-        const label = text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+        const label = escapeHtml(text);
         return href ? `<a href="${href}">${label}</a>` : label;
     });
     return { html: body, ids: compositionIds(selected, inline) };

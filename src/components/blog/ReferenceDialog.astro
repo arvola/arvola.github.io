@@ -1,0 +1,96 @@
+<dialog class="reference-dialog" aria-labelledby="reference-title">
+    <div class="reference-heading">
+        <h2 id="reference-title" tabindex="-1" autofocus></h2>
+        <button type="button" aria-label="Close">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+        </button>
+    </div>
+    <div class="reference-body"></div>
+</dialog>
+
+<script>
+    import { enhanceReferences } from "../../lib/piano/reference-dialog.ts";
+
+    const dialog = document.querySelector<HTMLDialogElement>(".reference-dialog");
+    const column = document.querySelector<HTMLElement>(".post-body, .repertoire");
+    if (dialog && column && typeof dialog.show === "function") enhanceReferences(column, dialog);
+</script>
+
+<style>
+    .reference-dialog {
+        position: fixed;
+        z-index: 10;
+        inset: auto 0 0;
+        box-sizing: border-box;
+        inline-size: min(100%, var(--prose-width));
+        max-inline-size: 100%;
+        max-block-size: 55dvh;
+        margin: 0 auto;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem 0.75rem 0 0;
+        background: var(--card-bg);
+        color: var(--text);
+        box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 15%);
+        font: 400 1rem/1.6 var(--font-editorial);
+        overflow-wrap: anywhere;
+        overflow: auto;
+        scroll-padding-block-start: 3.5rem;
+
+        &[data-side] {
+            inset: var(--top, 1rem) auto auto var(--left);
+            inline-size: min(21rem, 100% - var(--left) - 1rem);
+            max-block-size: calc(100dvh - 2rem);
+            border-radius: 0.5rem;
+        }
+    }
+
+    .reference-heading {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--card-bg);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.5rem 0 1.25rem;
+    }
+
+    h2 {
+        flex: 1;
+        margin: 0;
+        font: 400 1.25rem/1.3 var(--font-editorial);
+    }
+
+    button {
+        flex: none;
+        display: grid;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        color: var(--reading-link);
+        background: transparent;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--hover-bg);
+        }
+    }
+
+    .reference-body {
+        padding: 0.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+
+        :global(:is(p, ul, ol)) {
+            margin-block: 0.625rem 0;
+        }
+
+        :global(:first-child) {
+            margin-block-start: 0;
+        }
+    }
+</style>

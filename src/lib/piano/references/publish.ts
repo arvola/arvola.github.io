@@ -1,7 +1,11 @@
 import { replaceMarkers } from "../markers.ts";
+import { createGlossary } from "../explainers.ts";
+import { explainers } from "../explainer-library.ts";
 import { markdownToHtml, htmlToHast, hastToHtml, type HastNode } from "satteri";
 import { callout, formatNotes, type ReferenceScope, type ReferenceContent } from "./format.ts";
 import type { Library } from "./model.ts";
+
+const allowedTags = new Set("p a i em b strong sup sub span code br del div ul ol li".split(" "));
 
 // The same Sätteri engine Astro uses, confined to the build. Strip raw HTML
 // and unsafe links from both Markdown output and imported citation markup.
@@ -13,12 +17,7 @@ function renderContent({ format, value }: ReferenceContent) {
         if (parent.type !== "root" && parent.type !== "element") return;
         parent.children = parent.children.filter((node) => {
             if (node.type !== "element") return node.type === "text";
-            if (
-                !["p", "a", "i", "em", "b", "strong", "sup", "sub", "span", "code", "br", "del", "div"].includes(
-                    node.tagName,
-                )
-            )
-                return false;
+            if (!allowedTags.has(node.tagName)) return false;
             const { href, className } = node.properties;
             node.properties = {};
             if (node.tagName === "a" && typeof href === "string" && /^https?:\/\//i.test(href))
@@ -54,10 +53,17 @@ export function renderReferenceSections(
     }
 }
 
-export function renderReferences(html: string, library: Library, context: string) {
+export function renderReferences(html: string, library: Library, context: string, terms = explainers) {
+    const glossary = createGlossary(terms);
+    let article: string;
+    try {
+        article = replaceMarkers(html, ["explainer"], glossary.link);
+    } catch (error) {
+        throw new Error(`${context}: Explainer: ${error instanceof Error ? error.message : error}`, { cause: error });
+    }
     const {
         bodies: [body],
         endnotes,
-    } = renderReferenceSections([html], library, context);
-    return body + endnotes;
+    } = renderReferenceSections([article], library, context);
+    return body + glossary.render(renderContent) + endnotes;
 }

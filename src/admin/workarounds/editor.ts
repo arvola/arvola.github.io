@@ -1,10 +1,10 @@
-import { trackCitationDialog } from "./citation-focus.ts";
+import { trackInlineDialog } from "./inline-focus.ts";
 import { revealListItemField } from "./list-reveal.ts";
 
 export function installEditorWorkarounds() {
     // Keep the browser menu available before Sveltia's app shell can cancel it.
     document.addEventListener("contextmenu", (event) => event.stopPropagation(), { capture: true });
-    document.addEventListener("focusin", trackCitationDialog);
+    document.addEventListener("focusin", trackInlineDialog);
     // Listen before Sveltia mounts the editor and registers its own message handler.
     window.addEventListener("message", revealListItemField);
 

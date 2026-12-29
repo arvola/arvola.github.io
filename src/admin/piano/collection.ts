@@ -1,5 +1,6 @@
 import type { CollectionFile, FileCollection, ListField } from "@sveltia/cms";
 import { contentFiles } from "../../lib/content/files.ts";
+import { termId } from "../../lib/piano/explainers.ts";
 import { progressOptions } from "../../lib/piano/presentation.ts";
 import { compositionId } from "../../lib/piano/repertoire.ts";
 import { citationComponent } from "./references.ts";
@@ -67,6 +68,41 @@ export const repertoireFile: CollectionFile = {
     fields: [works],
 };
 
+export const explainersFile: CollectionFile = {
+    name: "explainers",
+    label: "Explainers",
+    file: contentFiles.explainers,
+    fields: [
+        {
+            name: "terms",
+            label: "Explainers",
+            label_singular: "Explainer",
+            widget: "list",
+            collapsed: true,
+            required: false,
+            summary: "{{fields.term}}",
+            fields: [
+                { name: "term", label: "Term", widget: "string" },
+                {
+                    name: "id",
+                    label: "Permanent ID",
+                    widget: "string",
+                    hint: "For example, rubato. Keep this unchanged once linked from a post.",
+                    pattern: [termId.source, "Use lowercase letters, numbers and single hyphens."],
+                },
+                {
+                    name: "explanation",
+                    label: "Explanation",
+                    widget: "richtext",
+                    format: "markdown",
+                    buttons: ["bold", "italic", "strikethrough", "code", "link", "bulleted-list", "numbered-list"],
+                    editor_components: [],
+                },
+            ],
+        },
+    ],
+};
+
 const libraryFile: CollectionFile = {
     name: "library",
     label: "Reference library",
@@ -96,6 +132,7 @@ export const pianoSettings: FileCollection = {
             fields: [{ name: "subtitle", label: "Introduction", widget: "text" }],
         },
         repertoireFile,
+        explainersFile,
         libraryFile,
     ],
 };

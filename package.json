@@ -18,11 +18,13 @@
         "@astrojs/rss": "^4.0.20",
         "@sveltia/cms": "^5.21.0",
         "citeproc": "^2.5.0",
+        "html-escaper": "^3.0.3",
         "simplex-noise": "^4.0.3"
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
         "@eslint/js": "^10.0.1",
+        "@types/html-escaper": "^3.0.4",
         "@types/node": "^26.6.12",
         "astro": "^7.5.3",
         "eslint": "^10.17.0",

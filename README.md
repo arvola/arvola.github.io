@@ -47,7 +47,19 @@ into the page at build time. The file is set up to be edited with
 
 ## Piano references
 
-The [marker module](src/lib/piano/markers.ts) owns the saved `v1` format for citations, prose notes and composition mentions. The [presentation helpers](src/lib/piano/presentation.ts) supply the labels and icons used by the editor and public pages. [Reference formatting](src/lib/piano/references/format.ts) runs in both environments. The site sanitizes rendered notes at build time, and the CMS uses Sveltia’s rich text renderer in its preview iframe.
+The [marker module](src/lib/piano/markers.ts) owns the saved `v1` format for citations, prose notes, composition mentions and explainers. The [presentation helpers](src/lib/piano/presentation.ts) supply the labels and icons used by the editor and public pages. [Reference formatting](src/lib/piano/references/format.ts) runs in both environments. The site sanitizes rendered notes at build time, and the CMS uses Sveltia’s rich text renderer in its preview iframe.
+
+### Music explainers
+
+1. Open **Piano settings → Explainers**. Add a term, a unique permanent ID such as `etude`, and a rich text explanation. Save the [shared library](src/content/blogs/piano/explainers.json). Wait for deployment and reload the editor to refresh the preview data.
+2. In a piano post, place the cursor where the word or phrase belongs and insert **Explainer**. Search for the term and select it. Leave **Custom wording** blank for the library spelling, or enter wording for this occurrence, such as “études” for “Étude”.
+3. Check the article preview. Only inserted occurrences are interactive. Each referenced definition appears once in the alphabetical **Glossary** before the notes, with a link back to its first use.
+
+Editing a definition updates every post that uses it on the next build. Keep IDs unchanged and remove references from posts before deleting an entry.
+
+On the published site, click, tap or press Enter or Space on a highlighted term or note number to read it in place. You can keep scrolling or select another reference while the card is open. Press Escape, use the close button or click outside to dismiss it. With JavaScript disabled the links go to the glossary or notes. Repertoire citations use the same interaction.
+
+### Citation sources
 
 1. Export the shared collection from Zotero as **Better CSL JSON** using Better BibTeX.
    Include all previously cited items and keep their exported citation keys stable across updates.

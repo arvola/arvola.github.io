@@ -6,6 +6,7 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import { blogPaths, type BlogPageProps as Props, postUrl } from "../../lib/blogs/routes.ts";
 import { getPublishedPosts } from "../../lib/blogs/content.ts";
 import PostDate from "../../components/blog/PostDate.astro";
+import ReferenceDialog from "../../components/blog/ReferenceDialog.astro";
 import { repertoire } from "../../lib/piano/catalogue.ts";
 import { compositionName, presentComposition, progressDisplay } from "../../lib/piano/presentation.ts";
 import { renderCatalogueNotes } from "../../lib/piano/repertoire-notes.ts";
@@ -165,6 +166,7 @@ const { bodies: notesByWork, endnotes } = renderCatalogueNotes(works, library);
         </p>
         {endnotes && <div class="references" set:html={endnotes} />}
     </div>
+    <ReferenceDialog />
 </BlogLayout>
 
 <script>

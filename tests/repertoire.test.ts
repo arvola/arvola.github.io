@@ -25,7 +25,7 @@ describe("inline composition mentions", () => {
         const raw = mention(fields);
         const match = compositionComponent.pattern.exec("Inline " + raw + ".")!;
         expect(compositionComponent.fromBlock(match)).toEqual({ work: prelude.id, ...fields });
-        expect(renderMentions(raw).html).toBe('a "prelude" &amp; &lt;Étude&gt; 100%');
+        expect(renderMentions(raw).html).toBe("a &quot;prelude&quot; &amp; &lt;Étude&gt; 100%");
     });
 
     it("merges unlinked and repeated mentions after manual selections", () => {

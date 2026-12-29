@@ -25,6 +25,13 @@ describe("figure editor component", () => {
         expect(figureComponent.fromBlock(block.match(figureComponent.pattern)!)).toEqual(photo);
     });
 
+    it("decodes apostrophes once while preserving literal entities in captions", () => {
+        const caption = "Chopin's score with a literal &#39; and &quot;";
+        const block = figureComponent.toBlock({ ...photo, caption });
+        expect(block).toContain("Chopin&#39;s score with a literal &amp;#39; and &amp;quot;");
+        expect(figureComponent.fromBlock(block.match(figureComponent.pattern)!)).toEqual({ ...photo, caption });
+    });
+
     it("omits an empty caption and handles an unset image", () => {
         const block = figureComponent.toBlock({ src: "back.jpg", alt: "Back", caption: "" });
 

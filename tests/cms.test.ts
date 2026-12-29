@@ -1,7 +1,8 @@
 import CMS from "@sveltia/cms";
 import { describe, expect, it, vi } from "vitest";
 import { blogCollection } from "../src/admin/blogs/collection.ts";
-import { repertoireFile } from "../src/admin/piano/collection.ts";
+import { explainersFile, pianoSettings, repertoireFile } from "../src/admin/piano/collection.ts";
+import { explainerComponent } from "../src/admin/piano/explainer.ts";
 import { BLOGS } from "../src/lib/blogs/registry.ts";
 
 vi.mock("@sveltia/cms", () => ({
@@ -15,9 +16,32 @@ vi.mock("@sveltia/cms", () => ({
 }));
 
 const photos = ["figure", "gallery"];
-const piano = [...photos, "citation", "note", "composition"];
+const piano = [...photos, "citation", "note", "composition", "explainer"];
 
 describe("CMS setup", () => {
+    it("links the explainer picker to the rich text library in piano settings", () => {
+        expect(pianoSettings.files).toContain(explainersFile);
+        expect(explainersFile.fields).toMatchObject([
+            {
+                name: "terms",
+                fields: [
+                    { name: "term" },
+                    { name: "id" },
+                    { name: "explanation", widget: "richtext", format: "markdown", editor_components: [] },
+                ],
+            },
+        ]);
+        expect(explainerComponent.fields).toMatchObject([
+            {
+                widget: "relation",
+                collection: pianoSettings.name,
+                file: explainersFile.name,
+                value_field: "terms.*.id",
+            },
+            { name: "custom", required: false },
+        ]);
+    });
+
     it("enables photos on every blog, piano dialogs on piano posts and citations in repertoire notes", () => {
         for (const blog of BLOGS) {
             const body = blogCollection(blog).fields?.find((field) => "name" in field && field.name === "body");

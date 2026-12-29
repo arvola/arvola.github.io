@@ -7,6 +7,7 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import PostTags from "../../components/blog/PostTags.astro";
 import CompositionLinks from "../../components/blog/CompositionLinks.astro";
 import PianoReferences from "../../components/PianoReferences.astro";
+import ReferenceDialog from "../../components/blog/ReferenceDialog.astro";
 import { type BlogPost, getAllPublishedPosts } from "../../lib/blogs/content.ts";
 import PostDate from "../../components/blog/PostDate.astro";
 import "../../styles/gallery.css";
@@ -47,6 +48,7 @@ const { Content } = await render(post);
             <a href={blogUrl(blog)}>&larr; All posts</a>
         </footer>
     </article>
+    {blog.id === "piano" && <ReferenceDialog />}
 </BlogLayout>
 
 <script>
