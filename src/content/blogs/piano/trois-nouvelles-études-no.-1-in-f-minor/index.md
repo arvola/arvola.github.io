@@ -13,4 +13,14 @@ For my ninth Chopin to learn on the piano, I wanted to attempt an étude. <span 
 
 ## Learning
 
-The first difficulty for me was the rhythm. This étude is played in 4-against-3 polyrhythm, or in other words, the left hand plays 4 notes in the time that the right hand plays 3 notes. The only notes that are played at the same time are the first ones in each grouping.
+### Rhythm
+
+The first difficulty for me was the rhythm. This étude is played in 4-against-3 polyrhythm, meaning the left hand plays 4 notes in the time that the right hand plays 3 notes. Aside from a few measures at the end, that polyrhythm is sustained throughout the entire piece, so it is necessary to internalize the rhythm to the point where you can apply it without thinking.
+
+The common advice seems to be to practice the hands independently first, and only start combining them when they are individually excellent. That did not work for me. Instead, I used a polyrhythm metronome (there are many available online) at a very slow tempo and methodically picked out the notes with both hands simultaneously, focusing on just the first measure where both hands play. I did that until it came naturally, and gradually increased the tempo. After that, I was able to apply it to the rest of the piece by just following the same rhythm.
+
+As I learned the piece further and increased the tempo, the rhythm itself started to disappear. It was being replaced by a proper independence of the hands, where they were keeping their own time without needing to focus on the resulting combined rhythm. Hand independence is one of the abilities the F minor étude is designed to exercise, so certainly for me it was very successful in that.
+
+### Supple Wrist
+
+Perhaps more valuable than the polyrhythm, this piece significantly improved my ability to use my fingers and wrists more fluidly and without tension. There are passages that require stretches, turns and pivots of both hands in ways that could easily lead to injury if forced, but because of the steady nature of the piece, it is easier to find a relaxed flow for the hands.
