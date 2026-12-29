@@ -1,3 +1,29 @@
 {
-    "terms": []
+  "terms": [
+    {
+      "term": "major scale",
+      "id": "major-scale",
+      "explanation": "A pattern of notes common in Western music and often associated with a bright and cheerful sound. On a piano, the white keys make up the C major scale. You may recognize it as _do, re, mi, fa, sol, la, ti, do_."
+    },
+    {
+      "term": "Chopin",
+      "id": "chopin",
+      "explanation": "Fryderyk Chopin (1810–1849), also known by the French form of his name, Frédéric Chopin, was a Polish composer and pianist of the Romantic era who spent much of his adult life in Paris. He wrote almost exclusively for the piano and is widely regarded as one of the greatest composers for the instrument."
+    },
+    {
+      "term": "arrangement",
+      "id": "arrangement",
+      "explanation": "A version of an existing piece of music adapted for different instruments, a different number of performers, or a different level of difficulty. Books for learning piano often include simplified arrangements of small, recognizable parts of more difficult pieces to make learning easier and more enjoyable."
+    },
+    {
+      "term": "scales",
+      "id": "scales",
+      "explanation": "A sequence of notes played in order from low to high or high to low. Different types of scales have different patterns of spacing between the notes, giving each its own characteristic sound."
+    },
+    {
+      "term": "lead sheet",
+      "id": "lead-sheet",
+      "explanation": "A simplified form of written music that typically includes the main tune, the names of the chords to play along with it, and the lyrics, if there are any. It leaves much of how the music is played up to the performer."
+    }
+  ]
 }

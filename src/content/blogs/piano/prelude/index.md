@@ -65,7 +65,7 @@ I had the opportunity to play a few grand pianos in the summer of 2025. The diff
 
 ## Curriculum
 
-Though my goal was and is Chopin, just playing Chopin isn't how you become a good pianist. My teacher selected Faber's _Adult Piano Adventures_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22volume%22%2C%22locator%22%3A%221%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22faberAdultPianoAdventures2022%22%2C%22suffix%22%3A%22%22%7D"></span> as the core material to follow, and for the first few months that, combined with major scales, was what I did every day. In March, I started learning my first Chopin piece, which I will write about in another post.
+Though my goal was and is Chopin, just playing Chopin isn't how you become a good pianist. My teacher selected Faber's _Adult Piano Adventures_<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22volume%22%2C%22locator%22%3A%221%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22faberAdultPianoAdventures2022%22%2C%22suffix%22%3A%22%22%7D"></span> as the core material to follow, and for the first few months that, combined with <span data-piano-explainer="v1:%7B%22custom%22%3A%22major%20scales%22%2C%22term%22%3A%22major-scale%22%7D"></span>, was what I did every day. In March, I started learning my first Chopin piece, which I will write about in another post.
 
 Beyond the Adult Piano Adventures, other works that have been an important part of my learning include:
 

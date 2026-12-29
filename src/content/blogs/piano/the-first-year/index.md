@@ -9,7 +9,7 @@ category: Reflections
 compositions: []
 ---
 
-This post is a record of what I can remember as either interesting or amusing from my first year as an aspiring pianist. I won't spend much time on individual pieces; I plan to write fuller accounts of my thoughts on individual Chopin compositions in the future. For more background on what led me to start on this journey, see my [first post](https://arvola.com/piano/prelude/).
+This post is a record of what I can remember as either interesting or amusing from my first year as an aspiring pianist. I won't spend much time on individual pieces; I plan to write fuller accounts of my thoughts on individual <span data-piano-explainer="v1:%7B%22custom%22%3A%22%22%2C%22term%22%3A%22chopin%22%7D"></span> compositions in the future. For more background on what led me to start on this journey, see my [first post](https://arvola.com/piano/prelude/).
 
 In late November 2024 I received my Emerson upright piano, which became playable on January 1st after getting some work done. On January 3rd, 2025, I had my first lesson at the [Champaign School of Music](https://champaignschoolofmusic.com/).
 
@@ -46,7 +46,7 @@ What helped me most was seeing an occupational therapist specializing in hands, 
 
 ## Year End
 
-I finished the first book of the _Adult Piano Adventures_ in September. I am glad we used that book; it was a great tool for pacing and grounding the initial learning period. Aside from a few tunes I just didn't want to play, the selection of music, the arrangements, and the supporting theory pieces were all great. September is also when I bought my Steinway O grand piano.
+I finished the first book of the _Adult Piano Adventures_ in September. I am glad we used that book; it was a great tool for pacing and grounding the initial learning period. Aside from a few tunes I just didn't want to play, the selection of music, the <span data-piano-explainer="v1:%7B%22custom%22%3A%22arrangements%22%2C%22term%22%3A%22arrangement%22%7D"></span>, and the supporting theory pieces were all great. September is also when I bought my Steinway O grand piano.
 
 <figure>
 
@@ -59,7 +59,7 @@ I have heard many quips from my wife on buying a grand piano 9 months into learn
 
 I will write more about the Steinway O in a future post, but suffice to say, it is a world apart from the Emerson upright. Aside from the size, it is not fundamentally different from a Steinway D<span data-piano-note="v1:%7B%22text%22%3A%22I%20have%20not%20yet%20played%20a%20D%2C%20and%20can't%20make%20any%20real%20claims%20about%20this.%20I%20am%20basing%20it%20on%20their%20similarities.%20According%20to%20%5BThe%20Definitive%20Steinway%20Reference%20(not%20affiliated%20with%20Steinway)%5D(https%3A%2F%2Fwww.steinwayreference.com%2Faction-regulation-specifications%2F)%20the%20action%20regulation%20is%20mostly%20identical%2C%20except%20for%20one-gram%20differences%20in%20key%20weights%20and%20a%20small%20difference%20in%20how%20far%20the%20hammer%20travels%20to%20meet%20the%20string.%20The%20keys%20on%20a%20D%20are%20longer%2C%20which%20I%20expect%20does%20change%20the%20feel.%20I%20may%20look%20back%20on%20this%20post%20and%20laugh%20at%20my%20naivete%20after%20I've%20actually%20played%20one!%22%7D"></span>, which is what most competitors use in the International Chopin Competition<span data-piano-citation="v1:%7B%22additional%22%3A%5B%5D%2C%22label%22%3A%22page%22%2C%22locator%22%3A%22%22%2C%22prefix%22%3A%22%22%2C%22source%22%3A%22five-pianos-to-choose-from%22%2C%22suffix%22%3A%22%22%7D"></span>. It is certainly the closest I can get to a Steinway D feel that will fit in my house. Perhaps that future house my wife has planned will change that.
 
-In October I started the second _Adult Piano Adventures_ book, which I have not yet finished. The second book has not been as valuable to me, and has taken more of a back seat. The keys and scales being introduced I've long since learned independently, and there are a lot of lead sheets, which are less inspiring for me. I'm working with my teacher on getting it finished, but only for the sake of finishing it.
+In October I started the second _Adult Piano Adventures_ book, which I have not yet finished. The second book has not been as valuable to me, and has taken more of a back seat. The <span data-piano-explainer="v1:%7B%22custom%22%3A%22%22%2C%22term%22%3A%22scales%22%7D"></span> being introduced I've long since learned independently, and there are a lot of <span data-piano-explainer="v1:%7B%22custom%22%3A%22lead%20sheets%22%2C%22term%22%3A%22lead-sheet%22%7D"></span>, which are less inspiring for me. I'm working with my teacher on getting it finished, but only for the sake of finishing it.
 
 After I recorded the Prelude no. 15, I started working on <span data-piano-composition="v1:%7B%22custom%22%3A%22%22%2C%22display%22%3A%22full%22%2C%22link%22%3Atrue%2C%22work%22%3A%22chopin-wn63%22%7D"></span>. I recorded the waltz on January 17th, 2026, just after the first anniversary of my piano journey. This was the first piece I recorded on the Steinway O, though I had started learning to play it on the Emerson upright.
 
