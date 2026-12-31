@@ -29,6 +29,11 @@
       "term": "étude",
       "id": "etude",
       "explanation": "Also known as a _study_, a piece for a single instrument intended to practice and improve a particular technique. Many études, especially early ones, are not very musical, and are only intended for learning. That does not apply to all études: Chopin's are quite difficult to play and are regular concert material."
+    },
+    {
+      "term": "tempo",
+      "id": "tempo",
+      "explanation": "The speed at which a piece of music is played. It’s often measured in beats per minute (BPM). At 60 BPM, there’s one beat every second, while at 120 BPM, there are two."
     }
   ]
 }
