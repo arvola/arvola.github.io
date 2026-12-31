@@ -16,7 +16,7 @@
       "explanation": "A version of an existing piece of music adapted for different instruments, a different number of performers, or a different level of difficulty. Books for learning piano often include simplified arrangements of small, recognizable parts of more difficult pieces to make learning easier and more enjoyable."
     },
     {
-      "term": "scales",
+      "term": "scale",
       "id": "scales",
       "explanation": "A sequence of notes played in order from low to high or high to low. Different types of scales have different patterns of spacing between the notes, giving each its own characteristic sound."
     },
@@ -24,6 +24,11 @@
       "term": "lead sheet",
       "id": "lead-sheet",
       "explanation": "A simplified form of written music that typically includes the main tune, the names of the chords to play along with it, and the lyrics, if there are any. It leaves much of how the music is played up to the performer."
+    },
+    {
+      "term": "étude",
+      "id": "etude",
+      "explanation": "Also known as a _study_, a piece for a single instrument intended to practice and improve a particular technique. Many études, especially early ones, are not very musical, and are only intended for learning. That does not apply to all études: Chopin's are quite difficult to play and are regular concert material."
     }
   ]
 }
