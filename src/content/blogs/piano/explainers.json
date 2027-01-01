@@ -34,6 +34,36 @@
       "term": "tempo",
       "id": "tempo",
       "explanation": "The speed at which a piece of music is played. It’s often measured in beats per minute (BPM). At 60 BPM, there’s one beat every second, while at 120 BPM, there are two."
+    },
+    {
+      "term": "prelude",
+      "id": "prelude",
+      "explanation": "A short piece of music originally intended as an introduction to a longer work. Over time, composers such as Chopin began writing preludes as independent pieces."
+    },
+    {
+      "term": "mazurka",
+      "id": "mazurka",
+      "explanation": "A traditional Polish folk dance, or a piece of music inspired by it. Chopin wrote more mazurkas than any other type of composition."
+    },
+    {
+      "term": "waltz",
+      "id": "waltz",
+      "explanation": "A type of dance and music inspired by it. The music has a repeating pattern of three beats, usually with an emphasis on the first, giving it a familiar _ONE-two-three, ONE-two-three_ feel."
+    },
+    {
+      "term": "nocturne",
+      "id": "nocturne",
+      "explanation": "A piece of music inspired by the night, often gentle, dreamy, or reflective in character. Chopin's nocturnes typically feature an almost singing tune played by the right hand, with the left hand providing a gently flowing background."
+    },
+    {
+      "term": "pedal",
+      "id": "pedal",
+      "explanation": "A lever operated by the foot that changes how a piano sounds. Most modern pianos have two or three pedals. The most commonly used is the rightmost pedal, called the sustain pedal, which allows notes to continue ringing after the pianist lifts their fingers from the keys."
+    },
+    {
+      "term": "repertoire",
+      "id": "repertoire",
+      "explanation": "The collection of pieces of music that a musician knows how to play. It can also refer to a broader collection of music."
     }
   ]
 }
