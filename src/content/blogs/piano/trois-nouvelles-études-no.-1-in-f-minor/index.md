@@ -3,7 +3,7 @@ title: Trois nouvelles études, no. 1 in F minor
 date: 2026-12-25
 summary: On learning my first Chopin étude.
 tags: []
-draft: false
+draft: true
 aliases: []
 category: Works
 compositions: []
