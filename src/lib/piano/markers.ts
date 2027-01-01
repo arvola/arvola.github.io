@@ -38,8 +38,12 @@ export function editorMarker(kind: MarkerKind) {
 }
 
 // Process rendered HTML so examples escaped by Markdown remain literal.
-export function replaceMarkers(html: string, kinds: readonly MarkerKind[], render: (payload: string) => string) {
-    return html.replace(new RegExp(patternSource(kinds), "g"), (_, payload) => render(payload));
+export function replaceMarkers(
+    html: string,
+    kinds: readonly MarkerKind[],
+    render: (payload: string, offset: number) => string,
+) {
+    return html.replace(new RegExp(patternSource(kinds), "g"), (_, payload, offset) => render(payload, offset));
 }
 
 // Markdown splits an inline span into two raw nodes. Preserve only an exact, adjacent pair.

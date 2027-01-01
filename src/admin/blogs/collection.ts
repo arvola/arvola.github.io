@@ -2,6 +2,7 @@ import type { EntryCollection, Field } from "@sveltia/cms";
 import { type BlogDef, blogContentDir } from "../../lib/blogs/registry.ts";
 import { compositionComponent, compositionPicker } from "../piano/composition.ts";
 import { explainerComponent } from "../piano/explainer.ts";
+import { excerptComponent } from "../piano/excerpt.ts";
 import { citationComponent, noteComponent } from "../piano/references.ts";
 import { figureComponent } from "./figure.ts";
 import { galleryComponent } from "./gallery.ts";
@@ -13,6 +14,7 @@ export const postComponents = [
     noteComponent,
     compositionComponent,
     explainerComponent,
+    excerptComponent,
 ];
 
 const pianoFields: Field[] = [

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://music-encoding.org/schema/5.1/mei-basic.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://music-encoding.org/schema/5.1/mei-basic.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" xml:id="mscore-QtFzMIRM0KG_IrxmAtGNxSC" meiversion="5.1+basic">
+   <meiHead>
+      <fileDesc>
+         <titleStmt>
+            <title type="main">Trois nouvelles études, no. 1 in F minor</title>
+            <respStmt>
+               <persName role="composer">Frédéric Chopin</persName>
+            </respStmt>
+         </titleStmt>
+         <pubStmt>
+            <date isodate="2026-12-31T22:01:48" />
+         </pubStmt>
+      </fileDesc>
+   </meiHead>
+   <music>
+      <body>
+         <mdiv>
+            <score>
+               <scoreDef>
+                  <staffGrp>
+                     <staffDef n="1" lines="5" keysig="4f" meter.sym="cut">
+                        <label></label>
+                        <labelAbbr></labelAbbr>
+                        <instrDef midi.instrnum="0" />
+                        <clef shape="F" line="4" />
+                     </staffDef>
+                  </staffGrp>
+               </scoreDef>
+               <section xml:id="s1">
+                  <measure xml:id="mscore-4yJ0DonRFoJ_3UT0cwkq0cC" n="33">
+                     <staff xml:id="m1s1" n="1">
+                        <layer xml:id="m1s1l1" n="1">
+                           <beam>
+                              <note xml:id="mscore-GV9r2AdYUBM_we1SzVgy2qJ" dur="8" pname="d" oct="2" stem.dir="down">
+                                 <accid accid.ges="f" />
+                              </note>
+                              <note xml:id="mscore-rosyD9BqVoI_.z92gc3a7FP" dur="8" pname="a" oct="2" stem.dir="down">
+                                 <accid accid.ges="f" />
+                              </note>
+                              <note xml:id="mscore-b8UON1sIW8K_BstdcHKs8WK" dur="8" pname="d" oct="3" stem.dir="down">
+                                 <accid accid.ges="f" />
+                              </note>
+                              <note xml:id="mscore-bpX5Tw6OyGO_hep4qFhqMRO" dur="8" pname="f" oct="3" stem.dir="down" />
+                           </beam>
+                           <beam>
+                              <note xml:id="mscore-AfxJvTWdUcD_mlet-BdmkPM" dur="8" pname="a" oct="3" stem.dir="down">
+                                 <accid accid.ges="f" />
+                              </note>
+                              <note xml:id="mscore-WtkJWLk4p0L_bm312qCbkMF" dur="8" pname="f" oct="3" stem.dir="down" />
+                              <note xml:id="mscore-2UfMMpU7AmB_0ZdQ3VOSLPE" dur="8" pname="d" oct="3" stem.dir="down">
+                                 <accid accid.ges="f" />
+                              </note>
+                              <note xml:id="mscore-8Z05F2SNlAF_kWWTPcWAozE" dur="8" pname="a" oct="2" stem.dir="down">
+                                 <accid accid.ges="f" />
+                              </note>
+                           </beam>
+                        </layer>
+                     </staff>
+                     <fing xml:id="mscore-rIHKlZcCzGE_2I7zCCHUOjP" startid="#mscore-GV9r2AdYUBM_we1SzVgy2qJ" place="below">5</fing>
+                     <fing xml:id="mscore-bX3TyCm9dRF_cAuh7n.9GgL" startid="#mscore-rosyD9BqVoI_.z92gc3a7FP" place="below">3</fing>
+                     <fing xml:id="mscore-s3SgmPKlXyG_-Y471INevVF" startid="#mscore-b8UON1sIW8K_BstdcHKs8WK" place="below">2</fing>
+                     <fing xml:id="mscore-.w6UD0T6U4J_3W-CAdQR1JP" startid="#mscore-bpX5Tw6OyGO_hep4qFhqMRO" place="below">1</fing>
+                     <fing xml:id="mscore-2qHVUcZ4AwN_18M5Wzm.4fC" startid="#mscore-AfxJvTWdUcD_mlet-BdmkPM" place="below">2</fing>
+                     <fing xml:id="mscore-BOHM8aZ4FgO_k9NRVUHjcEJ" startid="#mscore-WtkJWLk4p0L_bm312qCbkMF" place="below">1</fing>
+                     <fing xml:id="mscore-iVCpjyXAO4J_kxwvtXcRLcE" startid="#mscore-2UfMMpU7AmB_0ZdQ3VOSLPE" place="below">2</fing>
+                     <fing xml:id="mscore-RWHYjLpd7bF_um7cdOSC97K" startid="#mscore-8Z05F2SNlAF_kWWTPcWAozE" place="below">3</fing>
+                  </measure>
+               </section>
+            </score>
+         </mdiv>
+      </body>
+   </music>
+</mei>

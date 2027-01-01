@@ -3,7 +3,7 @@ title: Trois nouvelles études, no. 1 in F minor
 date: 2026-12-25
 summary: On learning my first Chopin étude.
 tags: []
-draft: true
+draft: false
 aliases: []
 category: Works
 compositions: []
@@ -28,3 +28,9 @@ That was a good reminder of the importance of listening to your own playing. Wha
 ### Supple Wrist
 
 Perhaps more valuable than the polyrhythm, this piece significantly improved my ability to use my fingers and wrists more fluidly and without tension. There are passages that require stretches, turns and pivots of both hands in ways that could easily lead to injury if forced, but because of the steady nature of the piece, it is easier to find a relaxed flow for the hands. I had injured my hands a fair number of times in the first year of playing, so now I actively remind myself to keep my hands relaxed when practicing. Only use the minimum amount of muscle needed for the movement, even if that leads to more mistakes at first.
+
+There are a few specific measures I want to point out. I am by no means an expert on piano technique, so take the following observations with a grain of salt. I've been pain free even with very long practice sessions, so they work for me.
+
+<div data-piano-excerpt="v1:%7B%22caption%22%3A%22Left%20hand%20for%20measures%2033-36%20where%20fingers%205%20and%202%20span%20a%20whole%20octave%20on%20black%20keys.%22%2C%22timings%22%3A%22%22%2C%22work%22%3A%22%22%2C%22highlights%22%3A%5B%5D%7D" data-score="etude-f-minor-fingering.mei" data-audio="" data-musicxml="etude-f-minor-fingering.musicxml"></div>
+
+At measure 33, the left hand starts with the little finger on D flat, followed by middle finger on A flat, and index finger on the next D flat. These are all black keys, so the hand must start angled so the little finger can reach the black key while the middle finger is ready to play the next one. Then the hand needs to pivot while the middle finger presses its key so the index finger can reach the next one. Using only finger muscles to press the keys in this way is hard on the hand with modern grand pianos, so part of the force needs to come from the arm and the wrist. That means you end up needing to both roll the fingers forward and tilt the wrist while stretching the little and index fingers to reach an octave smoothly. After the index finger, the rotation continues to the thumb on F, and then the index finger reaches over the thumb to the A flat before the movement reverses.

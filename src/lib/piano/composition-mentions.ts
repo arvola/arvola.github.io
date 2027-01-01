@@ -3,6 +3,7 @@ import { escape as escapeHtml } from "html-escaper";
 import { repertoire } from "./catalogue.ts";
 import { compositionName, compositionUrl, compositionIds } from "./presentation.ts";
 import { decodePayload, replaceMarkers } from "./markers.ts";
+import { excerptsIn, publishedExcerpt } from "./excerpts/model.ts";
 
 const mention = z.object({
     work: z.string().min(1),
@@ -25,12 +26,23 @@ export function resolveMention(data: unknown) {
 }
 
 export function renderMentions(html: string, selected: string[] = []) {
-    const inline: string[] = [];
-    const body = replaceMarkers(html, ["composition"], (payload) => {
+    const inline: { id: string; offset: number }[] = [];
+    const body = replaceMarkers(html, ["composition"], (payload, offset) => {
         const { id, text, href } = resolveMention(decodePayload(payload));
-        inline.push(id);
+        inline.push({ id, offset });
         const label = escapeHtml(text);
         return href ? `<a href="${href}">${label}</a>` : label;
     });
-    return { html: body, ids: compositionIds(selected, inline) };
+    for (const match of excerptsIn(html)) {
+        const { work } = publishedExcerpt(match);
+        if (work) inline.push({ id: resolveMention({ work }).id, offset: match.index });
+    }
+    inline.sort((a, b) => a.offset - b.offset);
+    return {
+        html: body,
+        ids: compositionIds(
+            selected,
+            inline.map(({ id }) => id),
+        ),
+    };
 }

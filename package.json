@@ -15,26 +15,28 @@
         "format:check": "prettier --check \"src/**/*.{astro,ts,css}\" \"tests/**/*.ts\" astro.config.ts eslint.config.js"
     },
     "dependencies": {
-        "@astrojs/rss": "^4.0.20",
-        "@sveltia/cms": "^5.21.0",
-        "citeproc": "^2.5.0",
-        "html-escaper": "^3.0.3",
         "simplex-noise": "^4.0.3"
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
+        "@astrojs/rss": "^4.0.20",
         "@eslint/js": "^10.0.1",
+        "@sveltia/cms": "^5.21.0",
         "@types/html-escaper": "^3.0.4",
         "@types/node": "^26.6.12",
+        "@xmldom/xmldom": "^0.9.12",
         "astro": "^7.5.3",
+        "citeproc": "^2.5.0",
         "eslint": "^10.17.0",
         "eslint-plugin-astro": "^3.2.3",
+        "html-escaper": "^3.0.3",
         "postcss-nested": "^9.0.1",
         "prettier": "^3.10.3",
         "prettier-plugin-astro": "^1.1.2",
         "satteri": "^0.12.0",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.77.0",
+        "verovio": "^6.5.0",
         "vitest": "^5.1.2",
         "yaml": "^2.9.1"
     }

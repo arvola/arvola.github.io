@@ -6,6 +6,7 @@ import { compositionIds, compositionName } from "../../lib/piano/presentation.ts
 import { registerPreview } from "../register-preview.ts";
 import blogStyles from "../../styles/blog.css?inline";
 import galleryStyles from "../../styles/gallery.css?inline";
+import excerptStyles from "../../styles/excerpt.css?inline";
 import previewStyles from "./preview.css?inline";
 
 const { createElement: h } = React;
@@ -71,7 +72,7 @@ function blogPreview({ entry, widgetFor }: CustomPreviewTemplateProps, blogId: s
 export function registerBlogPreview(blogId: string) {
     registerPreview(
         { collection: blogId },
-        [blogStyles, galleryStyles, previewStyles],
+        [blogStyles, galleryStyles, ...(blogId === "piano" ? [excerptStyles] : []), previewStyles],
         (props: CustomPreviewTemplateProps) => blogPreview(props, blogId),
     );
 }

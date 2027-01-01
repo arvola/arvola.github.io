@@ -12,6 +12,8 @@ The graphics are mostly generated with code, with a few exceptions:
 
 The deployment workflow uses Node.js 26. Install dependencies with `npm ci` and start Astro with `npm run dev`.
 
+Use `dependencies` for libraries that run in visitors’ browsers on public pages. Use `devDependencies` for packages used only by the CMS, the build, tests or development tools.
+
 | Command | Purpose |
 | --- | --- |
 | `npm run format` | Format source, tests and code configuration. CMS content is excluded. |
@@ -44,6 +46,32 @@ The site is built with [Astro](https://astro.build/). The links live in
 [`src/content/home/links.yml`](./src/content/home/links.yml) as categories with their links, and they are rendered
 into the page at build time. The file is set up to be edited with
 [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
+
+## Musical excerpts
+
+In a piano post, choose **Insert → Musical excerpt**. You can try [the two-measure exercise](tests/fixtures/exercise.mei) before you have a recording.
+
+1. Choose **Notation** and upload an MEI or uncompressed MusicXML file (`.mei`, `.musicxml` or `.xml`) to the post's media folder. Export only the passage you want to show. The renderer expects a single page.
+2. Select notes in the editor score to highlight them. Click again to remove a highlight, or use Tab and Enter or Space. Replacing the score resets the selection.
+3. Set measure numbers in the score. The accessible label uses those numbers and any explicitly selected composition. Choosing a composition also includes the post in that work's journal entries. Use **Caption** for context and explain the musical point in the article.
+4. The original notation is downloadable. For MEI, optionally attach a matching **MusicXML download**. Set title and composer before exporting both files.
+5. For a comparison, insert the isolated line first and the accompanied score below it. Highlight the same line in both. Leave **Recording** and **Recording timings** empty until you have audio.
+
+### Adding a performance
+
+Upload an MP3, M4A, OGG or WAV to the same post folder. Each excerpt has independent play, seek, replay and loop controls. Starting another excerpt pauses the first. With JavaScript disabled, the browser provides its own audio controls.
+
+To synchronize the score, paste a list of `[quarter-note position, recording seconds]` pairs in **Recording timings**. A versioned object such as `{"version":1,"timings":[[0,0.2],[3,2.5],[6,5]]}` works too.
+
+For two complete bars of 3/4, this example gives the first downbeat a 0.2-second lead-in, the second downbeat at 2.5 seconds and the end at 5 seconds.
+
+```json
+[[0, 0.2], [3, 2.5], [6, 5]]
+```
+
+Count from zero at the start of the excerpt, including any pickup. Use increasing positions and times. Include an end point for the last bar. Add extra cues wherever the tempo changes. The player interpolates note onsets between cues and allows seeking by measure. Use a separate map for each performance. Leave timings blank for ordinary playback.
+
+Astro uses [Verovio](https://www.verovio.org/) to engrave inline SVG at build time. Only the editor loads the engraving library in the browser. The [excerpt format](src/lib/piano/excerpts/model.ts) keeps file names visible to Sveltia so it can resolve uploads on save. The [asset endpoint](src/pages/piano/[slug]/[asset].ts) publishes only files referenced by published posts.
 
 ## Piano references
 

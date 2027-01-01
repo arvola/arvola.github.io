@@ -12,3 +12,7 @@
 .post-notes .reference-content p {
     display: inline;
 }
+
+.blog .post-body > .excerpt-preview {
+    max-inline-size: 100%;
+}

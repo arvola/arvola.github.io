@@ -23,6 +23,11 @@ this repository, and excludes the following third-party assets:
 
 ### Runtime/Build Notice
 
+* **Verovio**: The [JavaScript toolkit](https://github.com/rism-digital/verovio)
+  engraves musical excerpts at build time and in the editor preview.
+  It is distributed under the [GNU LGPL 3.0](https://www.gnu.org/licenses/lgpl-3.0.html).
+* **@xmldom/xmldom**: Used to process the engraved SVG under the
+  [MIT license](./LICENSES/xmldom.txt).
 * **citeproc-js**: Copyright © Frank Bennett. Used unmodified for citation
   formatting (build-time and Sveltia CMS preview) under the
   [Common Public Attribution License 1.0 (CPAL-1.0)](./LICENSES/CPAL-1.0.txt)

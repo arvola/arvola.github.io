@@ -8,6 +8,7 @@ import { BLOGS } from "../src/lib/blogs/registry.ts";
 vi.mock("@sveltia/cms", () => ({
     React: {},
     default: {
+        registerFieldType: vi.fn(),
         registerEditorComponent: vi.fn(),
         registerPreviewStyle: vi.fn(),
         registerPreviewTemplate: vi.fn(),
@@ -16,7 +17,7 @@ vi.mock("@sveltia/cms", () => ({
 }));
 
 const photos = ["figure", "gallery"];
-const piano = [...photos, "citation", "note", "composition", "explainer"];
+const piano = [...photos, "citation", "note", "composition", "explainer", "excerpt"];
 
 describe("CMS setup", () => {
     it("links the explainer picker to the rich text library in piano settings", () => {
@@ -58,6 +59,8 @@ describe("CMS setup", () => {
     it("registers the components and scoped previews before initializing the editor", async () => {
         await import("../src/admin/main.ts");
         const init = vi.mocked(CMS.init);
+        expect(CMS.registerFieldType).toHaveBeenCalledWith("notation", expect.any(Function));
+        expect(CMS.registerFieldType).toHaveBeenCalledBefore(init);
         expect(vi.mocked(CMS.registerEditorComponent).mock.calls.map(([component]) => component.id)).toEqual(piano);
         const scopes = [
             ...BLOGS.map(({ id }) => ({ collection: id })),

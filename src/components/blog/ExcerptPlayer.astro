@@ -1,0 +1,7 @@
+<script>
+    import { enhanceExcerpt } from "../../lib/piano/excerpts/player.ts";
+
+    for (const figure of document.querySelectorAll<HTMLElement>(".piano-excerpt")) {
+        enhanceExcerpt(figure);
+    }
+</script>
