@@ -356,11 +356,14 @@
     .term-ref,
     .note-ref > a {
         color: inherit;
-        text-decoration: none;
-        background: color-mix(in srgb, var(--journal-accent) 12%, transparent);
         border-radius: 0.2em;
         box-decoration-break: clone;
         cursor: pointer;
+    }
+
+    .note-ref > a {
+        text-decoration: none;
+        background: color-mix(in srgb, var(--journal-accent) 12%, transparent);
 
         &:is(:hover, :focus-visible, [aria-expanded="true"]) {
             background: color-mix(in srgb, var(--journal-accent) 24%, transparent);
@@ -370,6 +373,14 @@
     .term-ref {
         padding-inline: 0.12em;
         margin-inline: -0.12em;
+        background: transparent;
+        text-decoration: underline dotted var(--journal-accent) 2px;
+        text-underline-offset: 0.2em;
+        text-decoration-skip-ink: none;
+
+        &:is(:hover, :focus-visible, [aria-expanded="true"]) {
+            background: color-mix(in srgb, var(--journal-accent) 15%, transparent);
+        }
     }
 
     @media (forced-colors: active) {
