@@ -64,6 +64,16 @@
       "term": "repertoire",
       "id": "repertoire",
       "explanation": "The collection of pieces of music that a musician knows how to play. It can also refer to a broader collection of music."
+    },
+    {
+      "term": "Emerson",
+      "id": "emerson",
+      "explanation": "An American piano manufacturer founded in Boston in 1849 by William P. Emerson. My Emerson is an upright piano built in 1915, which the company called a 'cabinet grand'. Despite the name, it is not like a grand piano, but it is very tall."
+    },
+    {
+      "term": "Steinway Model O",
+      "id": "steinway-o",
+      "explanation": "A grand piano made by Steinway & Sons, an American piano manufacturer founded in New York in 1853. Introduced in 1902, the Model O is often called the _Living Room Grand_ and measures just under six feet in length. Mine was built in 1911, completely refinished around 2020, and given all brand new action in 2027."
     }
   ]
 }
