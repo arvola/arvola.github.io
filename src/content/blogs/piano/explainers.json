@@ -74,6 +74,31 @@
       "term": "Steinway Model O",
       "id": "steinway-o",
       "explanation": "A grand piano made by Steinway & Sons, an American piano manufacturer founded in New York in 1853. Introduced in 1902, the Model O is often called the _Living Room Grand_ and measures just under six feet in length. Mine was built in 1911, completely refinished around 2020, and given all brand new action in 2027."
+    },
+    {
+      "term": "keys",
+      "id": "keys",
+      "explanation": "The black and white levers that make up a piano's keyboard. Each key extends far into the piano, where pressing it sets a series of moving parts in motion to produce a sound."
+    },
+    {
+      "term": "action",
+      "id": "action",
+      "explanation": "The mechanism inside a piano that translates the movement of the keys into the movement of the hammers that strike the strings. It largely determines how the piano feels to play and how much control the pianist has over the sound."
+    },
+    {
+      "term": "hammer",
+      "id": "hammer",
+      "explanation": "A small wooden piece covered in tightly compressed wool felt that strike the strings to produce sound. The faster a key is pressed, the faster its hammer strikes the strings and the louder the resulting note."
+    },
+    {
+      "term": "damper",
+      "id": "damper",
+      "explanation": "Small blocks of felt that rest against the piano strings to stop them from vibrating. Pressing a key lifts the corresponding damper, allowing the strings to ring until the key is released. Pressing the sustain pedal lifts all the dampers at once, allowing notes to continue ringing even after the keys are released. The highest notes on a piano generally have no dampers."
+    },
+    {
+      "term": "backaction",
+      "id": "backaction",
+      "explanation": "The mechanism at the back of a grand piano’s keyboard that controls the dampers. Pressing a key lifts an individual damper, while pressing the sustain pedal lifts all the dampers at once."
     }
   ]
 }
